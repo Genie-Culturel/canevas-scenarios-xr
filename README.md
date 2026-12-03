@@ -17,6 +17,16 @@ Fiche scénario, patient et lieu, objectifs et compétences, blocs et actions de
 
 « Créer une variante » conserve l’ID thématique et ajoute un suffixe unique. « Dupliquer comme nouveau scénario » crée un nouvel ID. Les deux scénarios de référence sont installés au premier chargement sans écraser les dossiers déjà modifiés sur cet appareil.
 
+## Personnages, comportements et variantes
+
+Dans **Patient et lieu**, créez les personnages et leurs fiches de comportement, avec manifestations observables, paroles exactes, médias, apparence, tenue et voix. Choisissez un comportement au départ. Les scénarios LTT et HE-Arc proposent un bouton pour préparer les personnages à partir des informations déjà fournies, sans modifier les autres contenus.
+
+Dans un bloc, **+ Changement de comportement** associe une fiche à une condition de déclenchement et un délai éventuel. Cette carte peut être déplacée, dupliquée ou désactivée. Elle ne compte pas comme une action de l’apprenant. Les comportements relationnels restent distincts des états cliniques. Les fiches associées ne peuvent pas être retirées tant que leurs liens sont utilisés.
+
+Les actions affichent directement **Ce que l’apprenant doit faire**, **Résultat attendu et critères de réussite** et **Protocole ou référence**, en conservant les saisies antérieures. Les documents et liens se déposent au niveau du champ concerné.
+
+La création d’une variante et la présentation de l’outil expliquent les trois adaptations : actions et exigences, comportements des personnages et aggravation clinique. La comparaison automatique avec la référence reste à développer.
+
 ## Sauvegarde et limites du mockup
 
 Les modifications restent dans le navigateur de chaque appareil (IndexedDB). Utiliser l’export ZIP pour transmettre ou conserver un dossier avec ses médias. Le dépôt public ne synchronise pas les saisies.

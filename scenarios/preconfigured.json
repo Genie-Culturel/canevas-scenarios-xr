@@ -1340,7 +1340,28 @@
       "siteId": "hearc-sante",
       "siteName": "HE-Arc Santé Soins Infirmiers",
       "institutionId": "hearc-sante",
-      "institutionName": "HE-Arc Santé"
+      "institutionName": "HE-Arc Santé",
+      "physicalMaterials": [
+        {
+          "id": "433cfeac-f4bc-4d91-a62d-07e2b007b826",
+          "name": "Matériel de préparation du médicament — à détailler",
+          "use": "Matériel manipulé réellement pour préparer le médicament. Liste exacte, modèles et dimensions à préciser.",
+          "mode": "Physique"
+        },
+        {
+          "id": "0446671e-dec5-46af-951d-b043bb60e3cd",
+          "name": "Matériel de prélèvement — à détailler",
+          "use": "Matériel manipulé réellement pour le prélèvement. Liste exacte et références à préciser.",
+          "mode": "Physique"
+        },
+        {
+          "id": "36bca2ef-b298-4cfc-b5a3-0d8c84679e7b",
+          "name": "Bras de simulation ou mannequin — choix à confirmer",
+          "use": "Support physique pour le geste. Choix du bras ou du mannequin, modèle, dimensions et emplacement à préciser.",
+          "mode": "Physique"
+        }
+      ],
+      "careService": "Pédiatrie"
     },
     "characters": [
       {
@@ -2336,7 +2357,28 @@
       "siteId": "hearc-sante",
       "siteName": "HE-Arc Santé Soins Infirmiers",
       "institutionId": "hearc-sante",
-      "institutionName": "HE-Arc Santé"
+      "institutionName": "HE-Arc Santé",
+      "physicalMaterials": [
+        {
+          "id": "433cfeac-f4bc-4d91-a62d-07e2b007b826",
+          "name": "Matériel de préparation du médicament — à détailler",
+          "use": "Matériel manipulé réellement pour préparer le médicament. Liste exacte, modèles et dimensions à préciser.",
+          "mode": "Physique"
+        },
+        {
+          "id": "0446671e-dec5-46af-951d-b043bb60e3cd",
+          "name": "Matériel de prélèvement — à détailler",
+          "use": "Matériel manipulé réellement pour le prélèvement. Liste exacte et références à préciser.",
+          "mode": "Physique"
+        },
+        {
+          "id": "36bca2ef-b298-4cfc-b5a3-0d8c84679e7b",
+          "name": "Bras de simulation ou mannequin — choix à confirmer",
+          "use": "Support physique pour le geste. Choix du bras ou du mannequin, modèle, dimensions et emplacement à préciser.",
+          "mode": "Physique"
+        }
+      ],
+      "careService": "Pédiatrie"
     },
     "characters": [
       {
@@ -3556,7 +3598,28 @@
       "siteId": "hearc-sante",
       "siteName": "HE-Arc Santé Soins Infirmiers",
       "institutionId": "hearc-sante",
-      "institutionName": "HE-Arc Santé"
+      "institutionName": "HE-Arc Santé",
+      "physicalMaterials": [
+        {
+          "id": "433cfeac-f4bc-4d91-a62d-07e2b007b826",
+          "name": "Matériel de préparation du médicament — à détailler",
+          "use": "Matériel manipulé réellement pour préparer le médicament. Liste exacte, modèles et dimensions à préciser.",
+          "mode": "Physique"
+        },
+        {
+          "id": "0446671e-dec5-46af-951d-b043bb60e3cd",
+          "name": "Matériel de prélèvement — à détailler",
+          "use": "Matériel manipulé réellement pour le prélèvement. Liste exacte et références à préciser.",
+          "mode": "Physique"
+        },
+        {
+          "id": "36bca2ef-b298-4cfc-b5a3-0d8c84679e7b",
+          "name": "Bras de simulation ou mannequin — choix à confirmer",
+          "use": "Support physique pour le geste. Choix du bras ou du mannequin, modèle, dimensions et emplacement à préciser.",
+          "mode": "Physique"
+        }
+      ],
+      "careService": "Pédiatrie"
     },
     "characters": [
       {

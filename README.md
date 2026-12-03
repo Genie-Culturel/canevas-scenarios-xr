@@ -2,9 +2,9 @@
 
 Mockup de Génie Culturel pour concevoir des scénarios de soin en VR ou en réalité mixte.
 
-Deux scénarios préremplis sont inclus :
+Deux thématiques préremplies sont incluses (quatre dossiers au total) :
 - **LTT-SCN-001** : prise en charge de Claudia Meier, avec dyspnée, en VR.
-- **HEARC-SIMIA-SCN-001** : prise en soins d’un enfant hospitalisé pour des douleurs abdominales, HE-Arc Santé, en réalité mixte.
+- **HEARC-SIMIA-SCN-001** : prise en soins d’un enfant hospitalisé pour des douleurs abdominales, HE-Arc Santé, en réalité mixte. Référence 1re année : blocs 1 et 2 actifs ; variante `-0001`, 2e année : blocs 1 à 3 ; variante `-0002`, 3e année : les quatre blocs.
 
 ## Ouvrir le mockup
 
@@ -15,7 +15,7 @@ Aucune compilation ni dépendance applicative n’est nécessaire. Le contenu du
 
 Fiche scénario, patient et lieu, objectifs et compétences, blocs et actions de l’apprenant, dialogues, états cliniques et changements chez le patient, médias et liens, réorganisation et chronologie, activation/désactivation, annuler/rétablir, export/import ZIP et conversion VR/mixte avec liste de préparation technique.
 
-« Créer une variante » conserve l’ID thématique et ajoute un suffixe unique. « Dupliquer comme nouveau scénario » crée un nouvel ID. Les deux scénarios de référence sont installés au premier chargement sans écraser les dossiers déjà modifiés sur cet appareil.
+« Créer une variante » conserve l’ID thématique et ajoute un suffixe unique. « Dupliquer comme nouveau scénario » crée un nouvel ID. Les dossiers préremplis sont installés au premier chargement sans écraser les dossiers déjà modifiés sur cet appareil.
 
 ## Personnages, comportements et variantes
 
@@ -55,4 +55,16 @@ La validation des modifications par un administrateur, les notifications, les ra
 
 Avec Node.js récent : `node verify.cjs`.
 
-`scenarios/preconfigured.json` contient les deux dossiers préremplis. Les exemples et le guide sont dans `assets/`.
+`scenarios/preconfigured.json` contient le dossier LTT et les trois versions pédiatriques. Les exemples et le guide sont dans `assets/`.
+
+## Déclinaisons pédiatriques et filtre institution
+
+La 1re année privilégie communication, douleur et tour de lit. La 2e ajoute une action sur le triangle d’évaluation pédiatrique, les contrôles du poids et des unités, le volume à préparer, le contrôle du calcul et la gestion des interruptions. Les données numériques de prescription restent à fournir. L’administration reste désactivée dans le bloc de préparation de 2e année, compte tenu du cathéter initialement non fonctionnel.
+
+La 3e année propose une baisse nouvelle de vigilance au début du bloc de préparation : reconnaissance du changement, pause de l’activité non urgente, réévaluation, demande d’aide, transmission et redéfinition des priorités. Le geste technique est différé si nécessaire. Dans cette version complète, l’action d’administration est placée dans le bloc technique et conditionnée à une prescription validée, à une voie fonctionnelle et à un état compatible. Le moment d’apparition de l’aggravation est un choix de scénario à valider, pas un délai physiologique documenté.
+
+Les trois versions comportent deux personnages avec fiches de comportement, conditions de changement, dialogues proposés et critères visibles. Le champ « Ce qui varie dans cet exemple » est un résumé rédigé, pas une comparaison automatique.
+
+Le filtre institution de « Mes scénarios » facilite la consultation de plusieurs institutions dans le mockup. Il n’est pas un contrôle d’autorisation. Les comptes, rôles et droits côté serveur restent à implémenter. La publication conserve les dossiers déjà modifiés dans chaque navigateur ; l’installation de nouvelles variantes ne remplace pas ces saisies.
+
+Sources du signe clinique proposé et de l’évaluation : [Horeczko et al., 2013](https://pubmed.ncbi.nlm.nih.gov/22831826/), [Fernández et al., 2017](https://pubmed.ncbi.nlm.nih.gov/27176906/), [NICE NG254](https://www.nice.org.uk/guidance/ng254/chapter/Evaluating-risk-level), [RCH — Abdominal pain, acute](https://www.rch.org.au/clinicalguide/guideline_index/Abdominal_pain_-_acute/). Les contenus ajoutés sont des propositions à valider par Cécile Roncari ; aucun diagnostic de sepsis n’est présumé.

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "gc-admin",
+      "name": "Administration",
+      "institution": "",
+      "role": "admin",
+      "active": true,
+      "codeHash": "d549ac24ab410b49fa8703309674d6407b7774b7d16387e1a6524aa12cf62e9a",
+      "scenarioRefs": [
+        "LTT-SCN-001",
+        "HEARC-SIMIA-SCN-001",
+        "HEARC-SIMIA-SCN-001-0001",
+        "HEARC-SIMIA-SCN-001-0002"
+      ],
+      "siteName": "",
+      "institutionName": ""
+    },
+    {
+      "id": "23836ece-c767-4e43-8303-970bd970212c",
+      "name": "Accès 23836ece",
+      "institution": "",
+      "siteId": "hearc-sante",
+      "referenceRole": "",
+      "role": "site-admin",
+      "active": true,
+      "codeHash": "5f2693f2fb0dc33f9e80c545ad9520b5d27a0565e476a9315d5fccd166d440f6",
+      "scenarioRefs": [
+        "HEARC-SIMIA-SCN-001",
+        "HEARC-SIMIA-SCN-001-0001",
+        "HEARC-SIMIA-SCN-001-0002"
+      ],
+      "siteName": "",
+      "institutionId": "hearc-sante",
+      "institutionName": ""
+    },
+    {
+      "id": "37fdfc3e-cc59-4fce-bca0-5733d25ac422",
+      "name": "Accès 37fdfc3e",
+      "institution": "",
+      "siteId": "hvs-ltt",
+      "referenceRole": "pedagogical",
+      "role": "editor",
+      "active": true,
+      "codeHash": "11a254e9beefb4126054498266d96a5991555fe45937e7b2d8c7a8e0f553ecf6",
+      "scenarioRefs": [
+        "LTT-SCN-001"
+      ],
+      "siteName": "",
+      "institutionId": "hopital-valais",
+      "institutionName": ""
+    },
+    {
+      "id": "b85b1017-e088-495d-904b-61645197970b",
+      "name": "Accès b85b1017",
+      "institution": "",
+      "siteId": "hvs-ltt",
+      "referenceRole": "",
+      "role": "site-admin",
+      "active": true,
+      "codeHash": "ad47ef11bb4d107938dc439611a51c19924894ca0294064fd46bda9c9606d33a",
+      "scenarioRefs": [
+        "LTT-SCN-001"
+      ],
+      "siteName": "",
+      "institutionId": "hopital-valais",
+      "institutionName": ""
+    }
+  ]
+}

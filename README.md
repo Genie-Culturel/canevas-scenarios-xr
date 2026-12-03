@@ -37,3 +37,26 @@ Comptes, droits institutionnels, sauvegarde partagée, notifications, demandes d
 ## Vérification
 
 Avec Node.js récent : `node verify.cjs`. Les dossiers préremplis sont dans scenarios/preconfigured.json et les exemples visuels dans assets/.
+
+
+## Accès du mockup par code
+
+Reprend le fonctionnement des concepts Mockup : code SHA-256 et ouverture mémorisée pour la session. L’administrateur voit Utilisateurs et accès : rôle administrateur/éditeur/lecteur, statut et cases des scénarios attribués. Seul un accès administrateur générique est publié. Les noms et institutions saisis dans la gestion restent sur cet appareil ; l’export de configuration les remplace par des identifiants neutres. Aucun email envoyé.
+
+Les changements d’accès sont sauvegardés sur cet appareil. Exporter access-config.json et publier ce fichier à la racine du dépôt pour les rendre disponibles aux autres navigateurs. Chaque code actif doit être distinct. Les scénarios et variantes visibles sont filtrés par profil ; le lecteur dispose d’une interface de consultation. Le profil administrateur conserve les brouillons antérieurs, les autres profils ont un stockage local séparé.
+
+Ce mécanisme filtre l’interface dans le navigateur. Il n’est pas une authentification serveur : les fichiers et l’historique GitHub restent publics. Ni synchronisation des saisies ni sauvegarde partagée ne sont ajoutées.
+
+
+## Rôles par site dans le mockup
+
+Super admin : tous les sites, attribution des administrateurs de site. Administrateur de site : scénarios et référents de son site uniquement ; création et gestion des droits Éditeur/Lecteur sans possibilité de promotion administrative. La fonction pédagogique ou clinique est distincte du droit de saisie ou consultation. Le site est verrouillé lors de la création par un administrateur de site. Les modifications de comptes restent locales jusqu’à intégration de leur configuration publiée.
+
+
+## Conversion et demandes dans le prototype local
+
+Le menu Mes demandes / Demandes reçues suit les demandes d’intégration et de conversion VR/Mixte. Un dossier figé avec médias est conservé avec auteur, version, matériel et historique. Étapes distinctes de validation, compléments, estimation, accord, réalisation et livraison ; aucun chiffrage automatique. Une conversion crée une demande, puis permet de préparer une variante de travail sans remplacer la source. Le matériel physique doit être renseigné pour les demandes concernant le Mixte. La validation interne est requise avant intégration.
+
+Le Super admin peut déléguer la validation des demandes d’un site. Référents, administrateurs de site et validateurs ont des vues limitées à leur périmètre. Le suivi se conserve sur cet appareil dans IndexedDB ; il n’est pas synchronisé et aucun email n’est envoyé. Les destinataires prévus restent indiqués comme notifications non envoyées. L’hébergement d’un service partagé et l’envoi d’emails restent à connecter.
+
+Institution et sites sont distincts : HE-Arc Santé, avec le site actif HE-Arc Santé Soins Infirmiers et un futur site Physiothérapie inactif. Scène et personnages remplace Patient et lieu, avec accordéons et vignette rattachée au patient. Prescriptions disponibles au début de la simulation est le titre du champ correspondant.

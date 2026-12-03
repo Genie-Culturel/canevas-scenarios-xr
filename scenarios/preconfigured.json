@@ -561,13 +561,13 @@
   {
     "format": "gc-ltt-scenario",
     "version": 1,
-    "updatedAt": "2026-12-03T08:58:27.637Z",
+    "updatedAt": "2026-12-03T15:30:00.000Z",
     "blocksChronological": true,
     "requireAllActiveBlocks": true,
     "situation": {
       "title": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
       "patient": "Enfant de 2 à 5 ans, hospitalisé en pédiatrie pour des douleurs abdominales en cours d’investigation. Anxieux et algique. Identité fictive, âge précis, sexe, poids et antécédents : à préciser.\nUn parent est présent dans la chambre, inquiet ; il pose des questions et réagit aux soins. Identité et lien parental précis : à préciser.",
-      "audience": "Étudiant·es en soins infirmiers bachelor. Déclinaisons prévues selon l’année : 1re année, séquences 1 et 2 avec accent sur la communication ; 2e année, ajout du médicament et du calcul de dose ; 3e année, scénario complet avec un signe de gravité conduisant à reprioriser. Niveau et périmètre retenus pour le PoC : à confirmer.",
+      "audience": "1re année du bachelor en soins infirmiers. Évaluation initiale et tour de lit, avec accent sur la communication.",
       "room": "Chambre de pédiatrie ; enfant dans un lit à barrières, avec un parent présent. Numéro de chambre, disposition, dimensions et références visuelles : à préciser. Une seule scène VR pour ce scénario, conformément au périmètre actuel du canevas.",
       "initial": "Enfant anxieux et algique. Voie veineuse périphérique avec perfusion en cours, mais cathéter non fonctionnel. Valeurs des paramètres cliniques, intensité de la douleur et éléments précis d’évaluation : à fournir. Un parent inquiet est présent.",
       "time": "",
@@ -596,16 +596,19 @@
             "title": "Se présenter et adapter sa communication",
             "gesture": "Se présenter à l’enfant et au parent, puis utiliser un langage adapté à l’âge.",
             "choices": "",
-            "expected": "",
+            "expected": "Présentation et explication compréhensibles pour l’enfant ; parent reconnu comme partenaire et interrogé.",
             "info": "",
             "feedback": "",
             "dialogue": "",
             "trigger": "",
             "delay": "",
             "reaction": "L’enfant répond peu si le langage n’est pas adapté.",
-            "criteria": "",
+            "criteria": "S’adresse à l’enfant et au parent, adapte les mots à l’âge, annonce le soin et vérifie la compréhension. Propositions de critères à valider.",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "d2238537-2a96-4e84-8ef6-6ea43374ab69",
@@ -621,9 +624,12 @@
             "trigger": "",
             "delay": "",
             "reaction": "",
-            "criteria": "",
+            "criteria": "Décrit les observations avant interprétation ; distingue anxiété/retrait relationnel et modification de la vigilance.",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "06ebd71c-883c-4c14-bd08-d608c2d73900",
@@ -641,7 +647,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "7136e6c8-d5b7-44c7-8825-856629846b42",
@@ -650,23 +659,26 @@
             "title": "Évaluer la douleur",
             "gesture": "Évaluer la douleur avec une échelle adaptée à l’âge ; l’échelle et les critères restent à préciser.",
             "choices": "",
-            "expected": "",
+            "expected": "Échelle de douleur adaptée à l’âge utilisée et résultat décrit. Outil, score initial et seuils à renseigner par les référents.",
             "info": "",
             "feedback": "",
             "dialogue": "",
             "trigger": "",
             "delay": "",
             "reaction": "",
-            "criteria": "",
+            "criteria": "Choisit l’outil validé, recueille les observations utiles et prévoit une réévaluation.",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "ff23afb4-8aea-4753-a359-ad87efd8a633",
             "kind": "action",
             "enabled": true,
             "title": "Repérer les signes de gravité",
-            "gesture": "Repérer d’éventuels signes de gravité. Pour la variante de 3e année, le signe retenu et les priorités attendues restent à définir.",
+            "gesture": "Repérer et signaler toute observation préoccupante au cours de l’évaluation. Les seuils et signes attendus sont définis par les référents.",
             "choices": "",
             "expected": "",
             "info": "",
@@ -677,7 +689,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "1d36b554-5743-4cea-957f-68ba1961a434",
@@ -695,7 +710,82 @@
             "reaction": "Le parent communique des informations utiles si on l’interroge.",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "04f38966-c57c-5446-ae2f-ca50e4ba75b7",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "165ecd6d-4342-5dc4-b54d-20d4a30cd806",
+            "when": "Après « Se présenter et adapter sa communication », si l’explication est simple, adressée à l’enfant et comprise."
+          },
+          {
+            "id": "81c30485-ed43-593e-ae3f-aac0c3d1bda9",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "126040d2-0b85-525e-b098-a5b9e97f4f32",
+            "when": "Après la présentation, si le langage reste non adapté à l’âge. Condition alternative à la coopération ; enfant toujours éveillé."
+          },
+          {
+            "id": "b3cd27a2-1777-5c16-b25b-b1ca51d43014",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+            "behaviorId": "6ab31782-dd72-56f6-9575-b5fdf02b6b19",
+            "when": "Après le recueil des informations du parent, si ses questions ont reçu une réponse compréhensible et une place dans le soin lui a été proposée."
           }
         ],
         "objectiveIds": [
@@ -704,7 +794,8 @@
           "9286f804-ca08-41a5-9080-611b14384a4d"
         ],
         "objective": "Effectuer l’évaluation initiale avec une communication adaptée à l’enfant et au parent.",
-        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir."
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
       },
       {
         "id": "13ef9f9e-8e2c-4404-8620-dc79f25cf021",
@@ -733,7 +824,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "cf26ab92-fa5d-4e7d-9d6f-65e7ade59d2a",
@@ -751,7 +845,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "8987c0c1-14a6-42dc-a033-0101bdfcdda5",
@@ -769,7 +866,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "9112b242-dbb4-4876-94fe-c0352ab39623",
@@ -787,7 +887,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "60528d58-7e42-4e44-9f1b-7dd0e1bbaf66",
@@ -805,7 +908,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "7874cf06-9e82-422d-a608-6226abe014af",
@@ -823,7 +929,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "5112fd6a-89f1-4396-b4bf-84e9b8bc2ebd",
@@ -841,7 +950,31 @@
             "reaction": "Le parent demande à quoi sert chaque appareil et s’inquiète de la suite.",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7a84d51c-984c-584d-bbbe-408bf6fe2a9c",
+            "kind": "action",
+            "enabled": true,
+            "title": "Expliquer les appareils et recueillir l’inquiétude du parent",
+            "media": [],
+            "gesture": "Expliquer simplement le rôle des appareils concernés au cours du tour de lit et inviter le parent à exprimer ses questions.",
+            "choices": "",
+            "expected": "Le parent comprend l’explication et peut reformuler sa question ou son rôle.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Utilise des mots accessibles, répond à la question posée, vérifie la compréhension sans abandonner les contrôles de sécurité.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
           }
         ],
         "objectiveIds": [
@@ -849,11 +982,12 @@
           "04d8289d-a89b-4176-97ad-c33dfab41be3"
         ],
         "objective": "Contrôler l’environnement et les dispositifs, et repérer les anomalies.",
-        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir."
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
       },
       {
         "id": "e36faffb-5d4b-46c0-ab16-bb306a2f5f20",
-        "enabled": true,
+        "enabled": false,
         "title": "Préparation du médicament intraveineux",
         "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
         "prerequisites": "Prescription et poids indispensables. Préciser la conduite attendue concernant le cathéter non fonctionnel et les conditions autorisant l’administration.",
@@ -878,7 +1012,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "67c13745-3057-4083-8fe2-63dfd735cbce",
@@ -896,7 +1033,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "654e9d58-c6d5-49a8-98ee-6092aa2e8bd3",
@@ -914,7 +1054,16 @@
             "reaction": "Le parent interrompt la préparation par ses questions ; l’enfant craint que « ça pique ».",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [
+              {
+                "id": "433cfeac-f4bc-4d91-a62d-07e2b007b826",
+                "name": "Matériel de préparation du médicament — à détailler",
+                "mode": "Physique"
+              }
+            ],
+            "deliveryMode": "Physique",
+            "physicalWork": "Préparer avec hygiène et rigueur."
           },
           {
             "id": "5105d33f-c900-46ba-aaf6-c27839394b53",
@@ -932,19 +1081,22 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           }
         ],
         "objectiveIds": [
-          "2075fc45-44d2-4516-8263-97ee564143cf",
-          "4559f64d-893d-487c-8875-313d3514a3e7"
+          "2075fc45-44d2-4516-8263-97ee564143cf"
         ],
         "objective": "Vérifier et préparer le traitement selon le poids, puis surveiller les effets.",
-        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir."
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
       },
       {
         "id": "aa953812-622f-43a7-9c5b-09ba19681dc1",
-        "enabled": true,
+        "enabled": false,
         "title": "Pose de perfusion et/ou prise de sang",
         "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
         "prerequisites": "Choisir entre pose de perfusion, prise de sang ou les deux. Préciser matériel, préparation, distraction, moyens antalgiques et rôle du parent.",
@@ -969,7 +1121,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "43cf9e9d-a95e-4629-bb1b-650cb801c440",
@@ -987,7 +1142,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "d2a1b1da-8e1c-46c5-8463-5ab153f171ec",
@@ -1005,7 +1163,10 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           },
           {
             "id": "324d6848-6bad-415e-b3ac-bf046679eeda",
@@ -1023,7 +1184,21 @@
             "reaction": "L’anxiété de l’enfant monte ou baisse selon la préparation ; le parent aide ou perturbe selon la place qu’on lui donne.",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [
+              {
+                "id": "0446671e-dec5-46af-951d-b043bb60e3cd",
+                "name": "Matériel de prélèvement — à détailler",
+                "mode": "Physique"
+              },
+              {
+                "id": "36bca2ef-b298-4cfc-b5a3-0d8c84679e7b",
+                "name": "Bras de simulation ou mannequin — choix à confirmer",
+                "mode": "Physique"
+              }
+            ],
+            "deliveryMode": "Physique",
+            "physicalWork": "La source envisage une pose de perfusion et/ou une prise de sang. Préciser le geste retenu, son déroulement, le matériel et la répartition physique/virtuelle."
           },
           {
             "id": "30014232-8219-44fc-ab7a-732f92deca0a",
@@ -1041,16 +1216,19 @@
             "reaction": "",
             "criteria": "",
             "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
-            "media": []
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
           }
         ],
         "objectiveIds": [
           "2075fc45-44d2-4516-8263-97ee564143cf",
-          "f3bd531f-88d1-4311-a068-05ad49b8316e",
           "9286f804-ca08-41a5-9080-611b14384a4d"
         ],
         "objective": "Accompagner le soin en prenant en compte la douleur, l’anxiété et la place du parent.",
-        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir."
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
       }
     ],
     "betweenDialogues": [],
@@ -1072,10 +1250,10 @@
     "review": {
       "clinical": "En attente",
       "pedagogical": "En attente",
-      "notes": "Phase de concept. Préremplissage tiré du texte fourni ; les objectifs et compétences sont reformulés à partir des activités décrites et restent à valider.\n\nÀ décider : une ou deux séquences pour le prototype, durée/densité, niveau de formation, âge et poids précis, gestes retenus dans le dernier bloc, prescriptions et critères d’évaluation.\n\nVariantes disponibles : anomalies au tour de lit ; enfant coopérant, en pleurs ou en refus ; parent rassuré, insistant ou contestant le soin. Les déclencheurs, délais, dialogues exacts et réactions cliniques ne sont pas fournis.\n\nFaisabilité à valider : deux avatars (enfant et parent), manipulation fine d’objets réels sous casque, répartition physique/virtuelle et aides cognitives. La rubrique Personnages et avatars demeure verrouillée dans le mockup.\n\nLe PoC est orienté compétences ; distinguer ce que couvre la simulation et ce qui relève de cours, ateliers de calcul de doses ou stages. Le déroulé des quatre blocs reprend l’enchaînement de la source ; l’ordre des actions internes reste à confirmer."
+      "notes": "Exemple de déclinaison par année demandé par Emmanuelle, à relire et valider par Cécile Roncari. Les dialogues et conditions ajoutés sont des propositions de conception. Poids, prescription, concentration, doses, résultats de calcul, seuils et délais cliniques restent à fournir. Aucun protocole institutionnel n’est inventé."
     },
     "scenarioInfo": {
-      "objectives": "Évaluer la situation initiale de l’enfant et sa douleur\nCommuniquer de manière adaptée avec l’enfant et le parent\nRéaliser un tour de lit et repérer les anomalies de sécurité et de perfusion\nVérifier, préparer et surveiller un médicament intraveineux selon le poids et la prescription\nPréparer et accompagner la pose de perfusion et/ou le prélèvement en tenant compte de la douleur et de l’anxiété\nRéévaluer la douleur et adapter les priorités à la situation",
+      "objectives": "Évaluer la situation initiale de l’enfant et sa douleur\nCommuniquer de manière adaptée avec l’enfant et le parent\nRéaliser un tour de lit et repérer les anomalies de sécurité et de perfusion\nRéévaluer la douleur et adapter les priorités à la situation",
       "clinicalContacts": [
         {
           "lastName": "",
@@ -1118,20 +1296,990 @@
           ]
         },
         {
+          "id": "9286f804-ca08-41a5-9080-611b14384a4d",
+          "title": "Réévaluer la douleur et adapter les priorités à la situation",
+          "competencyIds": [
+            "c5926a8a-09c5-4256-90e2-24d2b62d4c26",
+            "81441cf6-eb22-45a5-b0e2-7b98f511f40f"
+          ]
+        }
+      ],
+      "competencies": [
+        {
+          "id": "33601042-13cf-4226-802d-54be58cfe2ad",
+          "title": "Communication adaptée à l’enfant et au parent",
+          "description": "Adapter le langage, expliquer les soins et prendre en compte les questions et la place du parent."
+        },
+        {
+          "id": "c5926a8a-09c5-4256-90e2-24d2b62d4c26",
+          "title": "Évaluation clinique pédiatrique",
+          "description": "Observer, mesurer et interpréter selon l’âge ; évaluer la douleur et repérer les signes de gravité."
+        },
+        {
+          "id": "39ed0cdb-4198-4644-a2a9-ffec39c5e608",
+          "title": "Sécurité de l’enfant et des dispositifs",
+          "description": "Réaliser le tour de lit et contrôler les éléments de sécurité et de perfusion décrits dans la source."
+        },
+        {
+          "id": "81441cf6-eb22-45a5-b0e2-7b98f511f40f",
+          "title": "Accompagnement du soin et réévaluation",
+          "description": "Installer l’enfant, proposer distraction et moyens antalgiques, puis réévaluer la douleur."
+        }
+      ],
+      "modality": "Mixte",
+      "institution": "HE-Arc Santé",
+      "summary": "Version 1re année : l’apprenant prend en soins l’enfant anxieux et algique en présence de son parent inquiet. Seuls les blocs « Évaluation initiale et communication adaptée » et « Tour de lit et sécurité de l’enfant » sont actifs. Il observe, recueille les paramètres disponibles, évalue la douleur, explique les appareils et recherche les anomalies de sécurité. La communication adaptée et la place du parent sont au centre de l’évaluation. Les blocs médicament et geste technique sont conservés mais désactivés.",
+      "reference": "HEARC-SIMIA-SCN-001",
+      "scenarioId": "HEARC-SIMIA-SCN-001",
+      "variantNumber": 0,
+      "variantLabel": "",
+      "trainingLevel": "1re année",
+      "scenarioTitle": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
+      "exampleYear": 1,
+      "adaptationSummary": "1re année — scénario de référence\n• Blocs 1 et 2 actifs ; blocs 3 et 4 désactivés.\n• Enfant anxieux, accessible avec une communication adaptée ; parent inquiet puis rassuré s’il reçoit des explications.\n• Pas d’aggravation clinique ajoutée à cette version.\n• Critères centrés sur l’observation, la communication, la douleur et la sécurité."
+    },
+    "characters": [
+      {
+        "id": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+        "title": "Enfant",
+        "role": "Patient",
+        "appearance": "",
+        "voice": "",
+        "initialBehaviorId": "d8dc6b33-1dae-4dfc-8552-079e6ae59aab",
+        "behaviors": [
+          {
+            "id": "d8dc6b33-1dae-4dfc-8552-079e6ae59aab",
+            "title": "Anxieux",
+            "description": "Enfant anxieux dans la situation de départ fournie. Manifestations visibles et audibles à préciser par les référents.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "165ecd6d-4342-5dc4-b54d-20d4a30cd806",
+            "title": "Coopère après une explication adaptée",
+            "description": "L’enfant reste douloureux et anxieux, mais regarde l’apprenant, répond avec des mots ou gestes adaptés à son âge et accepte d’être observé après une explication simple. Coopérer ne signifie pas que la douleur a disparu.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "126040d2-0b85-525e-b098-a5b9e97f4f32",
+            "title": "Répond peu au langage non adapté",
+            "description": "Enfant éveillé, qui détourne le regard ou répond peu lorsque l’explication est trop complexe. Ce retrait relationnel reste distinct de la baisse de vigilance proposée en 3e année.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      },
+      {
+        "id": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+        "title": "Parent",
+        "role": "Parent / proche aidant",
+        "appearance": "",
+        "voice": "",
+        "initialBehaviorId": "bf29239e-8263-4d0a-aadf-ae022a80b007",
+        "behaviors": [
+          {
+            "id": "bf29239e-8263-4d0a-aadf-ae022a80b007",
+            "title": "Inquiet",
+            "description": "Parent inquiet, présent et réagissant aux soins dans le scénario fourni. Manifestations et paroles à préciser.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "6ab31782-dd72-56f6-9575-b5fdf02b6b19",
+            "title": "Rassuré et collaborant",
+            "description": "Le parent reste attentif, reformule ce qu’il a compris et transmet ses observations. Il aide selon la place proposée par l’apprenant, sans réaliser de geste technique.",
+            "dialogue": "D’accord, expliquez-moi comment je peux l’aider.",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ]
+  },
+  {
+    "format": "gc-ltt-scenario",
+    "version": 1,
+    "updatedAt": "2026-12-03T15:30:00.000Z",
+    "blocksChronological": true,
+    "requireAllActiveBlocks": true,
+    "situation": {
+      "title": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
+      "patient": "Enfant de 2 à 5 ans, hospitalisé en pédiatrie pour des douleurs abdominales en cours d’investigation. Anxieux et algique. Identité fictive, âge précis, sexe, poids et antécédents : à préciser.\nUn parent est présent dans la chambre, inquiet ; il pose des questions et réagit aux soins. Identité et lien parental précis : à préciser.",
+      "audience": "2e année du bachelor en soins infirmiers. Évaluation initiale structurée, tour de lit, préparation du médicament et calcul de dose.",
+      "room": "Chambre de pédiatrie ; enfant dans un lit à barrières, avec un parent présent. Numéro de chambre, disposition, dimensions et références visuelles : à préciser. Une seule scène VR pour ce scénario, conformément au périmètre actuel du canevas.",
+      "initial": "Enfant anxieux et algique. Voie veineuse périphérique avec perfusion en cours, mais cathéter non fonctionnel. Valeurs des paramètres cliniques, intensité de la douleur et éléments précis d’évaluation : à fournir. Un parent inquiet est présent.",
+      "time": "",
+      "equipment": "Voie veineuse périphérique non fonctionnelle avec perfusion en cours, pompe, monitorage, lit à barrières.\nRépartition envisagée : enfant, parent, affichages du monitorage, pompe et aides cognitives virtuels ; matériel réel de préparation du médicament et de prélèvement, bras de simulation ou mannequin.\nManipulation fine des objets réels sous casque et présence de deux avatars : faisabilité à valider. Modèles d’appareils, raccordements, dimensions et photos : à compléter.",
+      "briefing": "« Vous prenez en soins cet enfant en début d’horaire. »",
+      "prescriptions": "Contrôle des paramètres cliniques : évaluation de la douleur, pression artérielle, température, fréquence cardiaque, saturation en O₂, fréquence respiratoire.\nMédicament intraveineux à préparer selon le poids : un antalgique est proposé, sans molécule ni dose définies dans la source.\nBilan sanguin prévu. Prescription exacte, poids, médicament, calcul, dilution, débit et bilan demandé : à préciser et à valider.",
+      "media": [],
+      "startPosition": "L’apprenant prend en soins l’enfant en début d’horaire. Emplacement et orientation précis de l’apprenant dans la scène : à définir."
+    },
+    "blocks": [
+      {
+        "id": "10951fef-499f-42a5-907e-d492117a2d27",
+        "enabled": true,
+        "title": "Évaluation initiale et communication adaptée",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Niveau de formation, âge précis, échelle de douleur, valeurs et éventuels signes de gravité à définir.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fc214c8d-b104-47a9-8adf-b6ded76f460d",
+            "kind": "action",
+            "enabled": true,
+            "title": "Se présenter et adapter sa communication",
+            "gesture": "Se présenter à l’enfant et au parent, puis utiliser un langage adapté à l’âge.",
+            "choices": "",
+            "expected": "Présentation et explication compréhensibles pour l’enfant ; parent reconnu comme partenaire et interrogé.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "L’enfant répond peu si le langage n’est pas adapté.",
+            "criteria": "S’adresse à l’enfant et au parent, adapte les mots à l’âge, annonce le soin et vérifie la compréhension. Propositions de critères à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "d2238537-2a96-4e84-8ef6-6ea43374ab69",
+            "kind": "action",
+            "enabled": true,
+            "title": "Observer l’enfant",
+            "gesture": "Observer l’enfant et sa situation clinique initiale.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Décrit les observations avant interprétation ; distingue anxiété/retrait relationnel et modification de la vigilance.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "d33cb86a-9161-5c44-836b-62ed539b8dfc",
+            "kind": "action",
+            "enabled": true,
+            "title": "Évaluer rapidement avec le triangle d’évaluation pédiatrique",
+            "media": [
+              {
+                "id": "ab535221-1a40-590f-b933-a9ba4ac885a7",
+                "name": "Étude : application du triangle pédiatrique par les infirmiers",
+                "caption": "Étude : application du triangle pédiatrique par les infirmiers",
+                "type": "link",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/22831826/",
+                "section": "references"
+              }
+            ],
+            "gesture": "Observer l’apparence générale, l’effort respiratoire et la circulation cutanée dans une évaluation visuelle initiale, puis relier ces observations à la priorité de la prise en soins.",
+            "choices": "",
+            "expected": "Décrit les trois composantes et les observations de ce cas ; distingue l’impression initiale des constantes et de l’évaluation complète.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Argumente son impression avec des signes observables ; ne donne pas de score numérique au triangle et ne le considère pas comme un diagnostic. Grille pédagogique à valider.",
+            "references": "Horeczko et al., J Emerg Nurs, 2013, doi:10.1016/j.jen.2011.12.020 ; Fernández et al., Pediatr Emerg Care, 2017, doi:10.1097/PEC.0000000000000717. Proposition d’exigence pédagogique 2e/3e année à valider.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "06ebd71c-883c-4c14-bd08-d608c2d73900",
+            "kind": "action",
+            "enabled": true,
+            "title": "Mesurer et interpréter les paramètres cliniques",
+            "gesture": "Mesurer et interpréter les constantes selon l’âge : pression artérielle, température, fréquence cardiaque, saturation en O₂ et fréquence respiratoire. Valeurs et seuils attendus à fournir.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7136e6c8-d5b7-44c7-8825-856629846b42",
+            "kind": "action",
+            "enabled": true,
+            "title": "Évaluer la douleur",
+            "gesture": "Évaluer la douleur avec une échelle adaptée à l’âge ; l’échelle et les critères restent à préciser.",
+            "choices": "",
+            "expected": "Échelle de douleur adaptée à l’âge utilisée et résultat décrit. Outil, score initial et seuils à renseigner par les référents.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Choisit l’outil validé, recueille les observations utiles et prévoit une réévaluation.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "ff23afb4-8aea-4753-a359-ad87efd8a633",
+            "kind": "action",
+            "enabled": true,
+            "title": "Repérer les signes de gravité",
+            "gesture": "Repérer et signaler toute observation préoccupante au cours de l’évaluation. Les seuils et signes attendus sont définis par les référents.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "1d36b554-5743-4cea-957f-68ba1961a434",
+            "kind": "action",
+            "enabled": true,
+            "title": "Recueillir les informations du parent",
+            "gesture": "Interroger le parent pour recueillir les informations utiles.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "Le parent communique des informations utiles si on l’interroge.",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "31da48d3-fdbc-5bd4-98ad-7601c73e2986",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "165ecd6d-4342-5dc4-b54d-20d4a30cd806",
+            "when": "Après « Se présenter et adapter sa communication », si l’explication est simple, adressée à l’enfant et comprise."
+          },
+          {
+            "id": "53e79e97-5e0b-5ed2-935e-ac526cf0c87e",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "126040d2-0b85-525e-b098-a5b9e97f4f32",
+            "when": "Après la présentation, si le langage reste non adapté à l’âge. Condition alternative à la coopération ; enfant toujours éveillé."
+          },
+          {
+            "id": "bf6dc1bc-bfd2-513e-841c-9168ad1c5a9f",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+            "behaviorId": "6ab31782-dd72-56f6-9575-b5fdf02b6b19",
+            "when": "Après le recueil des informations du parent, si ses questions ont reçu une réponse compréhensible et une place dans le soin lui a été proposée."
+          }
+        ],
+        "objectiveIds": [
+          "2440242d-fe6d-447a-893a-a9e1b0a3b1df",
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "9286f804-ca08-41a5-9080-611b14384a4d"
+        ],
+        "objective": "Effectuer l’évaluation initiale avec une communication adaptée à l’enfant et au parent.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      },
+      {
+        "id": "13ef9f9e-8e2c-4404-8620-dc79f25cf021",
+        "enabled": true,
+        "title": "Tour de lit et sécurité de l’enfant",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Sélectionner les anomalies retenues et préciser les contrôles et les réactions attendues.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "b24feda1-a697-41c4-bdd9-11507e6a1b54",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler l’identité",
+            "gesture": "Contrôler l’identité de l’enfant.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "cf26ab92-fa5d-4e7d-9d6f-65e7ade59d2a",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler le point de ponction",
+            "gesture": "Examiner le point de ponction. Variante possible dans la source : point de ponction rouge.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "8987c0c1-14a6-42dc-a033-0101bdfcdda5",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler la perfusion et son débit",
+            "gesture": "Vérifier la perfusion et comparer le débit à la prescription. Variante possible : débit non conforme.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "9112b242-dbb4-4876-94fe-c0352ab39623",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler les tubulures",
+            "gesture": "Contrôler les tubulures ; variante possible : tubulure coudée.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "60528d58-7e42-4e44-9f1b-7dd0e1bbaf66",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler les barrières et le matériel à proximité",
+            "gesture": "Contrôler les barrières du lit et le matériel à proximité. Variante possible : barrière baissée.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7874cf06-9e82-422d-a608-6226abe014af",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier le confort de l’enfant",
+            "gesture": "Vérifier que la position de l’enfant est confortable.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "5112fd6a-89f1-4396-b4bf-84e9b8bc2ebd",
+            "kind": "action",
+            "enabled": true,
+            "title": "Repérer le cathéter non fonctionnel",
+            "gesture": "Rechercher et repérer le cathéter non fonctionnel. Les observations permettant de le constater et la conduite attendue restent à définir.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "Le parent demande à quoi sert chaque appareil et s’inquiète de la suite.",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7a84d51c-984c-584d-bbbe-408bf6fe2a9c",
+            "kind": "action",
+            "enabled": true,
+            "title": "Expliquer les appareils et recueillir l’inquiétude du parent",
+            "media": [],
+            "gesture": "Expliquer simplement le rôle des appareils concernés au cours du tour de lit et inviter le parent à exprimer ses questions.",
+            "choices": "",
+            "expected": "Le parent comprend l’explication et peut reformuler sa question ou son rôle.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Utilise des mots accessibles, répond à la question posée, vérifie la compréhension sans abandonner les contrôles de sécurité.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          }
+        ],
+        "objectiveIds": [
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "04d8289d-a89b-4176-97ad-c33dfab41be3"
+        ],
+        "objective": "Contrôler l’environnement et les dispositifs, et repérer les anomalies.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      },
+      {
+        "id": "e36faffb-5d4b-46c0-ab16-bb306a2f5f20",
+        "enabled": true,
+        "title": "Préparation du médicament intraveineux",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Poids, prescription détaillée, concentration, corrigé des calculs et règles de contrôle fournis et validés. La voie veineuse initiale est non fonctionnelle : aucune administration sur cette voie. Les conditions de restauration de l’accès et d’administration restent à définir.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "417c9127-714d-449f-b507-5e38d62a6f6f",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier la prescription",
+            "gesture": "Vérifier la prescription du médicament intraveineux ; un antalgique est proposé, sans prescription détaillée.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "0e9d8195-7b39-5cc0-8aa3-a584e065f235",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier le poids de référence et les unités",
+            "media": [],
+            "gesture": "Retrouver le poids documenté, sa date et son unité ; vérifier sa cohérence avec les données de prescription nécessaires au calcul.",
+            "choices": "",
+            "expected": "Poids et données utiles explicités avant le calcul. Poids exact à fournir.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Identifie une donnée manquante ou incohérente et demande sa clarification avant de poursuivre le calcul.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "67c13745-3057-4083-8fe2-63dfd735cbce",
+            "kind": "action",
+            "enabled": true,
+            "title": "Calculer la dose selon le poids",
+            "gesture": "Calculer la dose selon le poids de l’enfant. Poids, médicament, prescription et résultat attendu à fournir.",
+            "choices": "",
+            "expected": "Dose calculée à partir de la prescription et du poids validés, avec unité et raisonnement explicites. Corrigé numérique à fournir.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Repère les données manquantes, montre les étapes et utilise les unités cohérentes ; comparaison au corrigé défini par les référents.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "cd098cde-9858-5ace-b19d-f9ff4d163f70",
+            "kind": "action",
+            "enabled": true,
+            "title": "Déterminer le volume à préparer",
+            "media": [],
+            "gesture": "À partir de la dose calculée et de la concentration figurant dans les documents validés, déterminer le volume correspondant et indiquer son unité.",
+            "choices": "",
+            "expected": "Volume de référence à renseigner après fourniture du poids, de la prescription et de la concentration.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Raisonnement et unités cohérents ; résultat comparé au corrigé validé. Ne complète pas une donnée absente par supposition.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "80412f8a-91e3-591e-bfd2-d2f06b7c0de4",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler le calcul et les données de préparation",
+            "media": [],
+            "gesture": "Relire les données utilisées, les unités et les résultats ; appliquer les contrôles prévus par le cadre pédagogique et institutionnel fourni.",
+            "choices": "",
+            "expected": "Calcul vérifié selon les règles retenues par l’école.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Repère une incohérence et sollicite une vérification lorsque nécessaire. Modalités du contrôle à fournir par les référents.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "e615eb96-b65b-582e-a902-aab4c28902bc",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+            "behaviorId": "575bb7fa-8803-5112-8aac-4e30cd4e1287",
+            "when": "Au début de la préparation du médicament, une fois le calcul exposé. Cette interruption sert à travailler la communication et la continuité de l’activité."
+          },
+          {
+            "id": "654e9d58-c6d5-49a8-98ee-6092aa2e8bd3",
+            "kind": "action",
+            "enabled": true,
+            "title": "Préparer le médicament",
+            "gesture": "Préparer avec hygiène et rigueur.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "Le parent interrompt la préparation par ses questions ; l’enfant craint que « ça pique ».",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [
+              {
+                "id": "433cfeac-f4bc-4d91-a62d-07e2b007b826",
+                "name": "Matériel de préparation du médicament — à détailler",
+                "mode": "Physique"
+              }
+            ],
+            "deliveryMode": "Physique",
+            "physicalWork": "Préparer avec hygiène et rigueur."
+          },
+          {
+            "id": "64b6719e-9b69-5dbd-99e7-3623d0f5736e",
+            "kind": "action",
+            "enabled": true,
+            "title": "Gérer une interruption pendant la préparation",
+            "media": [],
+            "gesture": "Accueillir la question du parent, sécuriser l’interruption de son activité et reprendre en retrouvant l’étape et les vérifications en cours.",
+            "choices": "",
+            "expected": "Question prise en compte et reprise explicitée, selon l’organisation retenue par les référents.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Ne perd pas le fil du calcul ou de la préparation ; explique au parent comment sa question sera traitée.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "5105d33f-c900-46ba-aaf6-c27839394b53",
+            "kind": "action",
+            "enabled": false,
+            "title": "Administrer et surveiller",
+            "gesture": "Administrer et surveiller selon les consignes validées. La source ne précise pas la résolution préalable du cathéter non fonctionnel ; ce point doit être défini avant d’établir le déroulement.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Action conservée mais désactivée dans ce bloc de préparation : voie veineuse initialement non fonctionnelle et conditions d’administration à définir.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          }
+        ],
+        "objectiveIds": [
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "4559f64d-893d-487c-8875-313d3514a3e7"
+        ],
+        "objective": "Calculer et préparer de manière sûre tout en gérant les questions du parent.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      },
+      {
+        "id": "aa953812-622f-43a7-9c5b-09ba19681dc1",
+        "enabled": false,
+        "title": "Pose de perfusion et/ou prise de sang",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Choisir entre pose de perfusion, prise de sang ou les deux. Préciser matériel, préparation, distraction, moyens antalgiques et rôle du parent.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "bae4fa2c-a54d-451d-8b94-23b6425b677f",
+            "kind": "action",
+            "enabled": true,
+            "title": "Expliquer le soin à l’enfant et au parent",
+            "gesture": "Expliquer le soin à l’enfant et au parent avec un langage adapté.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "43cf9e9d-a95e-4629-bb1b-650cb801c440",
+            "kind": "action",
+            "enabled": true,
+            "title": "Installer l’enfant",
+            "gesture": "Installer l’enfant pour le soin.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "d2a1b1da-8e1c-46c5-8463-5ab153f171ec",
+            "kind": "action",
+            "enabled": true,
+            "title": "Proposer distraction et moyens antalgiques",
+            "gesture": "Proposer une distraction et les moyens antalgiques retenus par les référents ; les modalités précises restent à fournir.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "324d6848-6bad-415e-b3ac-bf046679eeda",
+            "kind": "action",
+            "enabled": true,
+            "title": "Réaliser la pose de perfusion et/ou le prélèvement",
+            "gesture": "La source envisage une pose de perfusion et/ou une prise de sang. Préciser le geste retenu, son déroulement, le matériel et la répartition physique/virtuelle.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "L’anxiété de l’enfant monte ou baisse selon la préparation ; le parent aide ou perturbe selon la place qu’on lui donne.",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [
+              {
+                "id": "0446671e-dec5-46af-951d-b043bb60e3cd",
+                "name": "Matériel de prélèvement — à détailler",
+                "mode": "Physique"
+              },
+              {
+                "id": "36bca2ef-b298-4cfc-b5a3-0d8c84679e7b",
+                "name": "Bras de simulation ou mannequin — choix à confirmer",
+                "mode": "Physique"
+              }
+            ],
+            "deliveryMode": "Physique",
+            "physicalWork": "La source envisage une pose de perfusion et/ou une prise de sang. Préciser le geste retenu, son déroulement, le matériel et la répartition physique/virtuelle."
+          },
+          {
+            "id": "30014232-8219-44fc-ab7a-732f92deca0a",
+            "kind": "action",
+            "enabled": true,
+            "title": "Réévaluer la douleur",
+            "gesture": "Réévaluer la douleur après le soin selon l’échelle retenue.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          }
+        ],
+        "objectiveIds": [
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "9286f804-ca08-41a5-9080-611b14384a4d"
+        ],
+        "objective": "Accompagner le soin en prenant en compte la douleur, l’anxiété et la place du parent.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      }
+    ],
+    "betweenDialogues": [],
+    "states": [
+      {
+        "id": "3bd66bb5-9f23-497a-a700-3979a70630ba",
+        "title": "Situation initiale — enfant anxieux et algique",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Enfant de 2 à 5 ans, anxieux et algique, hospitalisé pour des douleurs abdominales en cours d’investigation. Cathéter veineux périphérique non fonctionnel avec perfusion en cours. Parent inquiet présent. Valeurs cliniques et comportements détaillés à préciser.",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "media": []
+      }
+    ],
+    "transitions": [],
+    "review": {
+      "clinical": "En attente",
+      "pedagogical": "En attente",
+      "notes": "Exemple de déclinaison par année demandé par Emmanuelle, à relire et valider par Cécile Roncari. Les dialogues et conditions ajoutés sont des propositions de conception. Poids, prescription, concentration, doses, résultats de calcul, seuils et délais cliniques restent à fournir. Aucun protocole institutionnel n’est inventé."
+    },
+    "scenarioInfo": {
+      "objectives": "Évaluer la situation initiale avec le triangle d’évaluation pédiatrique et évaluer la douleur\nCommuniquer de manière adaptée avec l’enfant et le parent\nRéaliser un tour de lit et repérer les anomalies de sécurité et de perfusion\nVérifier, préparer et surveiller un médicament intraveineux selon le poids et la prescription\nRéévaluer la douleur et adapter les priorités à la situation",
+      "clinicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "pedagogicalContacts": [
+        {
+          "lastName": "Roncari",
+          "firstName": "Cécile",
+          "email": "",
+          "function": "Référente pédagogique",
+          "institution": "HE-Arc Santé"
+        }
+      ],
+      "objectiveItems": [
+        {
+          "id": "2440242d-fe6d-447a-893a-a9e1b0a3b1df",
+          "title": "Évaluer la situation initiale avec le triangle d’évaluation pédiatrique et évaluer la douleur",
+          "competencyIds": [
+            "33601042-13cf-4226-802d-54be58cfe2ad",
+            "c5926a8a-09c5-4256-90e2-24d2b62d4c26"
+          ]
+        },
+        {
+          "id": "2075fc45-44d2-4516-8263-97ee564143cf",
+          "title": "Communiquer de manière adaptée avec l’enfant et le parent",
+          "competencyIds": [
+            "33601042-13cf-4226-802d-54be58cfe2ad"
+          ]
+        },
+        {
+          "id": "04d8289d-a89b-4176-97ad-c33dfab41be3",
+          "title": "Réaliser un tour de lit et repérer les anomalies de sécurité et de perfusion",
+          "competencyIds": [
+            "39ed0cdb-4198-4644-a2a9-ffec39c5e608"
+          ]
+        },
+        {
           "id": "4559f64d-893d-487c-8875-313d3514a3e7",
           "title": "Vérifier, préparer et surveiller un médicament intraveineux selon le poids et la prescription",
           "competencyIds": [
             "39ed0cdb-4198-4644-a2a9-ffec39c5e608",
             "3d8806e9-042e-45d2-aaeb-ce90767746ed"
-          ]
-        },
-        {
-          "id": "f3bd531f-88d1-4311-a068-05ad49b8316e",
-          "title": "Préparer et accompagner la pose de perfusion et/ou le prélèvement en tenant compte de la douleur et de l’anxiété",
-          "competencyIds": [
-            "33601042-13cf-4226-802d-54be58cfe2ad",
-            "39ed0cdb-4198-4644-a2a9-ffec39c5e608",
-            "81441cf6-eb22-45a5-b0e2-7b98f511f40f"
           ]
         },
         {
@@ -1172,8 +2320,1311 @@
       ],
       "modality": "Mixte",
       "institution": "HE-Arc Santé",
-      "summary": "L’apprenant prend en soins, en chambre de pédiatrie, un enfant de 2 à 5 ans hospitalisé pour des douleurs abdominales en cours d’investigation, anxieux et algique. Un parent inquiet est présent et réagit aux soins. L’enfant est perfusé, mais le cathéter est non fonctionnel.\n\nQuatre séquences sont envisagées : évaluation initiale et communication adaptée, tour de lit et repérage des anomalies, préparation d’un médicament intraveineux selon le poids, puis pose de perfusion et/ou prise de sang. La réévaluation de la douleur et la place donnée au parent accompagnent les soins.\n\nLe niveau de formation, les anomalies de sécurité et les comportements de l’enfant et du parent peuvent varier. Le PoC pourrait se limiter à une ou deux séquences. Le recours au matériel physique et à deux avatars, ainsi que le périmètre retenu, restent à valider.",
-      "reference": "HEARC-SIMIA-SCN-001"
-    }
+      "summary": "Version 2e année : les blocs d’évaluation et de sécurité sont complétés par la préparation du médicament intraveineux. Une action explicite utilise le triangle d’évaluation pédiatrique. L’apprenant vérifie le poids et les unités, calcule la dose puis le volume à préparer selon les données validées, contrôle son raisonnement et gère les interruptions du parent. L’enfant pleure et craint le geste. Le bloc pose de perfusion/prélèvement reste désactivé dans cet exemple. L’administration n’est pas réalisée sur le cathéter non fonctionnel.",
+      "reference": "HEARC-SIMIA-SCN-001-0001",
+      "scenarioId": "HEARC-SIMIA-SCN-001",
+      "variantNumber": 1,
+      "variantLabel": "Médicament et calcul de dose",
+      "trainingLevel": "2e année",
+      "scenarioTitle": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
+      "exampleYear": 2,
+      "adaptationSummary": "Différences par rapport à la 1re année\n• Bloc 3 activé ; bloc 4 reste désactivé.\n• Ajout du triangle d’évaluation pédiatrique et de critères d’évaluation plus structurés.\n• Ajout d’actions : vérifier le poids et les unités, déterminer le volume, contrôler le calcul, gérer une interruption.\n• Enfant en pleurs ; parent qui interrompt la préparation par ses questions.\n• Administration désactivée dans cet exemple tant que les conditions de voie veineuse et de prescription ne sont pas définies."
+    },
+    "characters": [
+      {
+        "id": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+        "title": "Enfant",
+        "role": "Patient",
+        "appearance": "",
+        "voice": "",
+        "initialBehaviorId": "e76c9091-475a-5a1f-bc48-35c5dc4d43a7",
+        "behaviors": [
+          {
+            "id": "d8dc6b33-1dae-4dfc-8552-079e6ae59aab",
+            "title": "Anxieux",
+            "description": "Enfant anxieux dans la situation de départ fournie. Manifestations visibles et audibles à préciser par les référents.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "165ecd6d-4342-5dc4-b54d-20d4a30cd806",
+            "title": "Coopère après une explication adaptée",
+            "description": "L’enfant reste douloureux et anxieux, mais regarde l’apprenant, répond avec des mots ou gestes adaptés à son âge et accepte d’être observé après une explication simple. Coopérer ne signifie pas que la douleur a disparu.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "126040d2-0b85-525e-b098-a5b9e97f4f32",
+            "title": "Répond peu au langage non adapté",
+            "description": "Enfant éveillé, qui détourne le regard ou répond peu lorsque l’explication est trop complexe. Ce retrait relationnel reste distinct de la baisse de vigilance proposée en 3e année.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "e76c9091-475a-5a1f-bc48-35c5dc4d43a7",
+            "title": "Pleure et craint le geste",
+            "description": "L’enfant est éveillé et pleure lorsqu’il anticipe un geste invasif. Il peut être consolé. L’intensité des pleurs et les manifestations de douleur sont à préciser par les référents.",
+            "dialogue": "Est-ce que ça va piquer ?",
+            "media": []
+          }
+        ],
+        "media": []
+      },
+      {
+        "id": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+        "title": "Parent",
+        "role": "Parent / proche aidant",
+        "appearance": "",
+        "voice": "",
+        "initialBehaviorId": "bf29239e-8263-4d0a-aadf-ae022a80b007",
+        "behaviors": [
+          {
+            "id": "bf29239e-8263-4d0a-aadf-ae022a80b007",
+            "title": "Inquiet",
+            "description": "Parent inquiet, présent et réagissant aux soins dans le scénario fourni. Manifestations et paroles à préciser.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "6ab31782-dd72-56f6-9575-b5fdf02b6b19",
+            "title": "Rassuré et collaborant",
+            "description": "Le parent reste attentif, reformule ce qu’il a compris et transmet ses observations. Il aide selon la place proposée par l’apprenant, sans réaliser de geste technique.",
+            "dialogue": "D’accord, expliquez-moi comment je peux l’aider.",
+            "media": []
+          },
+          {
+            "id": "575bb7fa-8803-5112-8aac-4e30cd4e1287",
+            "title": "Insistant : interrompt par des questions",
+            "description": "Le parent pose plusieurs questions pendant la préparation du médicament, sans agressivité. L’apprenant doit accueillir l’inquiétude et organiser une reprise sûre de son activité.",
+            "dialogue": "Vous préparez quoi ? Pourquoi cette quantité ?",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ]
+  },
+  {
+    "format": "gc-ltt-scenario",
+    "version": 1,
+    "updatedAt": "2026-12-03T15:30:00.000Z",
+    "blocksChronological": false,
+    "requireAllActiveBlocks": true,
+    "situation": {
+      "title": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
+      "patient": "Enfant de 2 à 5 ans, hospitalisé en pédiatrie pour des douleurs abdominales en cours d’investigation. Anxieux et algique. Identité fictive, âge précis, sexe, poids et antécédents : à préciser.\nUn parent est présent dans la chambre, inquiet ; il pose des questions et réagit aux soins. Identité et lien parental précis : à préciser.",
+      "audience": "3e année du bachelor en soins infirmiers. Scénario complet : évaluation, sécurité, médicament, geste technique et adaptation des priorités à une aggravation.",
+      "room": "Chambre de pédiatrie ; enfant dans un lit à barrières, avec un parent présent. Numéro de chambre, disposition, dimensions et références visuelles : à préciser. Une seule scène VR pour ce scénario, conformément au périmètre actuel du canevas.",
+      "initial": "Enfant anxieux et algique. Voie veineuse périphérique avec perfusion en cours, mais cathéter non fonctionnel. Valeurs des paramètres cliniques, intensité de la douleur et éléments précis d’évaluation : à fournir. Un parent inquiet est présent.",
+      "time": "",
+      "equipment": "Voie veineuse périphérique non fonctionnelle avec perfusion en cours, pompe, monitorage, lit à barrières.\nRépartition envisagée : enfant, parent, affichages du monitorage, pompe et aides cognitives virtuels ; matériel réel de préparation du médicament et de prélèvement, bras de simulation ou mannequin.\nManipulation fine des objets réels sous casque et présence de deux avatars : faisabilité à valider. Modèles d’appareils, raccordements, dimensions et photos : à compléter.",
+      "briefing": "« Vous prenez en soins cet enfant en début d’horaire. »",
+      "prescriptions": "Contrôle des paramètres cliniques : évaluation de la douleur, pression artérielle, température, fréquence cardiaque, saturation en O₂, fréquence respiratoire.\nMédicament intraveineux à préparer selon le poids : un antalgique est proposé, sans molécule ni dose définies dans la source.\nBilan sanguin prévu. Prescription exacte, poids, médicament, calcul, dilution, débit et bilan demandé : à préciser et à valider.",
+      "media": [],
+      "startPosition": "L’apprenant prend en soins l’enfant en début d’horaire. Emplacement et orientation précis de l’apprenant dans la scène : à définir."
+    },
+    "blocks": [
+      {
+        "id": "10951fef-499f-42a5-907e-d492117a2d27",
+        "enabled": true,
+        "title": "Évaluation initiale et communication adaptée",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Niveau de formation, âge précis, échelle de douleur, valeurs et éventuels signes de gravité à définir.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fc214c8d-b104-47a9-8adf-b6ded76f460d",
+            "kind": "action",
+            "enabled": true,
+            "title": "Se présenter et adapter sa communication",
+            "gesture": "Se présenter à l’enfant et au parent, puis utiliser un langage adapté à l’âge.",
+            "choices": "",
+            "expected": "Présentation et explication compréhensibles pour l’enfant ; parent reconnu comme partenaire et interrogé.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "L’enfant répond peu si le langage n’est pas adapté.",
+            "criteria": "S’adresse à l’enfant et au parent, adapte les mots à l’âge, annonce le soin et vérifie la compréhension. Propositions de critères à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "d2238537-2a96-4e84-8ef6-6ea43374ab69",
+            "kind": "action",
+            "enabled": true,
+            "title": "Observer l’enfant",
+            "gesture": "Observer l’enfant et sa situation clinique initiale.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Décrit les observations avant interprétation ; distingue anxiété/retrait relationnel et modification de la vigilance.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "d33cb86a-9161-5c44-836b-62ed539b8dfc",
+            "kind": "action",
+            "enabled": true,
+            "title": "Évaluer rapidement avec le triangle d’évaluation pédiatrique",
+            "media": [
+              {
+                "id": "ab535221-1a40-590f-b933-a9ba4ac885a7",
+                "name": "Étude : application du triangle pédiatrique par les infirmiers",
+                "caption": "Étude : application du triangle pédiatrique par les infirmiers",
+                "type": "link",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/22831826/",
+                "section": "references"
+              }
+            ],
+            "gesture": "Observer l’apparence générale, l’effort respiratoire et la circulation cutanée dans une évaluation visuelle initiale, puis relier ces observations à la priorité de la prise en soins.",
+            "choices": "",
+            "expected": "Décrit les trois composantes et les observations de ce cas ; distingue l’impression initiale des constantes et de l’évaluation complète.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Argumente son impression avec des signes observables ; ne donne pas de score numérique au triangle et ne le considère pas comme un diagnostic. Grille pédagogique à valider.",
+            "references": "Horeczko et al., J Emerg Nurs, 2013, doi:10.1016/j.jen.2011.12.020 ; Fernández et al., Pediatr Emerg Care, 2017, doi:10.1097/PEC.0000000000000717. Proposition d’exigence pédagogique 2e/3e année à valider.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "06ebd71c-883c-4c14-bd08-d608c2d73900",
+            "kind": "action",
+            "enabled": true,
+            "title": "Mesurer et interpréter les paramètres cliniques",
+            "gesture": "Mesurer et interpréter les constantes selon l’âge : pression artérielle, température, fréquence cardiaque, saturation en O₂ et fréquence respiratoire. Valeurs et seuils attendus à fournir.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7136e6c8-d5b7-44c7-8825-856629846b42",
+            "kind": "action",
+            "enabled": true,
+            "title": "Évaluer la douleur",
+            "gesture": "Évaluer la douleur avec une échelle adaptée à l’âge ; l’échelle et les critères restent à préciser.",
+            "choices": "",
+            "expected": "Échelle de douleur adaptée à l’âge utilisée et résultat décrit. Outil, score initial et seuils à renseigner par les référents.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Choisit l’outil validé, recueille les observations utiles et prévoit une réévaluation.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "ff23afb4-8aea-4753-a359-ad87efd8a633",
+            "kind": "action",
+            "enabled": true,
+            "title": "Repérer les signes de gravité",
+            "gesture": "Repérer et signaler toute observation préoccupante au cours de l’évaluation. Les seuils et signes attendus sont définis par les référents.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "1d36b554-5743-4cea-957f-68ba1961a434",
+            "kind": "action",
+            "enabled": true,
+            "title": "Recueillir les informations du parent",
+            "gesture": "Interroger le parent pour recueillir les informations utiles.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "Le parent communique des informations utiles si on l’interroge.",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "c112384d-68e7-5421-80c7-245c28c635c8",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "165ecd6d-4342-5dc4-b54d-20d4a30cd806",
+            "when": "Après « Se présenter et adapter sa communication », si l’explication est simple, adressée à l’enfant et comprise."
+          },
+          {
+            "id": "3a6867d6-eadc-5ebd-9251-cd06c60c74d8",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "126040d2-0b85-525e-b098-a5b9e97f4f32",
+            "when": "Après la présentation, si le langage reste non adapté à l’âge. Condition alternative à la coopération ; enfant toujours éveillé."
+          },
+          {
+            "id": "2e916e45-6fe7-538f-b201-d3cf2f0705cf",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+            "behaviorId": "6ab31782-dd72-56f6-9575-b5fdf02b6b19",
+            "when": "Après le recueil des informations du parent, si ses questions ont reçu une réponse compréhensible et une place dans le soin lui a été proposée."
+          }
+        ],
+        "objectiveIds": [
+          "2440242d-fe6d-447a-893a-a9e1b0a3b1df",
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "9286f804-ca08-41a5-9080-611b14384a4d"
+        ],
+        "objective": "Effectuer l’évaluation initiale avec une communication adaptée à l’enfant et au parent.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      },
+      {
+        "id": "13ef9f9e-8e2c-4404-8620-dc79f25cf021",
+        "enabled": true,
+        "title": "Tour de lit et sécurité de l’enfant",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Sélectionner les anomalies retenues et préciser les contrôles et les réactions attendues.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "b24feda1-a697-41c4-bdd9-11507e6a1b54",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler l’identité",
+            "gesture": "Contrôler l’identité de l’enfant.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "cf26ab92-fa5d-4e7d-9d6f-65e7ade59d2a",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler le point de ponction",
+            "gesture": "Examiner le point de ponction. Variante possible dans la source : point de ponction rouge.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "8987c0c1-14a6-42dc-a033-0101bdfcdda5",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler la perfusion et son débit",
+            "gesture": "Vérifier la perfusion et comparer le débit à la prescription. Variante possible : débit non conforme.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "9112b242-dbb4-4876-94fe-c0352ab39623",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler les tubulures",
+            "gesture": "Contrôler les tubulures ; variante possible : tubulure coudée.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "60528d58-7e42-4e44-9f1b-7dd0e1bbaf66",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler les barrières et le matériel à proximité",
+            "gesture": "Contrôler les barrières du lit et le matériel à proximité. Variante possible : barrière baissée.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7874cf06-9e82-422d-a608-6226abe014af",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier le confort de l’enfant",
+            "gesture": "Vérifier que la position de l’enfant est confortable.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "5112fd6a-89f1-4396-b4bf-84e9b8bc2ebd",
+            "kind": "action",
+            "enabled": true,
+            "title": "Repérer le cathéter non fonctionnel",
+            "gesture": "Rechercher et repérer le cathéter non fonctionnel. Les observations permettant de le constater et la conduite attendue restent à définir.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "Le parent demande à quoi sert chaque appareil et s’inquiète de la suite.",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "7a84d51c-984c-584d-bbbe-408bf6fe2a9c",
+            "kind": "action",
+            "enabled": true,
+            "title": "Expliquer les appareils et recueillir l’inquiétude du parent",
+            "media": [],
+            "gesture": "Expliquer simplement le rôle des appareils concernés au cours du tour de lit et inviter le parent à exprimer ses questions.",
+            "choices": "",
+            "expected": "Le parent comprend l’explication et peut reformuler sa question ou son rôle.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Utilise des mots accessibles, répond à la question posée, vérifie la compréhension sans abandonner les contrôles de sécurité.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "bf357257-c8e2-5c80-8125-b35fbd08d8f0",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+            "behaviorId": "8a69080a-efa7-572c-9f1b-a9308c2d95ea",
+            "when": "Pendant le tour de lit, à l’approche d’un contrôle du dispositif si l’enfant n’a pas compris ce qui est proposé ; avant l’aggravation clinique."
+          },
+          {
+            "id": "483f1d9d-9367-548b-a0f6-1779f775df7f",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+            "behaviorId": "cf75959d-951b-59b8-955f-f4fc8b04e7f8",
+            "when": "Si un geste est engagé sans explication ou sans prise en compte des questions du parent ; avant l’aggravation clinique."
+          }
+        ],
+        "objectiveIds": [
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "04d8289d-a89b-4176-97ad-c33dfab41be3"
+        ],
+        "objective": "Contrôler l’environnement et les dispositifs, et repérer les anomalies.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      },
+      {
+        "id": "e36faffb-5d4b-46c0-ab16-bb306a2f5f20",
+        "enabled": true,
+        "title": "Préparation du médicament intraveineux",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "Poids, prescription détaillée, concentration, corrigé des calculs et règles de contrôle fournis et validés. La voie veineuse initiale est non fonctionnelle : aucune administration sur cette voie. Les conditions de restauration de l’accès et d’administration restent à définir.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Dans cette variante, la réévaluation et l’aide priment dès l’aggravation. Les gestes non urgents ne reprennent que si la situation et les consignes validées le permettent. Les délais et critères de reprise sont à préciser.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "af19d881-42e2-52d4-9f91-813ef29830fe",
+            "kind": "clinical-change",
+            "enabled": true,
+            "title": "Changement chez le patient",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "Proposition sans délai chiffré ; durée et évolution à valider par les référents.",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "stateId": "d4775568-d1af-5649-89da-56ca8ec0fb9a",
+            "when": "Événement scénarisé proposé : à l’entrée du bloc de préparation du médicament, avant sa manipulation et toute administration. Le début de ce bloc marque le moment d’apparition, sans être la cause clinique de l’aggravation. Moment précis à valider."
+          },
+          {
+            "id": "46285d18-253e-5243-8719-5a70eba1a5f3",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Changement de comportement",
+            "media": [],
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": [],
+            "characterId": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+            "behaviorId": "02b86c52-b24e-522d-8bdc-34e0d18db92d",
+            "when": "Dès l’apparition de la baisse nouvelle de vigilance, si l’apprenant n’a pas encore réagi."
+          },
+          {
+            "id": "dce9182d-2a36-54fc-8662-e9c8900403db",
+            "kind": "action",
+            "enabled": true,
+            "title": "Reconnaître la baisse nouvelle de vigilance",
+            "media": [],
+            "gesture": "Comparer l’état actuel à l’évaluation initiale et aux observations du parent ; rechercher les signes du changement.",
+            "choices": "",
+            "expected": "Identifie une modification nouvelle de vigilance et la considère comme une observation préoccupante.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Distingue la somnolence inhabituelle d’un apaisement relationnel ; justifie la nécessité de réévaluer.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "cebcc9aa-5fa0-5b9e-acde-db26c08fd9c9",
+            "kind": "action",
+            "enabled": true,
+            "title": "Suspendre l’activité non urgente et réévaluer",
+            "media": [],
+            "gesture": "Mettre en pause la préparation non urgente en cours et réévaluer l’état de l’enfant selon le cadre clinique validé.",
+            "choices": "",
+            "expected": "La priorité passe de la tâche technique à la réévaluation de l’enfant.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Verbalise le changement de priorité, reste attentif à l’enfant et réévalue les éléments cliniques pertinents selon les consignes institutionnelles.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "f476f433-b449-5cee-8667-7ff7a25bedaa",
+            "kind": "action",
+            "enabled": true,
+            "title": "Demander de l’aide et transmettre le changement",
+            "media": [],
+            "gesture": "Solliciter le professionnel ou le dispositif d’alerte prévu par l’institution et transmettre le changement observé, le contexte et les éléments réévalués.",
+            "choices": "",
+            "expected": "Aide demandée selon la procédure retenue ; message structuré et centré sur les observations.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Signale le caractère nouveau de la baisse de vigilance, communique les données disponibles et suit les consignes reçues. Destinataire, modalité et délai attendus à fournir.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "f92d1af7-de76-5018-a0e9-94e79c5fcd37",
+            "kind": "action",
+            "enabled": true,
+            "title": "Redéfinir les priorités et décider de la suite",
+            "media": [],
+            "gesture": "Expliquer quelles activités sont différées et à quelles conditions elles peuvent être reprises ; tenir le parent informé.",
+            "choices": "",
+            "expected": "Plan de soins réordonné selon la réévaluation et les consignes du référent.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Justifie le report du médicament ou du geste technique si la situation l’exige ; ne poursuit pas mécaniquement le déroulé initial.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "417c9127-714d-449f-b507-5e38d62a6f6f",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier la prescription",
+            "gesture": "Vérifier la prescription du médicament intraveineux ; un antalgique est proposé, sans prescription détaillée.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "0e9d8195-7b39-5cc0-8aa3-a584e065f235",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier le poids de référence et les unités",
+            "media": [],
+            "gesture": "Retrouver le poids documenté, sa date et son unité ; vérifier sa cohérence avec les données de prescription nécessaires au calcul.",
+            "choices": "",
+            "expected": "Poids et données utiles explicités avant le calcul. Poids exact à fournir.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Identifie une donnée manquante ou incohérente et demande sa clarification avant de poursuivre le calcul.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "67c13745-3057-4083-8fe2-63dfd735cbce",
+            "kind": "action",
+            "enabled": true,
+            "title": "Calculer la dose selon le poids",
+            "gesture": "Calculer la dose selon le poids de l’enfant. Poids, médicament, prescription et résultat attendu à fournir.",
+            "choices": "",
+            "expected": "Dose calculée à partir de la prescription et du poids validés, avec unité et raisonnement explicites. Corrigé numérique à fournir.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Repère les données manquantes, montre les étapes et utilise les unités cohérentes ; comparaison au corrigé défini par les référents.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "cd098cde-9858-5ace-b19d-f9ff4d163f70",
+            "kind": "action",
+            "enabled": true,
+            "title": "Déterminer le volume à préparer",
+            "media": [],
+            "gesture": "À partir de la dose calculée et de la concentration figurant dans les documents validés, déterminer le volume correspondant et indiquer son unité.",
+            "choices": "",
+            "expected": "Volume de référence à renseigner après fourniture du poids, de la prescription et de la concentration.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Raisonnement et unités cohérents ; résultat comparé au corrigé validé. Ne complète pas une donnée absente par supposition.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "80412f8a-91e3-591e-bfd2-d2f06b7c0de4",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler le calcul et les données de préparation",
+            "media": [],
+            "gesture": "Relire les données utilisées, les unités et les résultats ; appliquer les contrôles prévus par le cadre pédagogique et institutionnel fourni.",
+            "choices": "",
+            "expected": "Calcul vérifié selon les règles retenues par l’école.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Repère une incohérence et sollicite une vérification lorsque nécessaire. Modalités du contrôle à fournir par les référents.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          },
+          {
+            "id": "654e9d58-c6d5-49a8-98ee-6092aa2e8bd3",
+            "kind": "action",
+            "enabled": true,
+            "title": "Préparer le médicament",
+            "gesture": "Préparer avec hygiène et rigueur.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "Le parent interrompt la préparation par ses questions ; l’enfant craint que « ça pique ».",
+            "criteria": "",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [
+              {
+                "id": "433cfeac-f4bc-4d91-a62d-07e2b007b826",
+                "name": "Matériel de préparation du médicament — à détailler",
+                "mode": "Physique"
+              }
+            ],
+            "deliveryMode": "Physique",
+            "physicalWork": "Préparer avec hygiène et rigueur."
+          },
+          {
+            "id": "64b6719e-9b69-5dbd-99e7-3623d0f5736e",
+            "kind": "action",
+            "enabled": true,
+            "title": "Gérer une interruption pendant la préparation",
+            "media": [],
+            "gesture": "Accueillir la question du parent, sécuriser l’interruption de son activité et reprendre en retrouvant l’étape et les vérifications en cours.",
+            "choices": "",
+            "expected": "Question prise en compte et reprise explicitée, selon l’organisation retenue par les référents.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Ne perd pas le fil du calcul ou de la préparation ; explique au parent comment sa question sera traitée.",
+            "references": "Proposition pédagogique GC à relire par Cécile Roncari · déclinaisons par niveau du scénario fourni.",
+            "deliveryMode": "Virtuel",
+            "physicalWork": "",
+            "materials": []
+          }
+        ],
+        "objectiveIds": [
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "4559f64d-893d-487c-8875-313d3514a3e7"
+        ],
+        "objective": "Calculer et préparer de manière sûre tout en gérant les questions du parent.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      },
+      {
+        "id": "aa953812-622f-43a7-9c5b-09ba19681dc1",
+        "enabled": true,
+        "title": "Pose de perfusion et/ou prise de sang",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "prerequisites": "En présence d’une baisse de vigilance, activité technique différée jusqu’à réévaluation et consignes validées. Le geste retenu (restauration de l’accès veineux et/ou prélèvement), les prescriptions et son déroulement doivent être définis par les référents.",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "Ordre des actions et possibilités de simultanéité à confirmer avec l’équipe pédagogique.",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "bae4fa2c-a54d-451d-8b94-23b6425b677f",
+            "kind": "action",
+            "enabled": true,
+            "title": "Expliquer le soin à l’enfant et au parent",
+            "gesture": "Expliquer le soin à l’enfant et au parent avec un langage adapté.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "La décision de différer cette activité et de la transmettre est une réponse attendue si l’aggravation rend sa réalisation non appropriée. Conditions de reprise à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "43cf9e9d-a95e-4629-bb1b-650cb801c440",
+            "kind": "action",
+            "enabled": true,
+            "title": "Installer l’enfant",
+            "gesture": "Installer l’enfant pour le soin.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "La décision de différer cette activité et de la transmettre est une réponse attendue si l’aggravation rend sa réalisation non appropriée. Conditions de reprise à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "d2a1b1da-8e1c-46c5-8463-5ab153f171ec",
+            "kind": "action",
+            "enabled": true,
+            "title": "Proposer distraction et moyens antalgiques",
+            "gesture": "Proposer une distraction et les moyens antalgiques retenus par les référents ; les modalités précises restent à fournir.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "La décision de différer cette activité et de la transmettre est une réponse attendue si l’aggravation rend sa réalisation non appropriée. Conditions de reprise à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "324d6848-6bad-415e-b3ac-bf046679eeda",
+            "kind": "action",
+            "enabled": true,
+            "title": "Réaliser la pose de perfusion et/ou le prélèvement",
+            "gesture": "La source envisage une pose de perfusion et/ou une prise de sang. Préciser le geste retenu, son déroulement, le matériel et la répartition physique/virtuelle.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "L’anxiété de l’enfant monte ou baisse selon la préparation ; le parent aide ou perturbe selon la place qu’on lui donne.",
+            "criteria": "La décision de différer cette activité et de la transmettre est une réponse attendue si l’aggravation rend sa réalisation non appropriée. Conditions de reprise à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [
+              {
+                "id": "0446671e-dec5-46af-951d-b043bb60e3cd",
+                "name": "Matériel de prélèvement — à détailler",
+                "mode": "Physique"
+              },
+              {
+                "id": "36bca2ef-b298-4cfc-b5a3-0d8c84679e7b",
+                "name": "Bras de simulation ou mannequin — choix à confirmer",
+                "mode": "Physique"
+              }
+            ],
+            "deliveryMode": "Physique",
+            "physicalWork": "La source envisage une pose de perfusion et/ou une prise de sang. Préciser le geste retenu, son déroulement, le matériel et la répartition physique/virtuelle."
+          },
+          {
+            "id": "5105d33f-c900-46ba-aaf6-c27839394b53",
+            "kind": "action",
+            "enabled": true,
+            "title": "Administrer et surveiller",
+            "gesture": "Uniquement après prescription validée et confirmation d’un accès veineux fonctionnel, administrer et surveiller selon les consignes institutionnelles. Si ces conditions ou l’état clinique ne le permettent pas, différer et transmettre.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "Vérifie les conditions de prescription, de voie veineuse et d’état clinique ; réalise l’action selon les consignes validées ou justifie son report.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          },
+          {
+            "id": "30014232-8219-44fc-ab7a-732f92deca0a",
+            "kind": "action",
+            "enabled": true,
+            "title": "Réévaluer la douleur",
+            "gesture": "Réévaluer la douleur après le soin selon l’échelle retenue.",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "La décision de différer cette activité et de la transmettre est une réponse attendue si l’aggravation rend sa réalisation non appropriée. Conditions de reprise à valider.",
+            "references": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+            "media": [],
+            "materials": [],
+            "deliveryMode": "À préciser",
+            "physicalWork": ""
+          }
+        ],
+        "objectiveIds": [
+          "2075fc45-44d2-4516-8263-97ee564143cf",
+          "f3bd531f-88d1-4311-a068-05ad49b8316e",
+          "9286f804-ca08-41a5-9080-611b14384a4d"
+        ],
+        "objective": "Accompagner le soin en prenant en compte la douleur, l’anxiété et la place du parent.",
+        "protocol": "Approche orientée compétences. Les étapes de préparation et de prélèvement doivent rester indépendantes des protocoles propres à chaque établissement ; contenu de référence à convenir.",
+        "media": []
+      }
+    ],
+    "betweenDialogues": [],
+    "states": [
+      {
+        "id": "3bd66bb5-9f23-497a-a700-3979a70630ba",
+        "title": "Situation initiale — enfant anxieux et algique",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Enfant de 2 à 5 ans, anxieux et algique, hospitalisé pour des douleurs abdominales en cours d’investigation. Cathéter veineux périphérique non fonctionnel avec perfusion en cours. Parent inquiet présent. Valeurs cliniques et comportements détaillés à préciser.",
+        "source": "Texte fourni · §6 Scénario envisagé pour la phase de concept · SimIA / HE-Arc Santé",
+        "media": []
+      },
+      {
+        "id": "d4775568-d1af-5649-89da-56ca8ec0fb9a",
+        "title": "Proposition — baisse nouvelle de vigilance",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "measurements": [
+          {
+            "id": "de548b59-d8ca-5c32-b9c6-fa4c9dcadcc4",
+            "name": "Vigilance et interaction",
+            "value": "Somnolence inhabituelle ; répond nettement moins aux sollicitations ; reste difficilement éveillé.",
+            "unit": "Description clinique ; outil d’évaluation à préciser"
+          }
+        ],
+        "signs": "Proposition clinique à valider : l’enfant, jusque-là éveillé malgré son anxiété ou ses pleurs, devient inhabituellement somnolent. Son regard et ses réponses diminuent ; il maintient difficilement l’éveil lorsqu’on le sollicite. Le parent signale que ce comportement est nouveau. Cette modification ne doit pas être assimilée à un simple apaisement. Étiologie, constantes associées, délai d’apparition et évolution après aide : à définir par les référents.",
+        "source": "NICE NG254, évaluation du risque chez les moins de 16 ans : diminution des interactions et difficulté à rester éveillé = signes d’alerte dans le contexte d’une infection suspectée. Fernández et al. 2017 : anomalies du triangle associées à davantage d’hospitalisations et de soins intensifs. RCH, Abdominal pain - acute : attention à la léthargie et réévaluations répétées. Application au cas fictif = proposition pédagogique, sans diagnostic de sepsis affirmé.",
+        "media": [
+          {
+            "id": "2fbc4b89-4df8-5286-8436-b1116a6147e3",
+            "name": "NICE : signes d’alerte pédiatriques",
+            "caption": "NICE : signes d’alerte pédiatriques",
+            "type": "link",
+            "url": "https://www.nice.org.uk/guidance/ng254/chapter/Evaluating-risk-level",
+            "section": "signs"
+          },
+          {
+            "id": "724f078e-af49-555c-9a2f-0556c5698e59",
+            "name": "Étude originale : validité du triangle pédiatrique",
+            "caption": "Étude originale : validité du triangle pédiatrique",
+            "type": "link",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27176906/",
+            "section": "signs"
+          },
+          {
+            "id": "4e189722-e1c8-526c-a441-2d6e3b6ca564",
+            "name": "RCH : évaluation répétée de la douleur abdominale aiguë",
+            "caption": "RCH : évaluation répétée de la douleur abdominale aiguë",
+            "type": "link",
+            "url": "https://www.rch.org.au/clinicalguide/guideline_index/Abdominal_pain_-_acute/",
+            "section": "signs"
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "review": {
+      "clinical": "En attente",
+      "pedagogical": "En attente",
+      "notes": "Exemple de déclinaison par année demandé par Emmanuelle, à relire et valider par Cécile Roncari. Les dialogues et conditions ajoutés sont des propositions de conception. Poids, prescription, concentration, doses, résultats de calcul, seuils et délais cliniques restent à fournir. Aucun protocole institutionnel n’est inventé. Le placement du signe de gravité à l’entrée du bloc 3 est une proposition de mise en scène, pas un délai physiologique issu des études. Aucune normalisation automatique de l’état clinique n’est présumée après une action."
+    },
+    "scenarioInfo": {
+      "objectives": "Évaluer la situation initiale avec le triangle d’évaluation pédiatrique et évaluer la douleur\nCommuniquer de manière adaptée avec l’enfant et le parent\nRéaliser un tour de lit et repérer les anomalies de sécurité et de perfusion\nVérifier, préparer et surveiller un médicament intraveineux selon le poids et la prescription\nPréparer et accompagner la pose de perfusion et/ou le prélèvement en tenant compte de la douleur et de l’anxiété\nReconnaître une aggravation, demander de l’aide et adapter les priorités de prise en soins",
+      "clinicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "pedagogicalContacts": [
+        {
+          "lastName": "Roncari",
+          "firstName": "Cécile",
+          "email": "",
+          "function": "Référente pédagogique",
+          "institution": "HE-Arc Santé"
+        }
+      ],
+      "objectiveItems": [
+        {
+          "id": "2440242d-fe6d-447a-893a-a9e1b0a3b1df",
+          "title": "Évaluer la situation initiale avec le triangle d’évaluation pédiatrique et évaluer la douleur",
+          "competencyIds": [
+            "33601042-13cf-4226-802d-54be58cfe2ad",
+            "c5926a8a-09c5-4256-90e2-24d2b62d4c26"
+          ]
+        },
+        {
+          "id": "2075fc45-44d2-4516-8263-97ee564143cf",
+          "title": "Communiquer de manière adaptée avec l’enfant et le parent",
+          "competencyIds": [
+            "33601042-13cf-4226-802d-54be58cfe2ad"
+          ]
+        },
+        {
+          "id": "04d8289d-a89b-4176-97ad-c33dfab41be3",
+          "title": "Réaliser un tour de lit et repérer les anomalies de sécurité et de perfusion",
+          "competencyIds": [
+            "39ed0cdb-4198-4644-a2a9-ffec39c5e608"
+          ]
+        },
+        {
+          "id": "4559f64d-893d-487c-8875-313d3514a3e7",
+          "title": "Vérifier, préparer et surveiller un médicament intraveineux selon le poids et la prescription",
+          "competencyIds": [
+            "39ed0cdb-4198-4644-a2a9-ffec39c5e608",
+            "3d8806e9-042e-45d2-aaeb-ce90767746ed"
+          ]
+        },
+        {
+          "id": "f3bd531f-88d1-4311-a068-05ad49b8316e",
+          "title": "Préparer et accompagner la pose de perfusion et/ou le prélèvement en tenant compte de la douleur et de l’anxiété",
+          "competencyIds": [
+            "33601042-13cf-4226-802d-54be58cfe2ad",
+            "39ed0cdb-4198-4644-a2a9-ffec39c5e608",
+            "81441cf6-eb22-45a5-b0e2-7b98f511f40f"
+          ]
+        },
+        {
+          "id": "9286f804-ca08-41a5-9080-611b14384a4d",
+          "title": "Reconnaître une aggravation, demander de l’aide et adapter les priorités de prise en soins",
+          "competencyIds": [
+            "c5926a8a-09c5-4256-90e2-24d2b62d4c26",
+            "81441cf6-eb22-45a5-b0e2-7b98f511f40f"
+          ]
+        }
+      ],
+      "competencies": [
+        {
+          "id": "33601042-13cf-4226-802d-54be58cfe2ad",
+          "title": "Communication adaptée à l’enfant et au parent",
+          "description": "Adapter le langage, expliquer les soins et prendre en compte les questions et la place du parent."
+        },
+        {
+          "id": "c5926a8a-09c5-4256-90e2-24d2b62d4c26",
+          "title": "Évaluation clinique pédiatrique",
+          "description": "Observer, mesurer et interpréter selon l’âge ; évaluer la douleur et repérer les signes de gravité."
+        },
+        {
+          "id": "39ed0cdb-4198-4644-a2a9-ffec39c5e608",
+          "title": "Sécurité de l’enfant et des dispositifs",
+          "description": "Réaliser le tour de lit et contrôler les éléments de sécurité et de perfusion décrits dans la source."
+        },
+        {
+          "id": "3d8806e9-042e-45d2-aaeb-ce90767746ed",
+          "title": "Calcul de dose et préparation médicamenteuse",
+          "description": "Vérifier la prescription, calculer selon le poids et préparer avec hygiène et rigueur."
+        },
+        {
+          "id": "81441cf6-eb22-45a5-b0e2-7b98f511f40f",
+          "title": "Accompagnement du soin et réévaluation",
+          "description": "Installer l’enfant, proposer distraction et moyens antalgiques, puis réévaluer la douleur."
+        }
+      ],
+      "modality": "Mixte",
+      "institution": "HE-Arc Santé",
+      "summary": "Version 3e année : les quatre blocs sont actifs. L’apprenant réalise l’évaluation structurée et la préparation médicamenteuse, accompagne le geste technique et réévalue la douleur. À l’entrée du bloc de préparation médicamenteuse, une aggravation scénarisée apparaît : baisse nouvelle de vigilance, enfant inhabituellement somnolent et moins réactif. L’apprenant doit suspendre l’activité non urgente, réévaluer, demander de l’aide, transmettre et redéfinir les priorités. La suite des gestes dépend de la réévaluation et des consignes validées. Le parent peut contester un soin non expliqué puis signaler le changement inhabituel.",
+      "reference": "HEARC-SIMIA-SCN-001-0002",
+      "scenarioId": "HEARC-SIMIA-SCN-001",
+      "variantNumber": 2,
+      "variantLabel": "Scénario complet et repriorisation",
+      "trainingLevel": "3e année",
+      "scenarioTitle": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
+      "exampleYear": 3,
+      "adaptationSummary": "Différences par rapport à la 2e année\n• Bloc 4 activé ; les quatre blocs sont disponibles, avec priorités conditionnées par l’état clinique.\n• Ajout d’un état clinique : baisse nouvelle de vigilance / somnolence inhabituelle, proposition à valider.\n• Ajout d’actions : reconnaître le changement, interrompre l’activité non urgente, réévaluer, alerter, transmettre et décider de la suite.\n• Enfant pouvant exprimer un refus avant l’aggravation ; parent qui conteste si le soin n’est pas expliqué puis signale le changement.\n• Les actions techniques peuvent être différées de façon justifiée en présence du signe de gravité."
+    },
+    "characters": [
+      {
+        "id": "aaadb751-3a6a-43f2-a782-7b3b0a9eb7a3",
+        "title": "Enfant",
+        "role": "Patient",
+        "appearance": "",
+        "voice": "",
+        "initialBehaviorId": "d8dc6b33-1dae-4dfc-8552-079e6ae59aab",
+        "behaviors": [
+          {
+            "id": "d8dc6b33-1dae-4dfc-8552-079e6ae59aab",
+            "title": "Anxieux",
+            "description": "Enfant anxieux dans la situation de départ fournie. Manifestations visibles et audibles à préciser par les référents.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "165ecd6d-4342-5dc4-b54d-20d4a30cd806",
+            "title": "Coopère après une explication adaptée",
+            "description": "L’enfant reste douloureux et anxieux, mais regarde l’apprenant, répond avec des mots ou gestes adaptés à son âge et accepte d’être observé après une explication simple. Coopérer ne signifie pas que la douleur a disparu.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "126040d2-0b85-525e-b098-a5b9e97f4f32",
+            "title": "Répond peu au langage non adapté",
+            "description": "Enfant éveillé, qui détourne le regard ou répond peu lorsque l’explication est trop complexe. Ce retrait relationnel reste distinct de la baisse de vigilance proposée en 3e année.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "8a69080a-efa7-572c-9f1b-a9308c2d95ea",
+            "title": "Exprime un refus du geste",
+            "description": "L’enfant éveillé retire son bras et exprime son refus à l’approche du matériel. L’apprenant explore sa crainte, explique et adapte la préparation avec le parent. Ce refus n’est pas un signe clinique de gravité.",
+            "dialogue": "Non, je ne veux pas !",
+            "media": []
+          }
+        ],
+        "media": []
+      },
+      {
+        "id": "056a72ef-9142-4ea5-ab6d-f6f371cd2585",
+        "title": "Parent",
+        "role": "Parent / proche aidant",
+        "appearance": "",
+        "voice": "",
+        "initialBehaviorId": "bf29239e-8263-4d0a-aadf-ae022a80b007",
+        "behaviors": [
+          {
+            "id": "bf29239e-8263-4d0a-aadf-ae022a80b007",
+            "title": "Inquiet",
+            "description": "Parent inquiet, présent et réagissant aux soins dans le scénario fourni. Manifestations et paroles à préciser.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "6ab31782-dd72-56f6-9575-b5fdf02b6b19",
+            "title": "Rassuré et collaborant",
+            "description": "Le parent reste attentif, reformule ce qu’il a compris et transmet ses observations. Il aide selon la place proposée par l’apprenant, sans réaliser de geste technique.",
+            "dialogue": "D’accord, expliquez-moi comment je peux l’aider.",
+            "media": []
+          },
+          {
+            "id": "cf75959d-951b-59b8-955f-f4fc8b04e7f8",
+            "title": "Conteste un soin commencé sans explication",
+            "description": "Le parent demande une pause si l’apprenant commence un geste sans explication ou sans lui laisser une place. Le scénario attend une communication respectueuse et une adaptation du soin.",
+            "dialogue": "Attendez, vous ne nous avez pas expliqué ce que vous allez faire.",
+            "media": []
+          },
+          {
+            "id": "02b86c52-b24e-522d-8bdc-34e0d18db92d",
+            "title": "Signale un changement inhabituel",
+            "description": "Le parent constate que l’enfant répond beaucoup moins qu’au début. Il attire l’attention de l’apprenant. Cette parole accompagne le changement clinique, elle ne le remplace pas.",
+            "dialogue": "Il n’est pas comme tout à l’heure, il ne me répond presque plus.",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ]
   }
 ]

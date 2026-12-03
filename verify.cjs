@@ -109,6 +109,10 @@ vm.runInContext(source+'\nglobalThis.check={initial,validate,zipFiles,unzipStore
  const duplicate=copyScenario(originalScenario,'Copie QA');validate(duplicate);assert.equal(duplicate.scenarioInfo.reference,'');assert.equal(duplicate.review.clinical,'En attente');assert.equal(duplicate.blocks[0].actions[0].media[0].data,originalScenario.blocks[0].actions[0].media[0].data);duplicate.blocks[0].actions[0].title='Modifié dans la copie';assert.notEqual(duplicate.blocks[0].actions[0].title,originalScenario.blocks[0].actions[0].title);
  let catalogue=libraryWithScenario([],'original',originalScenario);catalogue=libraryWithScenario(catalogue,'copy',duplicate);catalogue=libraryWithScenario(catalogue,'copy',blank);assert.equal(catalogue.length,2);assert.equal(catalogue[1].title,'Scénario test');assert.equal(catalogue[0].title,originalScenario.situation.title);
 
+ const characterLimitTools=vm.runInContext('({canAddCharacter,addCharacter})',context),limitedScenario=JSON.parse(JSON.stringify(initial));
+ delete limitedScenario.characters;assert.ok(characterLimitTools.addCharacter(limitedScenario));assert.ok(characterLimitTools.addCharacter(limitedScenario));assert.equal(characterLimitTools.addCharacter(limitedScenario),null);assert.equal(limitedScenario.characters.length,2);
+ limitedScenario.characters.pop();assert.ok(characterLimitTools.addCharacter(limitedScenario));assert.equal(limitedScenario.characters.length,2);
+ console.log('PASS : création limitée à deux personnages ; une place se libère après retrait.');
  const behaviorTools=vm.runInContext('({character,behavior,behaviorChange,isBehaviorChange,removeCharacter,removeBehavior,suggestedCharacters,variantGuide,actionEditor})',context);
  const scenarioBehavior=JSON.parse(JSON.stringify(initial));normalizeScenarioInfo(scenarioBehavior);
  const parent=behaviorTools.character('Parent','Parent / proche aidant'),calm=behaviorTools.behavior('Rassuré'),refusal=behaviorTools.behavior('Conteste le soin');
@@ -134,6 +138,19 @@ vm.runInContext(source+'\nglobalThis.check={initial,validate,zipFiles,unzipStore
  const missingCharacters=JSON.parse(JSON.stringify(scenarioBehavior));delete missingCharacters.characters;assert.throws(()=>validate(missingCharacters));
  scenarioBehavior.blocks[0].actions.splice(1,1);assert.equal(behaviorTools.removeBehavior(scenarioBehavior,parent.id,refusal.id),true);assert.equal(behaviorTools.removeCharacter(scenarioBehavior,parent.id),true);
  const guide=behaviorTools.variantGuide();for(const term of ['triangle d’évaluation pédiatrique','Changement de comportement','aggravation clinique'])assert.ok(guide.includes(term));
+ const measurementTools=vm.runInContext('({addStateMeasurement,removeStateMeasurement})',context);
+ const measurementScenario=JSON.parse(JSON.stringify(initial));normalizeScenarioInfo(measurementScenario);
+ const newMeasure=measurementTools.addStateMeasurement(measurementScenario,measurementScenario.states[0].id);
+ newMeasure.name='Mesure de test <script>';newMeasure.value='Résultat descriptif';newMeasure.unit='Échelle personnalisée';validate(measurementScenario);
+ const originalClinicalValues=JSON.stringify(initial.states[0]);
+ const measurementCopy=makeVariant(measurementScenario,'Mesures adaptées','2e année',1);measurementCopy.states[0].measurements[0].value='Résultat différent';
+ assert.equal(measurementScenario.states[0].measurements[0].value,'Résultat descriptif');assert.equal(JSON.stringify(initial.states[0]),originalClinicalValues);
+ const measurementsZip=zipFiles([['scenario.json',new TextEncoder().encode(JSON.stringify(measurementScenario))]]),measurementsRoundtrip=JSON.parse(new TextDecoder().decode(unzipStored(await measurementsZip.arrayBuffer()).get('scenario.json')));validate(measurementsRoundtrip);
+ assert.equal(measurementsRoundtrip.states[0].measurements[0].unit,'Échelle personnalisée');assert.equal(measurementsRoundtrip.states[1].measurements,undefined);
+ const measurementsHtml=readable(measurementScenario);assert.ok(measurementsHtml.includes('Mesure de test &lt;script&gt;'));assert.ok(measurementsHtml.includes('Résultat descriptif'));assert.ok(measurementsHtml.includes('Échelle personnalisée'));
+ const invalidMeasurement=JSON.parse(JSON.stringify(measurementScenario));invalidMeasurement.states[0].measurements[0].value={bad:true};assert.throws(()=>validate(invalidMeasurement));
+ assert.equal(measurementTools.removeStateMeasurement(measurementScenario,measurementScenario.states[0].id,newMeasure.id),true);assert.equal(measurementScenario.states[0].fr,initial.states[0].fr);
+ console.log('PASS : mesures personnalisées textuelles, variantes indépendantes, export/réimport, contenu échappé et constantes initiales conservées.');
  console.log('PASS : comportements initial et conditionnel, liens protégés, copie de variante indépendante, médias exportés, import contrôlé et guide concret.');
  console.log('PASS : nouveau scénario vide, copie indépendante avec médias et validations réinitialisées, catalogue sans écrasement.');
  const history=createHistory(),snapshot={data:historyClone(initial),view:'blocks',selected:initial.blocks[0].id,openedPanels:[]};

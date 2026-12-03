@@ -19,6 +19,8 @@ Fiche scénario, patient et lieu, objectifs et compétences, blocs et actions de
 
 ## Personnages, comportements et variantes
 
+La création est limitée à **deux personnages par scénario**, y compris depuis un bloc. Les personnages déjà présents dans un ancien dossier sont conservés.
+
 Dans **Patient et lieu**, créez les personnages et leurs fiches de comportement, avec manifestations observables, paroles exactes, médias, apparence, tenue et voix. Choisissez un comportement au départ. Les scénarios LTT et HE-Arc proposent un bouton pour préparer les personnages à partir des informations déjà fournies, sans modifier les autres contenus.
 
 Dans un bloc, **+ Changement de comportement** associe une fiche à une condition de déclenchement et un délai éventuel. Cette carte peut être déplacée, dupliquée ou désactivée. Elle ne compte pas comme une action de l’apprenant. Les comportements relationnels restent distincts des états cliniques. Les fiches associées ne peuvent pas être retirées tant que leurs liens sont utilisés.
@@ -26,6 +28,10 @@ Dans un bloc, **+ Changement de comportement** associe une fiche à une conditio
 Les actions affichent directement **Ce que l’apprenant doit faire**, **Résultat attendu et critères de réussite** et **Protocole ou référence**, en conservant les saisies antérieures. Les documents et liens se déposent au niveau du champ concerné.
 
 La création d’une variante et la présentation de l’outil expliquent les trois adaptations : actions et exigences, comportements des personnages et aggravation clinique. La comparaison automatique avec la référence reste à développer.
+
+## Constantes et mesures personnalisées
+
+Dans **États cliniques → état concerné → Constantes et mesures**, le bouton **+ Ajouter une constante ou mesure** crée une ligne avec nom, valeur ou résultat descriptif, unité ou échelle. Les mesures restent propres à chaque état et sont conservées lors de la copie d’une variante et dans les exports JSON/HTML/ZIP. Le retrait est annulable avec Annuler. Les constantes standard existantes sont conservées.
 
 ## Sauvegarde et limites du mockup
 

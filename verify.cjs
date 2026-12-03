@@ -5,7 +5,7 @@ const dom={textContent:'',value:'',dataset:{},classList:{toggle(){}},addEventLis
 const context={crypto:webcrypto,TextEncoder,TextDecoder,Blob,URL,Uint8Array,DataView,atob,btoa,setTimeout,clearTimeout,console,document:{querySelector:()=>dom,addEventListener(){},querySelectorAll:()=>[]},window:{addEventListener(){}}};
 vm.createContext(context);
 const source=fs.readFileSync(__dirname+'/app.js','utf8').replace(/openDB\(\);\s*$/,'');
-vm.runInContext(source+'\nglobalThis.check={initial,validate,zipFiles,unzipStored,readable,mediaBlob,allMedia,safeUrl,dialogue,moveInArray,supportedMediaType,isEnabled,effectiveEnabled,completion,executionPlan,normalizeOrderRules,createHistory,historyClone,blankScenario,copyScenario,libraryWithScenario,renderProfile,renderSituation,renderBlocks,renderPresentation,normalizeScenarioInfo,assignObjectiveToBlock,removeObjective,exampleObjectiveAssociations,syncObjectiveText,objectiveText,linkCompetency,removeCompetency,stateDisplayName,displayStateNames,renderStates,clinicalChange,isClinicalChange,isLearnerAction,mergeScenarioLibrary,bundledScenarioPresent,conversionPlan,applyConversion,nextVariantNumber,makeVariant,groupedScenarioOptions};',context);
+vm.runInContext(source+'\nglobalThis.check={initial,validate,zipFiles,unzipStored,readable,mediaBlob,allMedia,safeUrl,dialogue,moveInArray,supportedMediaType,isEnabled,effectiveEnabled,completion,executionPlan,normalizeOrderRules,createHistory,historyClone,blankScenario,copyScenario,libraryWithScenario,renderProfile,renderSituation,renderBlocks,renderPresentation,normalizeScenarioInfo,assignObjectiveToBlock,removeObjective,exampleObjectiveAssociations,syncObjectiveText,objectiveText,linkCompetency,removeCompetency,stateDisplayName,displayStateNames,renderStates,clinicalChange,isClinicalChange,isLearnerAction,mergeScenarioLibrary,bundledScenarioPresent,conversionPlan,applyConversion,nextVariantNumber,makeVariant,groupedScenarioOptions,mediaStoragePath,canonical,conflictCopy,cloudOn};',context);
 (async()=>{
  const {initial,validate,zipFiles,unzipStored,readable,mediaBlob,allMedia,safeUrl,dialogue,moveInArray,supportedMediaType,isEnabled,effectiveEnabled,completion,executionPlan,normalizeOrderRules,createHistory,historyClone,blankScenario,copyScenario,libraryWithScenario,renderProfile,renderSituation,renderBlocks,renderPresentation,normalizeScenarioInfo,assignObjectiveToBlock,removeObjective,exampleObjectiveAssociations,syncObjectiveText,objectiveText,linkCompetency,removeCompetency,stateDisplayName,displayStateNames,renderStates,clinicalChange,isClinicalChange,isLearnerAction,mergeScenarioLibrary,bundledScenarioPresent,conversionPlan,applyConversion,nextVariantNumber,makeVariant,groupedScenarioOptions}=context.check;
  const d=JSON.parse(JSON.stringify(initial));validate(d);
@@ -164,6 +164,18 @@ vm.runInContext(source+'\nglobalThis.check={initial,validate,zipFiles,unzipStore
  const grouped=createHistory();grouped.capture(restoredSnapshot,'Texte','title');grouped.capture(restoredSnapshot,'Texte','title');assert.equal(grouped.past.length,1);
  assert.equal(initial.blocks[0].actions[2].expected,'Fréquence respiratoire : 24/min.');
  console.log('PASS : Annuler/Rétablir restaure blocs et médias, nouvelle branche et regroupement de saisie.');
+ {const {mediaStoragePath,canonical,conflictCopy,cloudOn}=context.check;
+ assert.equal(cloudOn(),false);
+ const path=mediaStoragePath('builtin-LTT-SCN-001',{id:'b1c2',name:'Vidéo moniteur (1).mp4'});
+ assert.equal(path,'builtin-LTT-SCN-001/b1c2-Vid_o_moniteur__1_.mp4');
+ const shared=JSON.parse(JSON.stringify(initial));shared.blocks[0].actions[0].media.push({id:'cloud-1',name:'moniteur.mp4',type:'video/mp4',caption:'',storagePath:path,size:1200});validate(shared);
+ for(const bad of ['../x','a/b/c','a b/c','']){const t=JSON.parse(JSON.stringify(shared));t.blocks[0].actions[0].media.at(-1).storagePath=bad;assert.throws(()=>validate(t));}
+ const badSize=JSON.parse(JSON.stringify(shared));badSize.blocks[0].actions[0].media.at(-1).size=-1;assert.throws(()=>validate(badSize));
+ assert.equal(canonical({b:1,a:{d:[1,{y:2,x:1}],c:2},updatedAt:'x'}),canonical({a:{c:2,d:[1,{x:1,y:2}]},b:1,updatedAt:'y'}));
+ assert.notEqual(canonical({a:1}),canonical({a:2}));
+ const [copyId,copy]=conflictCopy(shared);assert.notEqual(copyId,'');validate(copy);assert.match(copy.situation.title,/ma version du/);assert.notEqual(copy.scenarioInfo.reference,shared.scenarioInfo?.reference);
+ const variant=makeVariant(shared,'Évaluation','1re année',2),[,variantCopy]=conflictCopy(variant);validate(variantCopy);assert.equal(variantCopy.scenarioInfo.reference,variant.scenarioInfo.reference);assert.match(variantCopy.scenarioInfo.variantLabel,/ma version du/);
+ console.log('PASS : base de l’équipe : chemins de fichiers sûrs, médias stockés validés, comparaison de versions et copie en cas de conflit.');}
  fs.writeFileSync('/private/tmp/ltt-qa-roundtrip.zip',Buffer.from(buffer));
  console.log('PASS : scénario, constantes, texte échappé, URL refusée, média identique, ZIP réimportable et fichier altéré refusé.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

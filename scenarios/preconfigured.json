@@ -1327,7 +1327,7 @@
         }
       ],
       "modality": "Mixte",
-      "institution": "HE-Arc Santé",
+      "institution": "HE-Arc Santé Soins Infirmiers",
       "summary": "Version 1re année : l’apprenant prend en soins l’enfant anxieux et algique en présence de son parent inquiet. Seuls les blocs « Évaluation initiale et communication adaptée » et « Tour de lit et sécurité de l’enfant » sont actifs. Il observe, recueille les paramètres disponibles, évalue la douleur, explique les appareils et recherche les anomalies de sécurité. La communication adaptée et la place du parent sont au centre de l’évaluation. Les blocs médicament et geste technique sont conservés mais désactivés.",
       "reference": "HEARC-SIMIA-SCN-001",
       "scenarioId": "HEARC-SIMIA-SCN-001",
@@ -1336,7 +1336,11 @@
       "trainingLevel": "1re année",
       "scenarioTitle": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
       "exampleYear": 1,
-      "adaptationSummary": "1re année — scénario de référence\n• Blocs 1 et 2 actifs ; blocs 3 et 4 désactivés.\n• Enfant anxieux, accessible avec une communication adaptée ; parent inquiet puis rassuré s’il reçoit des explications.\n• Pas d’aggravation clinique ajoutée à cette version.\n• Critères centrés sur l’observation, la communication, la douleur et la sécurité."
+      "adaptationSummary": "1re année — scénario de référence\n• Blocs 1 et 2 actifs ; blocs 3 et 4 désactivés.\n• Enfant anxieux, accessible avec une communication adaptée ; parent inquiet puis rassuré s’il reçoit des explications.\n• Pas d’aggravation clinique ajoutée à cette version.\n• Critères centrés sur l’observation, la communication, la douleur et la sécurité.",
+      "siteId": "hearc-sante",
+      "siteName": "HE-Arc Santé Soins Infirmiers",
+      "institutionId": "hearc-sante",
+      "institutionName": "HE-Arc Santé"
     },
     "characters": [
       {
@@ -2319,7 +2323,7 @@
         }
       ],
       "modality": "Mixte",
-      "institution": "HE-Arc Santé",
+      "institution": "HE-Arc Santé Soins Infirmiers",
       "summary": "Version 2e année : les blocs d’évaluation et de sécurité sont complétés par la préparation du médicament intraveineux. Une action explicite utilise le triangle d’évaluation pédiatrique. L’apprenant vérifie le poids et les unités, calcule la dose puis le volume à préparer selon les données validées, contrôle son raisonnement et gère les interruptions du parent. L’enfant pleure et craint le geste. Le bloc pose de perfusion/prélèvement reste désactivé dans cet exemple. L’administration n’est pas réalisée sur le cathéter non fonctionnel.",
       "reference": "HEARC-SIMIA-SCN-001-0001",
       "scenarioId": "HEARC-SIMIA-SCN-001",
@@ -2328,7 +2332,11 @@
       "trainingLevel": "2e année",
       "scenarioTitle": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
       "exampleYear": 2,
-      "adaptationSummary": "Différences par rapport à la 1re année\n• Bloc 3 activé ; bloc 4 reste désactivé.\n• Ajout du triangle d’évaluation pédiatrique et de critères d’évaluation plus structurés.\n• Ajout d’actions : vérifier le poids et les unités, déterminer le volume, contrôler le calcul, gérer une interruption.\n• Enfant en pleurs ; parent qui interrompt la préparation par ses questions.\n• Administration désactivée dans cet exemple tant que les conditions de voie veineuse et de prescription ne sont pas définies."
+      "adaptationSummary": "Différences par rapport à la 1re année\n• Bloc 3 activé ; bloc 4 reste désactivé.\n• Ajout du triangle d’évaluation pédiatrique et de critères d’évaluation plus structurés.\n• Ajout d’actions : vérifier le poids et les unités, déterminer le volume, contrôler le calcul, gérer une interruption.\n• Enfant en pleurs ; parent qui interrompt la préparation par ses questions.\n• Administration désactivée dans cet exemple tant que les conditions de voie veineuse et de prescription ne sont pas définies.",
+      "siteId": "hearc-sante",
+      "siteName": "HE-Arc Santé Soins Infirmiers",
+      "institutionId": "hearc-sante",
+      "institutionName": "HE-Arc Santé"
     },
     "characters": [
       {
@@ -3535,7 +3543,7 @@
         }
       ],
       "modality": "Mixte",
-      "institution": "HE-Arc Santé",
+      "institution": "HE-Arc Santé Soins Infirmiers",
       "summary": "Version 3e année : les quatre blocs sont actifs. L’apprenant réalise l’évaluation structurée et la préparation médicamenteuse, accompagne le geste technique et réévalue la douleur. À l’entrée du bloc de préparation médicamenteuse, une aggravation scénarisée apparaît : baisse nouvelle de vigilance, enfant inhabituellement somnolent et moins réactif. L’apprenant doit suspendre l’activité non urgente, réévaluer, demander de l’aide, transmettre et redéfinir les priorités. La suite des gestes dépend de la réévaluation et des consignes validées. Le parent peut contester un soin non expliqué puis signaler le changement inhabituel.",
       "reference": "HEARC-SIMIA-SCN-001-0002",
       "scenarioId": "HEARC-SIMIA-SCN-001",
@@ -3544,7 +3552,11 @@
       "trainingLevel": "3e année",
       "scenarioTitle": "Prise en soins d’un enfant hospitalisé pour des douleurs abdominales",
       "exampleYear": 3,
-      "adaptationSummary": "Différences par rapport à la 2e année\n• Bloc 4 activé ; les quatre blocs sont disponibles, avec priorités conditionnées par l’état clinique.\n• Ajout d’un état clinique : baisse nouvelle de vigilance / somnolence inhabituelle, proposition à valider.\n• Ajout d’actions : reconnaître le changement, interrompre l’activité non urgente, réévaluer, alerter, transmettre et décider de la suite.\n• Enfant pouvant exprimer un refus avant l’aggravation ; parent qui conteste si le soin n’est pas expliqué puis signale le changement.\n• Les actions techniques peuvent être différées de façon justifiée en présence du signe de gravité."
+      "adaptationSummary": "Différences par rapport à la 2e année\n• Bloc 4 activé ; les quatre blocs sont disponibles, avec priorités conditionnées par l’état clinique.\n• Ajout d’un état clinique : baisse nouvelle de vigilance / somnolence inhabituelle, proposition à valider.\n• Ajout d’actions : reconnaître le changement, interrompre l’activité non urgente, réévaluer, alerter, transmettre et décider de la suite.\n• Enfant pouvant exprimer un refus avant l’aggravation ; parent qui conteste si le soin n’est pas expliqué puis signale le changement.\n• Les actions techniques peuvent être différées de façon justifiée en présence du signe de gravité.",
+      "siteId": "hearc-sante",
+      "siteName": "HE-Arc Santé Soins Infirmiers",
+      "institutionId": "hearc-sante",
+      "institutionName": "HE-Arc Santé"
     },
     "characters": [
       {

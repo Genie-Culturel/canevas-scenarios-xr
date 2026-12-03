@@ -60,3 +60,8 @@ Le menu Mes demandes / Demandes reçues suit les demandes d’intégration et de
 Le Super admin peut déléguer la validation des demandes d’un site. Référents, administrateurs de site et validateurs ont des vues limitées à leur périmètre. Le suivi se conserve sur cet appareil dans IndexedDB ; il n’est pas synchronisé et aucun email n’est envoyé. Les destinataires prévus restent indiqués comme notifications non envoyées. L’hébergement d’un service partagé et l’envoi d’emails restent à connecter.
 
 Institution et sites sont distincts : HE-Arc Santé, avec le site actif HE-Arc Santé Soins Infirmiers et un futur site Physiothérapie inactif. Scène et personnages remplace Patient et lieu, avec accordéons et vignette rattachée au patient. Prescriptions disponibles au début de la simulation est le titre du champ correspondant.
+
+
+## Version publique et codes existants
+
+La version publique inclut désormais la gestion des accès, la hiérarchie des sites et le suivi local des demandes. Quatre profils pseudonymisés utilisent les codes existants de leurs titulaires, après autorisation explicite de publication de leurs empreintes. Les noms et coordonnées des comptes ne sont pas publiés. La connexion peut lire les profils publiés dans un autre navigateur ; les brouillons et les demandes restent propres à chaque navigateur. Les changements ultérieurs de comptes doivent toujours être publiés pour être disponibles sur les autres appareils.

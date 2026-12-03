@@ -11,7 +11,7 @@ vm.runInContext(source+'\nglobalThis.check={scenarioOverview,scenarioDifferences
  const accessCore=require(appRoot+'/access.js');
  const config=JSON.parse(fs.readFileSync(appRoot+'/access-config.json','utf8'));
  accessCore.validateAccessConfig(config);
- assert.equal(config.profiles.length,1);
+ assert.ok(config.profiles.length>=1);
  const admin=config.profiles.find(p=>p.role==='admin');
  const localAccess=JSON.parse(JSON.stringify(config));localAccess.profiles[0].codeHash='2'.repeat(64);
  localAccess.profiles.push({id:'local-editor',name:'Local',institution:'Institution QA',role:'editor',active:true,codeHash:'3'.repeat(64),scenarioRefs:['LTT-SCN-001']});
@@ -38,7 +38,7 @@ vm.runInContext(source+'\nglobalThis.check={scenarioOverview,scenarioDifferences
  assert.equal(accessCore.profileForHash(effective,'2'.repeat(64)).role,'admin');
  assert.equal(accessCore.profileForHash(effective,config.profiles[0].codeHash),null);
  assert.equal(accessCore.resolveAccessConfig(config,null),config);
- localAccess.profiles[1].active=false;
+ localAccess.profiles.find(p=>p.id==='local-editor').active=false;
  assert.equal(accessCore.profileForHash(accessCore.resolveAccessConfig(config,localAccess),'3'.repeat(64)),null);
 
  assert.ok(Object.values(accessCore.roleRights('admin')).every(Boolean));assert.equal(accessCore.roleRights('reader').consult,true);assert.equal(accessCore.roleRights('reader').edit,false);assert.equal(accessCore.roleRights('editor').edit,true);assert.equal(accessCore.roleRights('editor').manage,false);assert.equal(accessCore.roleRights('editor').allScenarios,false);
@@ -51,8 +51,8 @@ vm.runInContext(source+'\nglobalThis.check={scenarioOverview,scenarioDifferences
  assert.equal(accessCore.profileForHash(config,admin.codeHash).id,admin.id);
  assert.throws(()=>accessCore.validateAccessConfig({version:1,profiles:[editor]}));
  assert.throws(()=>accessCore.validateAccessConfig({version:1,profiles:[admin,{...editor,codeHash:admin.codeHash}]}));
- assert.ok(config.profiles.filter(p=>p.role!=='admin').every(p=>!p.active&&!p.codeHash));const anonymous=accessCore.publicAccessConfig({version:1,profiles:[editor]});assert.equal(anonymous.profiles[0].institution,'');assert.notEqual(anonymous.profiles[0].name,editor.name);assert.deepEqual(anonymous.profiles[0].scenarioRefs,editor.scenarioRefs);
- console.log('PASS : codes distincts, administrateur préservé, scénarios autorisés, accès inactifs refusés et aucun accès partenaire activé.');
+ assert.ok(config.profiles.every(p=>!('code' in p)));if(config.profiles.length===1)assert.equal(config.profiles[0].role,'admin');const anonymous=accessCore.publicAccessConfig({version:1,profiles:[editor]});assert.equal(anonymous.profiles[0].institution,'');assert.notEqual(anonymous.profiles[0].name,editor.name);assert.deepEqual(anonymous.profiles[0].scenarioRefs,editor.scenarioRefs);
+ console.log('PASS : codes distincts, administrateur préservé, scénarios autorisés, accès inactifs refusés et configuration des profils cohérente.');
 
  const {initial,validate,zipFiles,unzipStored,readable,mediaBlob,allMedia,safeUrl,dialogue,moveInArray,supportedMediaType,isEnabled,effectiveEnabled,completion,executionPlan,normalizeOrderRules,createHistory,historyClone,blankScenario,copyScenario,libraryWithScenario,renderProfile,renderSituation,renderBlocks,renderPresentation,normalizeScenarioInfo,assignObjectiveToBlock,removeObjective,exampleObjectiveAssociations,syncObjectiveText,objectiveText,linkCompetency,removeCompetency,stateDisplayName,displayStateNames,renderStates,clinicalChange,isClinicalChange,isLearnerAction,mergeScenarioLibrary,bundledScenarioPresent,conversionPlan,applyConversion,nextVariantNumber,makeVariant,groupedScenarioOptions}=context.check;
  const {scenarioOverview,scenarioDifferences,summaryText,summaryHTML}=context.check;

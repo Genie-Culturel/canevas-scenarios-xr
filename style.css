@@ -53,3 +53,5 @@
 .state-measurements{margin-top:18px}.state-measurements>.custom-measurement{border:1px solid var(--line);border-radius:9px;background:#fff;padding:16px;margin:14px 0}.custom-measurement h4{color:#7b551f}.state-measurements>button{margin-top:8px}
 
 .institution-filter{display:flex;align-items:center;gap:10px;flex-basis:100%;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}.institution-filter select{min-width:240px;max-width:100%;background:#fff}.institution-filter label{white-space:nowrap}@media(max-width:600px){.institution-filter{align-items:stretch;flex-direction:column}.institution-filter select{min-width:0;width:100%}}
+
+#summary-dialog{width:min(900px,94vw);max-height:88vh}#summary-dialog p,#summary-dialog li{line-height:1.6}#summary-dialog .summary-differences{border-top:2px solid var(--red,#b13b39);margin-top:1.5rem;padding-top:1rem}#summary-dialog details{margin:.7rem 0;padding:.8rem;border:1px solid #ded8d5;border-radius:10px}#summary-dialog details summary{cursor:pointer;font-weight:600}#summary-dialog li{margin:.55rem 0}

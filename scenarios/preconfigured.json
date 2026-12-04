@@ -88,7 +88,8 @@
             "criteria": "",
             "references": "Exemple illustré · association.png ; DOC_04 · ZST_001",
             "media": [],
-            "example": true
+            "example": true,
+            "interactionMode": "Geste / observation"
           },
           {
             "id": "4b6b7d61-d752-44ce-a236-e61c657f4a98",
@@ -105,7 +106,8 @@
             "criteria": "",
             "references": "Exemple illustré · info.png",
             "media": [],
-            "example": true
+            "example": true,
+            "interactionMode": "Geste / observation"
           },
           {
             "id": "b62c2309-db7f-4d84-a30a-7b27b12ef1ad",
@@ -122,7 +124,8 @@
             "criteria": "",
             "references": "Exemple illustré · selection.png",
             "media": [],
-            "example": true
+            "example": true,
+            "interactionMode": "Geste / observation"
           }
         ],
         "media": [],
@@ -158,7 +161,8 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
           },
           {
             "id": "1edc2773-3423-45c2-b322-298e05cabfb6",
@@ -174,7 +178,8 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
           }
         ],
         "media": [],
@@ -198,18 +203,50 @@
           {
             "id": "44d15da3-bbe2-40f8-8221-37e51e27c480",
             "title": "Observer et questionner la patiente",
-            "gesture": "",
+            "gesture": "Sélectionner une bulle de réponse correspondant à la situation présentée.",
             "choices": "",
-            "expected": "",
+            "expected": "Sélectionner le choix attendu, selon les critères à valider par les référents.",
             "info": "",
             "feedback": "",
             "dialogue": "",
             "trigger": "",
             "delay": "",
             "reaction": "",
-            "criteria": "",
-            "references": "",
-            "media": []
+            "criteria": "Voir l’évaluation et la justification renseignées pour chaque choix.",
+            "references": "DOC_01 · SZ_004–005 ; formulations proposées par GC, à valider.",
+            "media": [],
+            "interactionMode": "Réponse verbale à choisir",
+            "choicePrompt": "Claudia a appelé. Elle présente une dyspnée débutante et peut encore répondre en phrases complètes. Quelle question lui posez-vous ?",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "44d15da3-bbe2-40f8-8221-37e51e27c480-choix-1",
+                "text": "Depuis quand êtes-vous plus gênée pour respirer, et qu’est-ce que vous ressentez ?",
+                "assessment": "Attendu",
+                "criteria": "Recueillir le début et la nature des plaintes avec une question ouverte.",
+                "reaction": "Claudia décrit sa gêne respiratoire et son oppression. Paroles exactes à compléter ; pas de modification automatique des constantes.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "44d15da3-bbe2-40f8-8221-37e51e27c480-choix-2",
+                "text": "Vous avez juste besoin de vous reposer, n’est-ce pas ?",
+                "assessment": "Inadapté",
+                "criteria": "La formulation suggère une réponse et minimise la plainte avant son évaluation.",
+                "reaction": "Claudia reste préoccupée. Réplique exacte à valider.",
+                "behaviorId": "ltt-preoccupee",
+                "audioUrl": ""
+              },
+              {
+                "id": "44d15da3-bbe2-40f8-8221-37e51e27c480-choix-3",
+                "text": "Je vais regarder les appareils, nous parlerons ensuite.",
+                "assessment": "Partiellement adapté",
+                "criteria": "Le recueil objectif est utile, mais cette réponse reporte l’écoute de la plainte exprimée.",
+                "reaction": "La plainte subjective n’est pas encore recueillie ; Claudia reste préoccupée.",
+                "behaviorId": "ltt-preoccupee",
+                "audioUrl": ""
+              }
+            ]
           },
           {
             "id": "11f9ac11-933f-4dba-a8f3-4908e8c65aab",
@@ -225,7 +262,61 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
+          },
+          {
+            "id": "ltt-rassurer",
+            "kind": "action",
+            "enabled": true,
+            "title": "Répondre à l’inquiétude de Claudia",
+            "gesture": "Sélectionner la réponse ou l’attitude qui convient à la situation présentée.",
+            "choices": "",
+            "expected": "Sélectionner le choix évalué comme attendu par les référents.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "Sélection d’un choix par l’apprenant.",
+            "delay": "",
+            "reaction": "Selon le choix sélectionné ; voir les réactions associées.",
+            "criteria": "Communication adaptée : critères détaillés par choix à valider.",
+            "references": "Proposition GC à valider ; DOC_01 · SZ_003, SZ_005, SZ_012–013 ; DOC_04 §7.4.",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Réponse verbale à choisir",
+            "choicePrompt": "Bulle proposée : « J’ai du mal à respirer et cela m’inquiète. »",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "ltt-rassurer-choix-1",
+                "text": "Je vois que cela vous inquiète. Je reste auprès de vous pendant que nous évaluons votre respiration et organisons l’aide nécessaire.",
+                "assessment": "Attendu",
+                "criteria": "Reconnaître l’inquiétude, expliquer la démarche et annoncer une présence sans promettre une amélioration.",
+                "reaction": "Proposition : Claudia se sent écoutée et plus rassurée. Cela ne modifie pas ses constantes.",
+                "behaviorId": "ltt-rassuree",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-rassurer-choix-2",
+                "text": "Ne vous inquiétez pas, ce n’est rien.",
+                "assessment": "Inadapté",
+                "criteria": "La réponse minimise la plainte et promet une sécurité non établie.",
+                "reaction": "Proposition : Claudia reste préoccupée ; sa plainte n’est pas reconnue.",
+                "behaviorId": "ltt-preoccupee",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-rassurer-choix-3",
+                "text": "Je vais demander de l’aide.",
+                "assessment": "Partiellement adapté",
+                "criteria": "La demande d’aide est pertinente ; l’écoute et l’explication à la patiente restent limitées.",
+                "reaction": "Proposition : Claudia comprend qu’une aide est sollicitée mais son inquiétude peut persister.",
+                "behaviorId": "ltt-preoccupee",
+                "audioUrl": ""
+              }
+            ]
           }
         ],
         "media": [],
@@ -261,7 +352,8 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
           },
           {
             "id": "c67da9a0-0aa5-49f3-a3f1-9963d6eddd21",
@@ -277,7 +369,8 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
           },
           {
             "id": "4d316215-bd1e-43c3-aac4-d56ba1e440f0",
@@ -293,7 +386,8 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
           }
         ],
         "media": [],
@@ -329,23 +423,109 @@
             "reaction": "",
             "criteria": "",
             "references": "",
-            "media": []
+            "media": [],
+            "interactionMode": "Geste / observation"
           },
           {
             "id": "166cfe1a-d24b-4715-9b27-77e6939cd913",
             "title": "Transmettre les observations pertinentes",
-            "gesture": "",
+            "gesture": "Sélectionner une bulle de réponse correspondant à la situation présentée.",
             "choices": "",
-            "expected": "",
+            "expected": "Sélectionner le choix attendu, selon les critères à valider par les référents.",
             "info": "",
             "feedback": "",
             "dialogue": "",
             "trigger": "",
             "delay": "",
             "reaction": "",
-            "criteria": "",
-            "references": "",
-            "media": []
+            "criteria": "Voir l’évaluation et la justification renseignées pour chaque choix.",
+            "references": "DOC_01 · SZ_013 ; formulations proposées par GC, à valider.",
+            "media": [],
+            "interactionMode": "Réponse verbale à choisir",
+            "choicePrompt": "Vous sollicitez un relais professionnel pour Claudia. Quelle transmission choisissez-vous ?",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "166cfe1a-d24b-4715-9b27-77e6939cd913-choix-1",
+                "text": "Je vous appelle pour Claudia Meier, chambre 204. Sa respiration est plus difficile ; j’ai relevé les observations et les valeurs actuelles. J’ai besoin de votre évaluation.",
+                "assessment": "Attendu",
+                "criteria": "Identifier la patiente, signaler le changement et demander une aide ; compléter avec les observations effectivement recueillies et la structure de transmission retenue.",
+                "reaction": "Demande transmise à l’interlocuteur prévu. Sa réponse et les modalités de relais restent à définir. Aucun effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "166cfe1a-d24b-4715-9b27-77e6939cd913-choix-2",
+                "text": "La patiente ne va pas bien, pouvez-vous venir ?",
+                "assessment": "Partiellement adapté",
+                "criteria": "L’alerte est donnée, mais la situation, les observations et le degré de priorité sont insuffisamment précisés.",
+                "reaction": "L’interlocuteur demande des précisions ; formulation à valider.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "166cfe1a-d24b-4715-9b27-77e6939cd913-choix-3",
+                "text": "C’est son asthme, je pense que cela va passer.",
+                "assessment": "Inadapté",
+                "criteria": "Conclure et minimiser sans transmettre les observations ne répond pas à l’objectif de repérage et d’alerte.",
+                "reaction": "L’aide n’est pas organisée par ce choix ; évolution clinique et délai à préciser séparément.",
+                "behaviorId": "",
+                "audioUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "ltt-attitude",
+            "kind": "action",
+            "enabled": true,
+            "title": "Choisir une attitude d’accompagnement",
+            "gesture": "Sélectionner la réponse ou l’attitude qui convient à la situation présentée.",
+            "choices": "",
+            "expected": "Sélectionner le choix évalué comme attendu par les référents.",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "Sélection d’un choix par l’apprenant.",
+            "delay": "",
+            "reaction": "Selon le choix sélectionné ; voir les réactions associées.",
+            "criteria": "Communication adaptée : critères détaillés par choix à valider.",
+            "references": "Proposition GC à valider ; DOC_01 · SZ_003, SZ_005, SZ_012–013 ; DOC_04 §7.4.",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Attitude à choisir",
+            "choicePrompt": "Claudia est préoccupée par ses difficultés respiratoires. Quelle attitude adoptez-vous ?",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "ltt-attitude-choix-1",
+                "text": "Se rendre disponible, lui laisser le temps de répondre et expliquer simplement ce qui va être fait.",
+                "assessment": "Attendu",
+                "criteria": "Adopter une présence attentive et une communication adaptée aux possibilités de la patiente.",
+                "reaction": "Proposition : Claudia est plus rassurée et reste coopérative ; aucun changement clinique imposé.",
+                "behaviorId": "ltt-rassuree",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-attitude-choix-2",
+                "text": "Enchaîner rapidement plusieurs questions sans attendre ses réponses.",
+                "assessment": "Inadapté",
+                "criteria": "Ne laisse pas à la patiente le temps d’exprimer ses plaintes ni de répondre.",
+                "reaction": "Proposition : Claudia peine à suivre l’échange et reste préoccupée.",
+                "behaviorId": "ltt-preoccupee",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-attitude-choix-3",
+                "text": "S’occuper uniquement du matériel sans lui expliquer les gestes.",
+                "assessment": "Inadapté",
+                "criteria": "L’action technique ne remplace pas l’information et l’accompagnement relationnel.",
+                "reaction": "Proposition : Claudia reste préoccupée ; réaction exacte à valider.",
+                "behaviorId": "ltt-preoccupee",
+                "audioUrl": ""
+              }
+            ]
           }
         ],
         "media": [],
@@ -380,7 +560,7 @@
         "pulse": "102",
         "bp": "",
         "temp": "",
-        "signs": "Dyspnée 4/10 ; préoccupée ; phrases complètes ; sibilances légères.",
+        "signs": "Dyspnée 4/10 ; éveillée, orientée, coopérative et préoccupée ; phrases complètes ; légèrement redressée ; sibilances légères. DOC_04 §5.2.",
         "media": [],
         "source": "DOC_04 · ZST_001"
       },
@@ -392,7 +572,7 @@
         "pulse": "116",
         "bp": "",
         "temp": "",
-        "signs": "Dyspnée 7/10 ; anxieuse ; phrases courtes ; sibilances nettes.",
+        "signs": "Dyspnée 7/10 ; anxieuse ; agitation croissante possible ; phrases courtes avec pauses ; posture droite ; sibilances nettes. DOC_04 §5.3.",
         "media": [],
         "source": "DOC_04 · ZST_002"
       },
@@ -404,7 +584,7 @@
         "pulse": "128",
         "bp": "",
         "temp": "",
-        "signs": "Dyspnée 9/10 ; mots isolés ; bruits respiratoires fortement diminués.",
+        "signs": "Dyspnée 9/10 ; mimique très tendue ; mots isolés ; posture penchée en avant si cliniquement plausible ; bruits respiratoires fortement diminués. Conscience et comportement détaillé à compléter. DOC_04 §5.4.",
         "media": [],
         "source": "DOC_04 · ZST_003"
       },
@@ -416,12 +596,68 @@
         "pulse": "96",
         "bp": "",
         "temp": "",
-        "signs": "Dyspnée 2/10 ; soulagée ; phrases complètes ; sibilances en diminution.",
+        "signs": "Dyspnée 2/10 ; soulagée, plus calme et coopérative ; posture plus détendue ; phrases complètes ; sibilances en diminution. DOC_04 §5.5.",
         "media": [],
         "source": "DOC_04 · ZST_004"
       }
     ],
-    "transitions": [],
+    "transitions": [
+      {
+        "id": "ltt-UEB_002",
+        "reference": "DOC_04 §7.2 · UEB_002",
+        "from": "ZST_001",
+        "to": "ZST_002",
+        "trigger": "Troubles respiratoires croissants ; actions, omissions et conditions précises à définir.",
+        "delay": "À préciser par les référents.",
+        "effects": "Évolution vers l’état associé. Paramètres et plausibilité clinique à valider.",
+        "criteria": "À définir par les référents.",
+        "media": []
+      },
+      {
+        "id": "ltt-UEB_003",
+        "reference": "DOC_04 §7.2 · UEB_003",
+        "from": "ZST_002",
+        "to": "ZST_003",
+        "trigger": "Aggravation supplémentaire ; conditions précises à définir.",
+        "delay": "À préciser par les référents.",
+        "effects": "Évolution vers l’état associé. Paramètres et plausibilité clinique à valider.",
+        "criteria": "À définir par les référents.",
+        "media": []
+      },
+      {
+        "id": "ltt-UEB_004",
+        "reference": "DOC_04 §7.2 · UEB_004",
+        "from": "ZST_001",
+        "to": "ZST_004",
+        "trigger": "Après des soins efficaces ; interventions et critères d’efficacité à préciser.",
+        "delay": "À préciser par les référents.",
+        "effects": "Évolution vers l’état associé. Paramètres et plausibilité clinique à valider.",
+        "criteria": "À définir par les référents.",
+        "media": []
+      },
+      {
+        "id": "ltt-UEB_005",
+        "reference": "DOC_04 §7.2 · UEB_005",
+        "from": "ZST_002",
+        "to": "ZST_004",
+        "trigger": "Après des soins efficaces ; interventions et critères d’efficacité à préciser.",
+        "delay": "À préciser par les référents.",
+        "effects": "Évolution vers l’état associé. Paramètres et plausibilité clinique à valider.",
+        "criteria": "À définir par les référents.",
+        "media": []
+      },
+      {
+        "id": "ltt-UEB_006",
+        "reference": "DOC_04 §7.2 · UEB_006",
+        "from": "ZST_003",
+        "to": "ZST_004",
+        "trigger": "Stabilisation possible après prise en charge professionnelle ; conditions à préciser.",
+        "delay": "À préciser par les référents.",
+        "effects": "Évolution vers l’état associé. Paramètres et plausibilité clinique à valider.",
+        "criteria": "À définir par les référents.",
+        "media": []
+      }
+    ],
     "review": {
       "clinical": "En attente",
       "pedagogical": "En attente",
@@ -556,7 +792,56 @@
           ]
         }
       ]
-    }
+    },
+    "characters": [
+      {
+        "id": "ltt-claudia",
+        "title": "Claudia Meier",
+        "role": "Patient",
+        "appearance": "Femme fictive de 48 ans. Posture initiale légèrement redressée dans le lit ; sans oxygène au départ. Habits et aspect détaillé à préciser.",
+        "voice": "Bulles de texte ; audio facultatif. Pas de dialogue spontané.",
+        "initialBehaviorId": "ltt-preoccupee",
+        "behaviors": [
+          {
+            "id": "ltt-preoccupee",
+            "title": "Coopérative et préoccupée",
+            "description": "Au début : éveillée, orientée, coopérative, préoccupée ; phrases complètes. Source DOC_04 §5.2.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "ltt-anxieuse",
+            "title": "Anxieuse · agitation possible",
+            "description": "Lors de la dyspnée croissante : mimique anxieuse ; agitation croissante possible. Source DOC_04 §5.3. Le déclencheur précis et le délai restent à valider.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "ltt-tendue",
+            "title": "Très tendue",
+            "description": "Dans l’aggravation critique : mimique très tendue. Le comportement détaillé reste à compléter. Source DOC_04 §5.4.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "ltt-soulagee",
+            "title": "Soulagée et plus calme",
+            "description": "Lors de la stabilisation : mimique soulagée, posture plus détendue, plus calme et coopérative. Source DOC_04 §5.5.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "ltt-rassuree",
+            "title": "Plus rassurée · proposition relationnelle",
+            "description": "Proposition à valider : se sent écoutée après une réponse ou une attitude adaptée. Distinct de la stabilisation clinique ; pas de normalisation automatique des constantes. Appui DOC_04 §7.4.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ],
+    "lttChoicePrefillVersion": 1
   },
   {
     "format": "gc-ltt-scenario",

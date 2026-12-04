@@ -75,3 +75,5 @@
 .scene-section-body{padding-top:16px}.patient-vignette{border-left:3px solid #cc9b84;padding-left:16px;margin:10px 0 24px}details.characters>summary{font-weight:600;cursor:pointer}
 
 #directory-institution-form[hidden],#directory-site-form[hidden]{display:none!important}
+
+#fiches-dialog{width:min(850px,94vw);max-height:90vh}#fiches-dialog [data-sheet-card][hidden]{display:none!important}#fiches-dialog .toolbar{flex-wrap:wrap}#fiches-dialog .card{margin:16px 0}

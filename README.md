@@ -68,3 +68,6 @@ La version publique inclut désormais la gestion des accès, la hiérarchie des 
 
 
 Institutions et sites : le Super admin crée les institutions, leurs sites et attribue leur chef dans Utilisateurs et accès. Les catalogues sont inclus dans l’export access-config.json, à publier pour les autres navigateurs. Le Super admin filtre par institution puis site ; les autres rôles arrivent sur leur site. Le site du scénario est choisi à sa création ou dans sa fiche par le Super admin. Vérification : node verify-directory.cjs.
+
+
+Fiches réutilisables : convertir une action, un comportement ou un état clinique en modèle. Super admin : tous les sites et modèles communs ; chef de site : fiches de son site. Les éditeurs réutilisent les fiches de leur site et les modèles communs en copies indépendantes. Médias, matériel et mesures sont conservés ; les déclencheurs et liens contextuels sont à définir dans le scénario de destination. Bibliothèque IndexedDB locale, avec export/import JSON pour transfert entre appareils ; aucun partage serveur automatique. Vérification : node verify-fiches.cjs.

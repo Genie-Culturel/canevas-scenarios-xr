@@ -77,3 +77,16 @@ Confidentialité : engagement obligatoire inspiré de la case du Mockup Génie C
 
 
 Matériel physique : chaque objet de la Fiche scénario dispose de photos et légendes, avec aperçu, téléchargement et retrait. Les photos sont conservées dans les variantes, demandes de production et exports ZIP réimportables. NDA v2 : accès personnel, usage interne à l’institution et aux sites autorisés, pas de partage des comptes/codes ou de mise à disposition externe sans accord écrit GC. La case ne cède aucun droit sur les contenus tiers et n’autorise aucune mutualisation interinstitutions.
+
+
+Configuration par site : Hôpital du Valais–LTT utilise le profil solo VR d’avril 2027. Mixte, conversions, création de variantes/scénarios supplémentaires, bibliothèque de fiches et avatars supplémentaires sont visibles mais verrouillés. Les dialogues écrits, réactions scénarisées, états cliniques, critères et médias restent éditables. Intervention du professeur : option visible mais désactivée ; déclenchements automatiques autorisés. Les demandes d’intégration refusent les modes exclus. HE-Arc conserve sa configuration. Aucun contenu existant supprimé. Vérification : node verify-features.cjs.
+
+## LTT solo et choix de communication — 4 décembre 2026
+
+Version ltt-choices-59 : configuration hvs-ltt VR seule, Mixte visible/verrouillé, variantes/nouveaux scénarios/bibliothèque/avatars supplémentaires/conversion/professeur verrouillés ; changements automatiques et périmètre casting/traces/évaluation conservés. HE-Arc complet inchangé. Contrôles interface et demandes, tests verify-features.
+
+Quatre actions relationnelles préremplies, douze choix de réponse/attitude : questionner, rassurer, attitude d’accompagnement, transmission. Formulations, évaluation et effets relationnels proposés par GC et explicitement à valider par les référents ; ne sont pas des dialogues cliniques validés. Référent édite prompt/choix/critères/réaction/comportement associé et audio facultatif. Aperçu des bulles. Validation des choix visible par action ; demande d’intégration refuse choix incomplets ou propositions non validées. Aucun dialogue spontané ni audio généré.
+
+Préremplissage à la première ouverture de cette version, une seule fois et uniquement LTT-SCN-001 : conserve textes/choix personnalisés, rattache les comportements documentés DOC_04 et complète les transitions décrites sans inventer délai ni condition clinique. Les suppressions ultérieures ne sont pas annulées par une réouverture. Nouvelles installations et brouillons existants utilisent la même fonction ltt-content.js ; aucun ancien scénario supprimé. États sources et chiffres inchangés. Les propositions rassurantes ne normalisent pas automatiquement les constantes.
+
+Tests verify.cjs, verify-features.cjs, verify-ltt-choices.cjs, verify-fiches.cjs, verify-nda.cjs passés. Protection actuelle toujours côté navigateur, stockage local et non partagé ; ces restrictions ne constituent pas une authentification serveur.

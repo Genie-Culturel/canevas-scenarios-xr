@@ -74,3 +74,6 @@ Fiches réutilisables : convertir une action, un comportement ou un état cliniq
 
 
 Confidentialité : engagement obligatoire inspiré de la case du Mockup Génie Culturel, présenté avant le chargement du canevas. Case non précochée, validation bloquée tant qu’elle n’est pas cochée. Accusé enregistré par identifiant utilisateur, version et texte sur le navigateur ; un texte/version modifié exige une nouvelle acceptation. Le formulaire ne remplace pas un NDA bilatéral signé et les fichiers GitHub restent publics. Le Super admin/chef de site voit le statut local dans Utilisateurs et accès. Vérification : node verify-nda.cjs.
+
+
+Matériel physique : chaque objet de la Fiche scénario dispose de photos et légendes, avec aperçu, téléchargement et retrait. Les photos sont conservées dans les variantes, demandes de production et exports ZIP réimportables. NDA v2 : accès personnel, usage interne à l’institution et aux sites autorisés, pas de partage des comptes/codes ou de mise à disposition externe sans accord écrit GC. La case ne cède aucun droit sur les contenus tiers et n’autorise aucune mutualisation interinstitutions.

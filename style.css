@@ -79,3 +79,7 @@
 #fiches-dialog{width:min(850px,94vw);max-height:90vh}#fiches-dialog [data-sheet-card][hidden]{display:none!important}#fiches-dialog .toolbar{flex-wrap:wrap}#fiches-dialog .card{margin:16px 0}
 
 .access-locked body>dialog#nda-dialog[open]{display:block!important}#nda-dialog{width:min(650px,94vw);max-height:90vh;padding:30px}#nda-dialog::backdrop{background:#281e1bd9}#nda-dialog h2{color:#a52c2c}.nda-kicker{color:#a52c2c;font-weight:700}.nda-terms{background:#f6f1ef;border-left:3px solid #a52c2c;padding:12px 18px;margin:20px 0}.nda-check{display:flex;align-items:flex-start;gap:12px;padding:16px 0;font-weight:600}.nda-check input{width:20px;min-width:20px;height:20px}#nda-error{color:#a52c2c}
+
+.physical-photo-thumb{width:120px;height:90px;object-fit:contain;background:#f5f3f1;border-radius:8px}.physical-photos{margin:16px 0}.physical-photos .media-row{align-items:start}
+
+button.fiche-convert-button{background:#fff0ee;border:1px solid #dba39d;color:#982e2a;font-weight:700;padding:.65rem 1rem;box-shadow:0 1px 2px #982e2a12}button.fiche-convert-button:hover{background:#f9dcd8;border-color:#b65e56}button.fiche-convert-button:focus-visible{outline:3px solid #b65e56;outline-offset:3px}

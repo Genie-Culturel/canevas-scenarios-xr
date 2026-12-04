@@ -71,3 +71,6 @@ Institutions et sites : le Super admin crée les institutions, leurs sites et at
 
 
 Fiches réutilisables : convertir une action, un comportement ou un état clinique en modèle. Super admin : tous les sites et modèles communs ; chef de site : fiches de son site. Les éditeurs réutilisent les fiches de leur site et les modèles communs en copies indépendantes. Médias, matériel et mesures sont conservés ; les déclencheurs et liens contextuels sont à définir dans le scénario de destination. Bibliothèque IndexedDB locale, avec export/import JSON pour transfert entre appareils ; aucun partage serveur automatique. Vérification : node verify-fiches.cjs.
+
+
+Confidentialité : engagement obligatoire inspiré de la case du Mockup Génie Culturel, présenté avant le chargement du canevas. Case non précochée, validation bloquée tant qu’elle n’est pas cochée. Accusé enregistré par identifiant utilisateur, version et texte sur le navigateur ; un texte/version modifié exige une nouvelle acceptation. Le formulaire ne remplace pas un NDA bilatéral signé et les fichiers GitHub restent publics. Le Super admin/chef de site voit le statut local dans Utilisateurs et accès. Vérification : node verify-nda.cjs.

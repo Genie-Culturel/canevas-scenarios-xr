@@ -77,3 +77,5 @@
 #directory-institution-form[hidden],#directory-site-form[hidden]{display:none!important}
 
 #fiches-dialog{width:min(850px,94vw);max-height:90vh}#fiches-dialog [data-sheet-card][hidden]{display:none!important}#fiches-dialog .toolbar{flex-wrap:wrap}#fiches-dialog .card{margin:16px 0}
+
+.access-locked body>dialog#nda-dialog[open]{display:block!important}#nda-dialog{width:min(650px,94vw);max-height:90vh;padding:30px}#nda-dialog::backdrop{background:#281e1bd9}#nda-dialog h2{color:#a52c2c}.nda-kicker{color:#a52c2c;font-weight:700}.nda-terms{background:#f6f1ef;border-left:3px solid #a52c2c;padding:12px 18px;margin:20px 0}.nda-check{display:flex;align-items:flex-start;gap:12px;padding:16px 0;font-weight:600}.nda-check input{width:20px;min-width:20px;height:20px}#nda-error{color:#a52c2c}

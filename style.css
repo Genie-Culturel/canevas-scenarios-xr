@@ -58,7 +58,7 @@
 
 .access-locked body>main,.access-locked body>.sidebar,.access-locked body>dialog{display:none!important}.access-gate{position:fixed;inset:0;display:grid;place-items:center;background:#f4f3f2;padding:20px;z-index:1000}.access-gate[hidden]{display:none}.access-login-card{width:min(460px,100%);background:white;border:1px solid #ddd4d0;border-radius:20px;padding:32px;box-shadow:0 15px 50px #00000012}.access-login-card img{max-width:200px;max-height:80px}.access-login-card h1{font-size:1.8rem;color:#aa3634}.access-login-card .field{display:grid;gap:10px}.access-login-card input{width:100%}.access-login-card .hint{margin-top:25px}.access-account{display:grid;gap:10px;padding:0 0 8px;margin-bottom:0}.access-account strong{font-size:.9rem}.access-account button{font-size:.9rem}#access-users-dialog{width:min(960px,94vw);max-height:90vh}.access-user-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:22px 0}.access-check{display:flex;align-items:center;gap:10px;padding:10px}.access-check input{width:auto}#access-user-form{border-top:2px solid #b13b39;padding-top:22px}#access-user-form fieldset{border:1px solid #ddd4d0;border-radius:10px;margin:20px 0}#access-user-form .field{display:grid;gap:7px;margin:14px 0}#access-form-error,#access-login-error{color:#b13b39}
 
-#access-admin[hidden],#access-user-form[hidden]{display:none!important}
+#access-admin[hidden],#access-preview[hidden],#access-user-form[hidden]{display:none!important}
 
 .access-effective-rights{background:#faf7f6}.access-effective-rights .access-check:has(input:checked){color:#7b2d2d;font-weight:600}.access-effective-rights input:disabled{opacity:1;accent-color:#b13b39}
 
@@ -214,3 +214,19 @@ button.fiche-convert-button{background:#fff0ee;border:1px solid #dba39d;color:#9
 .history-same{background:#eef8f2;border-radius:8px;padding:10px 12px}
 @media(max-width:800px){.history-layout{grid-template-columns:1fr}.history-list{max-height:30vh}.publish-actions{width:100%}.publish-actions button{flex:1}}
 @media print{.publish-bar{display:none}}
+
+/* Aperçu Super admin : bandeau et bouton */
+.preview-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30;margin:-34px -36px 24px;padding:12px 20px;background:#8a1c12;color:#fff;border-bottom:4px solid #ffb400;box-shadow:0 4px 16px #0003}
+.preview-banner[hidden]{display:none!important}
+.preview-banner p{margin:0;font-weight:700;font-size:15px;line-height:1.4}
+.preview-banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.preview-banner button{background:#fff;color:#8a1c12;border-color:#fff}
+.preview-banner button:hover{background:#ffe9a8;border-color:#ffe9a8;color:#6a120c}
+#preview-exit{font-weight:700}
+#preview-dialog{width:min(480px,94vw)}
+#preview-form-error{color:#b13b39;min-height:1.2em}
+@media(max-width:800px){.preview-banner{margin:0 0 16px;position:static}}
+@media print{.preview-banner{display:none!important}}
+
+button[hidden],.button[hidden],label.button[hidden]{display:none!important}
+button:disabled,.button:disabled{opacity:.45;cursor:not-allowed}

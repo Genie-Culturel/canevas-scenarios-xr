@@ -90,3 +90,5 @@ button.fiche-convert-button{background:#fff0ee;border:1px solid #dba39d;color:#9
 .cloud-tools{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.cloud-status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}#login-dialog{max-width:520px;width:calc(100% - 32px)}#login-dialog .toolbar{justify-content:flex-end}#login-error{min-height:1.5em;margin:0;color:var(--accent)}@media print{.cloud-tools{display:none}}
 
 .access-login-card form,.access-login-card [data-access-panel]{display:grid;gap:14px}.access-login-card form[hidden],.access-login-card [data-access-panel][hidden]{display:none}.access-login-card .toolbar{display:flex;flex-wrap:wrap;gap:8px}#access-login-error{color:#aa3634;min-height:1.2em}
+
+.danger-button{background:#fff;border-color:#b42318;color:#b42318}.danger-button:hover{background:#b42318;border-color:#b42318;color:#fff}

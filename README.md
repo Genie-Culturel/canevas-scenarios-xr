@@ -40,15 +40,18 @@ L’entrée du canevas se fait par **e-mail et mot de passe** (Supabase Auth, pr
 - **Accès préparé** : dans Utilisateurs et accès, un administrateur indique l’e-mail, le rôle, le site et les scénarios d’une personne avant qu’elle ait un compte. Dès qu’elle crée son compte avec cette adresse et la confirme, son rôle est actif.
 - Un rôle ne s’applique qu’à une adresse **confirmée**. **Mot de passe oublié** envoie un code à 6 chiffres pour en choisir un nouveau.
 - Rôles inchangés : Super admin (tout), administrateur de site (scénarios et référents éditeurs/lecteurs de son site, comptes en attente), éditeur (scénarios cochés et ceux qu’il crée dans son site), lecteur (scénarios cochés, lecture seule). Désactiver un accès le coupe immédiatement ; au moins un Super admin actif est toujours conservé.
+- **Suppressions** (confirmation en français avant chaque suppression, droits appliqués par la base) :
+  - *Scénario* (bouton « Supprimer ce scénario ») : Super admin pour tous les scénarios ; administrateur de site pour les scénarios **de son site** ; éditeurs et lecteurs jamais. La base supprime le scénario et ses lignes `scenario_media` ; l’interface supprime d’abord ses fichiers dans le stockage (API Storage, jamais par SQL, pour ne laisser aucun fichier orphelin) puis la copie locale (IndexedDB). Les autres appareils retirent le scénario à leur prochaine synchronisation (s’il y avait des modifications non envoyées, elles sont conservées et partagées à nouveau). Les deux scénarios de référence fournis avec l’application ne se suppriment pas (ils seraient réinstallés) ; les variantes d’un scénario ne sont pas supprimées avec lui.
+  - *Accès d’un membre* (bouton « Supprimer cet accès » dans Utilisateurs et accès) : Super admin pour tout le monde (y compris les comptes en attente) sauf lui-même et le dernier Super admin actif ; administrateur de site pour les éditeurs et lecteurs **de son site** uniquement. La suppression retire le rôle **et** supprime le compte de connexion de la personne (elle ne peut plus se connecter et pourra se réinscrire). Les scénarios qu’elle a créés restent dans la base.
 - Tables : `member_access` (une ligne par e-mail en minuscules, rôle vide = en attente) et `access_directory` (institutions et sites). Schéma et règles dans `supabase/migrations/`.
 
-Sécurité et données : les mots de passe ne sont jamais conservés ni journalisés par le canevas (Supabase Auth les stocke chiffrés par bcrypt) ; la session se trouve dans le navigateur et la déconnexion efface la session, le cache des accès et la copie locale des scénarios. Les fichiers sont dans un stockage privé, affichés par liens signés de 10 minutes. Le fichier `access-config.json` (anciens codes) n’est plus lu ; il est conservé dans le dépôt en attendant votre décision. Aucune donnée personnelle n’est publiée dans le dépôt. Loi suisse sur la protection des données (nLPD) : les scénarios peuvent traiter de santé ; n’y saisissez jamais de données réelles de patients (contenus fictifs ou anonymisés uniquement).
+Sécurité et données : les mots de passe ne sont jamais conservés ni journalisés par le canevas (Supabase Auth les stocke chiffrés par bcrypt) ; la session se trouve dans le navigateur et la déconnexion efface la session, le cache des accès et la copie locale des scénarios. Les fichiers sont dans un stockage privé, affichés par liens signés de 10 minutes. Le fichier `access-config.json` (anciens codes, hachés) a été supprimé du dépôt ; les tests utilisent un jeu fictif dans `tests-fixtures/`. Aucune donnée personnelle n’est publiée dans le dépôt. Loi suisse sur la protection des données (nLPD) : les scénarios peuvent traiter de santé ; n’y saisissez jamais de données réelles de patients (contenus fictifs ou anonymisés uniquement).
 
 ## Sauvegarde dans la base de l’équipe
 
 Une fois connecté avec un rôle, le canevas utilise la base Supabase :
 - chaque scénario et chaque variante est enregistré dans la table `scenarios` (même format JSON que l’export, colonne `data`) ; le navigateur garde une copie locale pour continuer à travailler sans réseau ;
-- les photos, vidéos, sons et documents sont envoyés dans le stockage privé `scenario-media` (50 Mo maximum par fichier) ; les liens (YouTube, vidéo, audio) restent dans le scénario ;
+- les photos, vidéos, sons et documents sont envoyés dans le stockage privé `scenario-media` (200 Mo maximum par fichier : limite du bucket `scenario-media`, contrôlée aussi par le site avant l’envoi ; le plafond global « Upload file size limit » du projet Supabase, dans Storage > Settings du tableau de bord, doit lui aussi être d’au moins 200 Mo) ; les liens (YouTube, vidéo, audio) restent dans le scénario ;
 - la table `scenario_media` recense automatiquement tous les médias et liens de chaque scénario ;
 - à la connexion, les brouillons de l’appareil sont envoyés dans la base et ceux de l’équipe autorisés pour votre rôle sont récupérés ; au retour sur l’onglet, les modifications des autres sont rechargées ;
 - si deux personnes modifient le même scénario en même temps, la version de l’équipe est affichée et l’autre version est conservée en copie (« ma version du … ») : rien n’est écrasé ;
@@ -59,12 +62,12 @@ La validation des modifications par un administrateur, les notifications, les ra
 
 ## Vérification
 
-Avec Node.js récent : `node verify.cjs` et `node verify-email-login.cjs` (connexion e-mail). Les dossiers préremplis sont dans scenarios/preconfigured.json et les exemples visuels dans assets/.
+Avec Node.js récent : `node verify.cjs`, `node verify-email-login.cjs` (connexion e-mail) et `node verify-deletions.cjs` (suppressions, limite de 200 Mo). Les jeux de test fictifs sont dans `tests-fixtures/`. Les dossiers préremplis sont dans scenarios/preconfigured.json et les exemples visuels dans assets/.
 
 
 ## Anciens accès par code (retirés)
 
-Les codes SHA-256 du Mockup et l’export `access-config.json` sont remplacés par la connexion e-mail ci-dessus. Les quatre profils par code n’avaient pas d’e-mail : ils ne sont pas repris automatiquement ; recréez chaque personne par son e-mail dans Utilisateurs et accès.
+Les codes SHA-256 du Mockup et l’export `access-config.json` (fichier supprimé du dépôt) sont remplacés par la connexion e-mail ci-dessus. Les quatre profils par code n’avaient pas d’e-mail : ils ne sont pas repris automatiquement ; recréez chaque personne par son e-mail dans Utilisateurs et accès.
 
 
 ## Rôles par site dans le mockup

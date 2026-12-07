@@ -5,7 +5,7 @@
 (()=>{
 const BASE='https://sgotxbhscddbzfxbspez.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNnb3R4YmhzY2RkYnpmeGJzcGV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY0NTU5OTUsImV4cCI6MjA3MjAzMTk5NX0.UIGhuB8kmupa7HXzutlKfET14fWE4PkALRwSatlvA1s';
-const BUCKET='scenario-media',SESSION_KEY='gc-canevas-equipe-session',MAX_FILE=50*1024*1024;
+const BUCKET='scenario-media',SESSION_KEY='gc-canevas-equipe-session',MAX_FILE=200*1024*1024;
 let session=null,refreshing=null;
 try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');}catch{session=null;}
 const listeners=new Set();
@@ -37,6 +37,7 @@ globalThis.Cloud={
  rest:call,
  myAccess:()=>call('/rest/v1/member_access?select=*&email=eq.'+encodeURIComponent(session?.user?.email||'')),
  listMembers:()=>call('/rest/v1/member_access?select=*&order=role.asc.nullsfirst,email.asc'),
+ deleteMember:async id=>{const rows=await call('/rest/v1/member_access?select=id&id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!rows?.length)throw Error('Suppression refusée : votre rôle ne permet pas de supprimer cet accès.');return rows;},
  saveMember:(id,row)=>id?call('/rest/v1/member_access?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:row}):call('/rest/v1/member_access',{method:'POST',headers:{Prefer:'return=representation'},body:row}),
  getDirectory:()=>call('/rest/v1/access_directory?select=data&id=eq.1').then(r=>r?.[0]?.data||null),
  saveDirectory:data=>call('/rest/v1/access_directory?id=eq.1',{method:'PATCH',headers:{Prefer:'return=representation'},body:{data}}),
@@ -45,6 +46,11 @@ globalThis.Cloud={
  fetchScenarios:ids=>ids.length?call('/rest/v1/scenarios?select=id,version,data&id=in.'+encodeURIComponent(inList(ids))):Promise.resolve([]),
  insertScenario:(id,data)=>call('/rest/v1/scenarios?select=id,version',{method:'POST',headers:{Prefer:'return=representation'},body:{id,data}}),
  updateScenario:(id,data,version)=>call('/rest/v1/scenarios?select=id,version&id=eq.'+encodeURIComponent(id)+'&version=eq.'+Number(version),{method:'PATCH',headers:{Prefer:'return=representation'},body:{data}}),
+ async mediaPaths(id){const rows=await call('/rest/v1/scenario_media?select=storage_path&storage_path=not.is.null&scenario_id=eq.'+encodeURIComponent(id));return (rows||[]).map(r=>r.storage_path);},
+ async folderFiles(folder){const out=[];for(let offset=0;;offset+=1000){const page=await call('/storage/v1/object/list/'+BUCKET,{method:'POST',body:{prefix:folder,limit:1000,offset,sortBy:{column:'name',order:'asc'}}})||[];for(const f of page)if(f.id)out.push(folder+'/'+f.name);if(page.length<1000)break;}return out;},
+ async removeFiles(paths){for(let i=0;i<paths.length;i+=100)await call('/storage/v1/object/'+BUCKET,{method:'DELETE',body:{prefixes:paths.slice(i,i+100)}});},
+ // Supprime d'abord les fichiers (API Storage), puis le scénario (ses lignes de médias partent en cascade). Les droits sont contrôlés par la base.
+ async deleteScenario(id,folder){const paths=[...new Set([...await globalThis.Cloud.mediaPaths(id),...await globalThis.Cloud.folderFiles(folder)])];await globalThis.Cloud.removeFiles(paths);const rows=await call('/rest/v1/scenarios?select=id&id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!rows?.length){const still=await call('/rest/v1/scenarios?select=id&id=eq.'+encodeURIComponent(id));if(still?.length)throw Error('Suppression refusée : seuls le Super admin et l’administrateur du site du scénario peuvent le supprimer.');}return paths.length;},
  uploadMedia:(path,blob,type)=>call('/storage/v1/object/'+BUCKET+'/'+objectPath(path),{method:'POST',headers:{'Content-Type':type||blob.type||'application/octet-stream','x-upsert':'true','cache-control':'3600'},body:blob}),
  async signedUrl(path,download){const j=await call('/storage/v1/object/sign/'+BUCKET+'/'+objectPath(path),{method:'POST',body:{expiresIn:600}});const url=BASE+'/storage/v1'+(j.signedURL||j.signedUrl);return download?url+'&download='+encodeURIComponent(download):url;},
  downloadMedia:path=>call('/storage/v1/object/authenticated/'+BUCKET+'/'+objectPath(path),{as:'blob'})

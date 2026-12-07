@@ -57,6 +57,19 @@ Une fois connecté avec un rôle, le canevas utilise la base Supabase :
 La validation des modifications par un administrateur, les notifications, les rapports de débriefing et l’exécution d’une simulation XR ne sont pas intégrés. Les contenus cliniques sont des documents de travail à valider par les référents pédagogiques et cliniques. Les fiches réutilisables, demandes et accusés de confidentialité restent sur l’appareil (non synchronisés).
 
 
+## Publication et historique des versions
+
+Quand la migration `supabase/migrations/20261207170000_historique_publication.sql` est appliquée à la base (non appliquée automatiquement : demander l’accord de l’administrateur du projet), le canevas passe de l’enregistrement automatique à la **publication** :
+- vos modifications d’un scénario déjà publié restent un **brouillon sur cet appareil** (indicateur « Modifications non publiées ») ; rien n’est envoyé à l’équipe avant « Publier les modifications » (commentaire facultatif), qui envoie tout d’un coup et crée **une seule version** dans l’historique ; « Annuler mes modifications » revient à la dernière version publiée ;
+- si quelqu’un d’autre a publié depuis le début de votre brouillon, rien n’est écrasé : le canevas propose de voir sa version, d’écraser (sa version reste dans l’historique) ou de garder votre brouillon ;
+- le bouton « Historique » liste les 30 dernières versions (date en heure de Zurich, auteur, commentaire), affiche les différences avec le scénario actuel et permet aux personnes autorisées à modifier de **restaurer** une version : elle est publiée comme une nouvelle version, rien n’est supprimé. Les lecteurs consultent seulement ;
+- l’historique contient le contenu du scénario et la liste de ses médias, pas les fichiers eux-mêmes (envoyés dans le stockage au moment de la publication) ;
+- la table `scenario_versions` n’est modifiable que par les fonctions `publish_scenario` et `restore_scenario_version` (mêmes droits que les scénarios, publication et version enregistrées ensemble) ;
+- sans la migration, le canevas enregistre comme avant et masque « Historique » ;
+- ce mécanisme est distinct de « Relecture et validation ».
+
+Vérifications : `node verify-history-client.cjs` et `node verify-history-sql.cjs` (exécute toutes les migrations sur un vrai PostgreSQL embarqué, `@electric-sql/pglite`, si le paquet est installé ; sinon le test est ignoré avec un message).
+
 ## Vérification
 
 Avec Node.js récent : `node verify.cjs`, `node verify-email-login.cjs` (connexion e-mail), `node verify-deletions.cjs` (suppressions, limite de 200 Mo), `node verify-ui-acces.cjs` (miniatures, panneau des accès) et `node verify-first-launch.cjs` (premier lancement sans fichier public, exemples simulés depuis la base). Les jeux de test fictifs, y compris une famille d’exemples anonymisés, sont dans `tests-fixtures/`. Les exemples visuels restent dans `assets/`.

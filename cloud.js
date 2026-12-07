@@ -46,6 +46,12 @@ globalThis.Cloud={
  fetchScenarios:ids=>ids.length?call('/rest/v1/scenarios?select=id,version,data&id=in.'+encodeURIComponent(inList(ids))):Promise.resolve([]),
  insertScenario:(id,data)=>call('/rest/v1/scenarios?select=id,version',{method:'POST',headers:{Prefer:'return=representation'},body:{id,data}}),
  updateScenario:(id,data,version)=>call('/rest/v1/scenarios?select=id,version&id=eq.'+encodeURIComponent(id)+'&version=eq.'+Number(version),{method:'PATCH',headers:{Prefer:'return=representation'},body:{data}}),
+ // Publication et historique (migration « historique_publication ») : sondés au démarrage ; absents = enregistrement immédiat comme avant.
+ async historyAvailable(){try{await call('/rest/v1/scenario_versions?select=id&limit=1');return true;}catch(e){if(e.offline)throw e;return false;}},
+ publishScenario:(id,data,baseVersion,comment)=>call('/rest/v1/rpc/publish_scenario',{method:'POST',body:{p_id:id,p_data:data,p_base_version:baseVersion??null,p_comment:comment||''}}),
+ restoreVersion:(id,versionNo,baseVersion,comment)=>call('/rest/v1/rpc/restore_scenario_version',{method:'POST',body:{p_id:id,p_version_no:Number(versionNo),p_base_version:baseVersion,p_comment:comment||''}}),
+ listVersions:id=>call('/rest/v1/scenario_versions?select=id,version_no,scenario_version,comment,author_id,author_name,is_restore,restored_from,created_at&order=version_no.desc&scenario_id=eq.'+encodeURIComponent(id)),
+ async fetchVersion(id,versionNo){const rows=await call('/rest/v1/scenario_versions?select=*&scenario_id=eq.'+encodeURIComponent(id)+'&version_no=eq.'+Number(versionNo));return rows?.[0]||null;},
  async mediaPaths(id){const rows=await call('/rest/v1/scenario_media?select=storage_path&storage_path=not.is.null&scenario_id=eq.'+encodeURIComponent(id));return (rows||[]).map(r=>r.storage_path);},
  async folderFiles(folder){const out=[];for(let offset=0;;offset+=1000){const page=await call('/storage/v1/object/list/'+BUCKET,{method:'POST',body:{prefix:folder,limit:1000,offset,sortBy:{column:'name',order:'asc'}}})||[];for(const f of page)if(f.id)out.push(folder+'/'+f.name);if(page.length<1000)break;}return out;},
  async removeFiles(paths){for(let i=0;i<paths.length;i+=100)await call('/storage/v1/object/'+BUCKET,{method:'DELETE',body:{prefixes:paths.slice(i,i+100)}});},

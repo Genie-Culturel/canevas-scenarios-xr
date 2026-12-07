@@ -32,15 +32,22 @@ Si des changements locaux non commités existent, ou si la branche est en retard
 
 - Ne jamais pousser directement sur `main`.
 - Une branche par travail (noms du type `feature/…`, `fix/…`, `docs/…`, `chore/…`).
-- Publier par une pull request, fusionnée avec un *merge commit* (pas de squash ni de rebase de la PR sur `main`).
 - Pas de force-push, pas de réécriture d’historique.
-- Avant d’ouvrir ou de fusionner une PR : `git fetch origin`. Si `main` a bougé, fusionner `origin/main` dans la branche de travail (merge commit), puis pousser la branche.
 - Rester sur sa branche jusqu’à ce que la PR soit fusionnée.
 
-## Avant d’ouvrir une pull request
+## Publication
 
-- Si un fichier JS ou CSS chargé par l’app a été modifié, mettre à jour le paramètre de cache `?v=` correspondant (dans `index.html`, et aussi dans `access.js` pour `app.js` et `workflow.js`, qui sont chargés dynamiquement).
-- Lancer les tests `node verify*.cjs` (tous les scripts `verify*.cjs` à la racine). Corriger les échecs avant d’ouvrir la PR.
+Le circuit de publication est : branche → pull request vers `main` → fusion avec un *merge commit* (pas de squash ni de rebase de la PR sur `main`), **seulement quand la personne qui pilote l’agent demande explicitement de publier**.
+
+Juste avant de fusionner :
+
+1. `git fetch origin`
+2. Si `main` a bougé, fusionner `origin/main` dans la branche de travail (merge commit), puis pousser la branche.
+3. Relancer les tests `node verify*.cjs` (tous les scripts `verify*.cjs` à la racine). Corriger les échecs avant de fusionner.
+
+La fusion sur `main` déclenche la mise en ligne via GitHub Pages. Après la fusion, vérifier le site en ligne : https://genie-culturel.github.io/canevas-scenarios-xr/
+
+Avant d’ouvrir une pull request : si un fichier JS ou CSS chargé par l’app a été modifié, mettre à jour le paramètre de cache `?v=` correspondant (dans `index.html`, et aussi dans `access.js` pour `app.js` et `workflow.js`, qui sont chargés dynamiquement). Lancer aussi les tests `node verify*.cjs` et corriger les échecs.
 
 ## Base Supabase et suppressions
 

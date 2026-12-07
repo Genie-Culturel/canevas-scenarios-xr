@@ -28,29 +28,51 @@ Ce calcul utilise les champs saisis, sans générer de donnée clinique et sans 
 
 Sources : [Horeczko et al., 2013](https://pubmed.ncbi.nlm.nih.gov/22831826/), [Fernández et al., 2017](https://pubmed.ncbi.nlm.nih.gov/27176906/), [NICE NG254](https://www.nice.org.uk/guidance/ng254/chapter/Evaluating-risk-level), [RCH — Abdominal pain, acute](https://www.rch.org.au/clinicalguide/guideline_index/Abdominal_pain_-_acute/). Aucun diagnostic de sepsis n’est présumé dans l’exemple.
 
-## Sauvegarde et limites
+## Sauvegarde : cet appareil et base partagée de l’équipe
 
-Les modifications restent dans le navigateur (IndexedDB). Exporter le ZIP pour conserver ou remettre les réponses et médias. Le dépôt public ne synchronise pas les saisies. Le filtre Institution facilite la consultation et ne constitue pas un contrôle d’accès.
+Sans connexion, rien ne change : les modifications restent dans le navigateur de l’appareil (IndexedDB) et l’export ZIP permet de transmettre un dossier avec ses médias. Les deux scénarios de référence restent consultables sans compte.
 
-Comptes, droits institutionnels, sauvegarde partagée, notifications, demandes d’intégration et validations administrateur côté serveur restent à connecter. L’exécution XR et les rapports de débriefing ne sont pas intégrés.
+## Connexion par e-mail et rôles
+
+L’entrée du canevas se fait par **e-mail et mot de passe** (Supabase Auth, projet `canevas-scenarios-xr`, hébergé à Zurich – eu-central-2). Les codes d’accès ne sont plus utilisés.
+
+- **Créer un compte** : la personne choisit son mot de passe (au moins 10 caractères, avec lettres et chiffres), puis saisit le code à 6 chiffres reçu par e-mail pour confirmer son adresse. Sans rôle attribué, elle voit « En attente d’attribution de rôle par un administrateur » et n’accède à rien : la base elle-même (RLS) refuse scénarios, médias et annuaire.
+- **Accès préparé** : dans Utilisateurs et accès, un administrateur indique l’e-mail, le rôle, le site et les scénarios d’une personne avant qu’elle ait un compte. Dès qu’elle crée son compte avec cette adresse et la confirme, son rôle est actif.
+- Un rôle ne s’applique qu’à une adresse **confirmée**. **Mot de passe oublié** envoie un code à 6 chiffres pour en choisir un nouveau.
+- Rôles inchangés : Super admin (tout), administrateur de site (scénarios et référents éditeurs/lecteurs de son site, comptes en attente), éditeur (scénarios cochés et ceux qu’il crée dans son site), lecteur (scénarios cochés, lecture seule). Désactiver un accès le coupe immédiatement ; au moins un Super admin actif est toujours conservé.
+- **Suppressions** (confirmation en français avant chaque suppression, droits appliqués par la base) :
+  - *Scénario* (bouton « Supprimer ce scénario ») : Super admin pour tous les scénarios ; administrateur de site pour les scénarios **de son site** ; éditeurs et lecteurs jamais. La base supprime le scénario et ses lignes `scenario_media` ; l’interface supprime d’abord ses fichiers dans le stockage (API Storage, jamais par SQL, pour ne laisser aucun fichier orphelin) puis la copie locale (IndexedDB). Les autres appareils retirent le scénario à leur prochaine synchronisation (s’il y avait des modifications non envoyées, elles sont conservées et partagées à nouveau). Les deux scénarios de référence fournis avec l’application ne se suppriment pas (ils seraient réinstallés) ; les variantes d’un scénario ne sont pas supprimées avec lui.
+  - *Accès d’un membre* (bouton « Supprimer cet accès » dans Utilisateurs et accès) : Super admin pour tout le monde (y compris les comptes en attente) sauf lui-même et le dernier Super admin actif ; administrateur de site pour les éditeurs et lecteurs **de son site** uniquement. La suppression retire le rôle **et** supprime le compte de connexion de la personne (elle ne peut plus se connecter et pourra se réinscrire). Les scénarios qu’elle a créés restent dans la base.
+- Tables : `member_access` (une ligne par e-mail en minuscules, rôle vide = en attente) et `access_directory` (institutions et sites). Schéma et règles dans `supabase/migrations/`.
+
+Sécurité et données : les mots de passe ne sont jamais conservés ni journalisés par le canevas (Supabase Auth les stocke chiffrés par bcrypt) ; la session se trouve dans le navigateur et la déconnexion efface la session, le cache des accès et la copie locale des scénarios. Les fichiers sont dans un stockage privé, affichés par liens signés de 10 minutes. Le fichier `access-config.json` (anciens codes, hachés) a été supprimé du dépôt ; les tests utilisent un jeu fictif dans `tests-fixtures/`. Aucune donnée personnelle n’est publiée dans le dépôt. Loi suisse sur la protection des données (nLPD) : les scénarios peuvent traiter de santé ; n’y saisissez jamais de données réelles de patients (contenus fictifs ou anonymisés uniquement).
+
+## Sauvegarde dans la base de l’équipe
+
+Une fois connecté avec un rôle, le canevas utilise la base Supabase :
+- chaque scénario et chaque variante est enregistré dans la table `scenarios` (même format JSON que l’export, colonne `data`) ; le navigateur garde une copie locale pour continuer à travailler sans réseau ;
+- les photos, vidéos, sons et documents sont envoyés dans le stockage privé `scenario-media` (200 Mo maximum par fichier : limite du bucket `scenario-media`, contrôlée aussi par le site avant l’envoi ; le plafond global « Upload file size limit » du projet Supabase, dans Storage > Settings du tableau de bord, doit lui aussi être d’au moins 200 Mo) ; les liens (YouTube, vidéo, audio) restent dans le scénario ;
+- la table `scenario_media` recense automatiquement tous les médias et liens de chaque scénario ;
+- à la connexion, les brouillons de l’appareil sont envoyés dans la base et ceux de l’équipe autorisés pour votre rôle sont récupérés ; au retour sur l’onglet, les modifications des autres sont rechargées ;
+- si deux personnes modifient le même scénario en même temps, la version de l’équipe est affichée et l’autre version est conservée en copie (« ma version du … ») : rien n’est écrasé ;
+- la déconnexion envoie les dernières modifications puis retire les scénarios de l’appareil.
+
+La validation des modifications par un administrateur, les notifications, les rapports de débriefing et l’exécution d’une simulation XR ne sont pas intégrés. Les contenus cliniques sont des documents de travail à valider par les référents pédagogiques et cliniques. Les fiches réutilisables, demandes et accusés de confidentialité restent sur l’appareil (non synchronisés).
+
 
 ## Vérification
 
-Avec Node.js récent : `node verify.cjs`. Les dossiers préremplis sont dans scenarios/preconfigured.json et les exemples visuels dans assets/.
+Avec Node.js récent : `node verify.cjs`, `node verify-email-login.cjs` (connexion e-mail) et `node verify-deletions.cjs` (suppressions, limite de 200 Mo). Les jeux de test fictifs sont dans `tests-fixtures/`. Les dossiers préremplis sont dans scenarios/preconfigured.json et les exemples visuels dans assets/.
 
 
-## Accès du mockup par code
+## Anciens accès par code (retirés)
 
-Reprend le fonctionnement des concepts Mockup : code SHA-256 et ouverture mémorisée pour la session. L’administrateur voit Utilisateurs et accès : rôle administrateur/éditeur/lecteur, statut et cases des scénarios attribués. Seul un accès administrateur générique est publié. Les noms et institutions saisis dans la gestion restent sur cet appareil ; l’export de configuration les remplace par des identifiants neutres. Aucun email envoyé.
-
-Les changements d’accès sont sauvegardés sur cet appareil. Exporter access-config.json et publier ce fichier à la racine du dépôt pour les rendre disponibles aux autres navigateurs. Chaque code actif doit être distinct. Les scénarios et variantes visibles sont filtrés par profil ; le lecteur dispose d’une interface de consultation. Le profil administrateur conserve les brouillons antérieurs, les autres profils ont un stockage local séparé.
-
-Ce mécanisme filtre l’interface dans le navigateur. Il n’est pas une authentification serveur : les fichiers et l’historique GitHub restent publics. Ni synchronisation des saisies ni sauvegarde partagée ne sont ajoutées.
+Les codes SHA-256 du Mockup et l’export `access-config.json` (fichier supprimé du dépôt) sont remplacés par la connexion e-mail ci-dessus. Les quatre profils par code n’avaient pas d’e-mail : ils ne sont pas repris automatiquement ; recréez chaque personne par son e-mail dans Utilisateurs et accès.
 
 
 ## Rôles par site dans le mockup
 
-Super admin : tous les sites, attribution des administrateurs de site. Administrateur de site : scénarios et référents de son site uniquement ; création et gestion des droits Éditeur/Lecteur sans possibilité de promotion administrative. La fonction pédagogique ou clinique est distincte du droit de saisie ou consultation. Le site est verrouillé lors de la création par un administrateur de site. Les modifications de comptes restent locales jusqu’à intégration de leur configuration publiée.
+Super admin : tous les sites, attribution des administrateurs de site. Administrateur de site : scénarios et référents de son site uniquement ; création et gestion des droits Éditeur/Lecteur sans possibilité de promotion administrative. La fonction pédagogique ou clinique est distincte du droit de saisie ou consultation. Le site est verrouillé lors de la création par un administrateur de site. Les accès sont enregistrés dans la base de l’équipe et appliqués par elle.
 
 
 ## Conversion et demandes dans le prototype local
@@ -64,10 +86,12 @@ Institution et sites sont distincts : HE-Arc Santé, avec le site actif HE-Arc S
 
 ## Version publique et codes existants
 
+Retiré depuis la connexion par e-mail (décembre 2026) : le paragraphe suivant décrit l’ancien fonctionnement par code.
+
 La version publique inclut désormais la gestion des accès, la hiérarchie des sites et le suivi local des demandes. Quatre profils pseudonymisés utilisent les codes existants de leurs titulaires, après autorisation explicite de publication de leurs empreintes. Les noms et coordonnées des comptes ne sont pas publiés. La connexion peut lire les profils publiés dans un autre navigateur ; les brouillons et les demandes restent propres à chaque navigateur. Les changements ultérieurs de comptes doivent toujours être publiés pour être disponibles sur les autres appareils.
 
 
-Institutions et sites : le Super admin crée les institutions, leurs sites et attribue leur chef dans Utilisateurs et accès. Les catalogues sont inclus dans l’export access-config.json, à publier pour les autres navigateurs. Le Super admin filtre par institution puis site ; les autres rôles arrivent sur leur site. Le site du scénario est choisi à sa création ou dans sa fiche par le Super admin. Vérification : node verify-directory.cjs.
+Institutions et sites : le Super admin crée les institutions, leurs sites et attribue leur chef dans Utilisateurs et accès. Les catalogues sont enregistrés dans la base (`access_directory`). Le Super admin filtre par institution puis site ; les autres rôles arrivent sur leur site. Le site du scénario est choisi à sa création ou dans sa fiche par le Super admin. Vérification : node verify-directory.cjs.
 
 
 Fiches réutilisables : convertir une action, un comportement ou un état clinique en modèle. Super admin : tous les sites et modèles communs ; chef de site : fiches de son site. Les éditeurs réutilisent les fiches de leur site et les modèles communs en copies indépendantes. Médias, matériel et mesures sont conservés ; les déclencheurs et liens contextuels sont à définir dans le scénario de destination. Bibliothèque IndexedDB locale, avec export/import JSON pour transfert entre appareils ; aucun partage serveur automatique. Vérification : node verify-fiches.cjs.

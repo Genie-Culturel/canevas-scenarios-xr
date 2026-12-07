@@ -1,0 +1,58 @@
+// Base partagée de l'équipe (Supabase, hébergée à Zurich) : compte e-mail et mot de passe, rôles, scénarios et fichiers.
+// Sans bibliothèque externe. La clé publique « anon » peut figurer ici : les droits sont contrôlés
+// côté base (RLS) selon le rôle attribué à l'adresse e-mail confirmée.
+// Le mot de passe n'est jamais conservé ni journalisé : il est envoyé une seule fois à Supabase Auth (stockage bcrypt).
+(()=>{
+const BASE='https://sgotxbhscddbzfxbspez.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNnb3R4YmhzY2RkYnpmeGJzcGV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY0NTU5OTUsImV4cCI6MjA3MjAzMTk5NX0.UIGhuB8kmupa7HXzutlKfET14fWE4PkALRwSatlvA1s';
+const BUCKET='scenario-media',SESSION_KEY='gc-canevas-equipe-session',MAX_FILE=200*1024*1024;
+let session=null,refreshing=null;
+try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');}catch{session=null;}
+const listeners=new Set();
+function keepSession(next){session=next;try{if(next)localStorage.setItem(SESSION_KEY,JSON.stringify(next));else localStorage.removeItem(SESSION_KEY);}catch{}for(const f of listeners)try{f(next);}catch{}}
+function authMessage(j,status){const code=j.error_code||j.code||'';if(code==='invalid_credentials'||j.error==='invalid_grant')return 'E-mail ou mot de passe incorrect.';if(code==='email_not_confirmed')return 'Adresse e-mail pas encore confirmée : saisissez le code reçu par e-mail.';if(code==='otp_expired'||/expired|invalid/i.test(j.msg||'')&&status===403)return 'Code incorrect ou expiré. Demandez un nouveau code.';if(code==='weak_password')return 'Mot de passe trop faible : au moins 10 caractères, avec lettres et chiffres, et non présent dans une fuite connue.';if(code==='user_already_exists'||code==='email_exists')return 'Un compte existe déjà pour cet e-mail : connectez-vous.';if(code==='same_password')return 'Choisissez un mot de passe différent de l’actuel.';if(code==='signup_disabled')return 'La création de compte est désactivée : demandez un accès à l’administrateur.';if(/rate_limit/.test(code)||status===429)return 'Trop de tentatives ou d’e-mails envoyés. Réessayez dans quelques minutes.';return j.msg||j.error_description||j.message||'Connexion impossible';}
+async function auth(path,body,{method='POST',bearer}={}){let r;try{r=await fetch(BASE+'/auth/v1/'+path,{method,headers:{apikey:KEY,'Content-Type':'application/json',...(bearer?{Authorization:'Bearer '+bearer}:{})},body:JSON.stringify(body)});}catch{const e=Error('Connexion au serveur impossible : vérifiez le réseau.');e.offline=true;throw e;}const j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(authMessage(j,r.status));e.status=r.status;e.code=j.error_code||j.code||'';throw e;}return j;}
+const mail=email=>String(email||'').trim().toLowerCase();
+function passwordProblem(password){if(typeof password!=='string'||password.length<10)return 'Le mot de passe doit contenir au moins 10 caractères.';if(password.length>72)return 'Le mot de passe ne peut pas dépasser 72 caractères.';if(!/[A-Za-zÀ-ÿ]/.test(password)||!/\d/.test(password))return 'Le mot de passe doit contenir des lettres et au moins un chiffre.';return '';}
+function fromAuth(j){keepSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user?.id||session?.user?.id,email:j.user?.email||session?.user?.email}});}
+async function token(){if(!session)throw Error('Connexion à la base de l’équipe requise.');if(session.expires_at-60>Date.now()/1000)return session.access_token;refreshing||=auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(fromAuth).catch(e=>{if(e.offline)throw e;keepSession(null);throw Error('Session expirée : reconnectez-vous.');}).finally(()=>{refreshing=null;});await refreshing;return session.access_token;}
+async function call(path,{method='GET',body,headers={},as='json'}={}){
+ const file=typeof Blob!=='undefined'&&body instanceof Blob;
+ let r;try{r=await fetch(BASE+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+await token(),...(body!==undefined&&!file?{'Content-Type':'application/json'}:{}),...headers},body:body===undefined?undefined:file?body:JSON.stringify(body)});}catch{const e=Error('Connexion au serveur impossible : vérifiez le réseau.');e.offline=true;throw e;}
+ if(!r.ok){const j=await r.json().catch(()=>({}));const e=Error(j.message||j.msg||j.error||('Erreur '+r.status));e.status=Number(j.statusCode)||r.status;e.code=j.code||j.error;if(r.status===401&&/jwt|expired/i.test(e.message))keepSession(null);throw e;}
+ if(as==='blob')return r.blob();const text=await r.text();return text?JSON.parse(text):null;}
+const objectPath=path=>path.split('/').map(encodeURIComponent).join('/');
+const inList=ids=>'('+ids.map(id=>'"'+String(id).replace(/["\\]/g,'')+'"').join(',')+')';
+globalThis.Cloud={
+ MAX_FILE,
+ user:()=>session?.user||null,
+ onChange(f){listeners.add(f);},
+ passwordProblem,
+ async signIn(email,password){fromAuth(await auth('token?grant_type=password',{email:mail(email),password}));return session.user;},
+ async signUp(email,password){const problem=passwordProblem(password);if(problem)throw Error(problem);const j=await auth('signup',{email:mail(email),password});if(j.access_token)fromAuth(j);return j;},
+ async verifyCode(email,code,type='signup'){const token=String(code||'').replace(/\s/g,'');if(!/^\d{6,10}$/.test(token))throw Error('Saisissez le code à chiffres reçu par e-mail.');fromAuth(await auth('verify',{type,email:mail(email),token}));return session.user;},
+ resendCode:email=>auth('resend',{type:'signup',email:mail(email)}),
+ sendResetCode:email=>auth('recover',{email:mail(email)}),
+ async setPassword(password){const problem=passwordProblem(password);if(problem)throw Error(problem);await auth('user',{password},{method:'PUT',bearer:await token()});},
+ rest:call,
+ myAccess:()=>call('/rest/v1/member_access?select=*&email=eq.'+encodeURIComponent(session?.user?.email||'')),
+ listMembers:()=>call('/rest/v1/member_access?select=*&order=role.asc.nullsfirst,email.asc'),
+ deleteMember:async id=>{const rows=await call('/rest/v1/member_access?select=id&id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!rows?.length)throw Error('Suppression refusée : votre rôle ne permet pas de supprimer cet accès.');return rows;},
+ saveMember:(id,row)=>id?call('/rest/v1/member_access?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:row}):call('/rest/v1/member_access',{method:'POST',headers:{Prefer:'return=representation'},body:row}),
+ getDirectory:()=>call('/rest/v1/access_directory?select=data&id=eq.1').then(r=>r?.[0]?.data||null),
+ saveDirectory:data=>call('/rest/v1/access_directory?id=eq.1',{method:'PATCH',headers:{Prefer:'return=representation'},body:{data}}),
+ async signOut(){const t=session?.access_token;keepSession(null);if(t)await fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});},
+ listScenarios:()=>call('/rest/v1/scenarios?select=id,version,updated_at,reference,variant_number&order=updated_at.desc'),
+ fetchScenarios:ids=>ids.length?call('/rest/v1/scenarios?select=id,version,data&id=in.'+encodeURIComponent(inList(ids))):Promise.resolve([]),
+ insertScenario:(id,data)=>call('/rest/v1/scenarios?select=id,version',{method:'POST',headers:{Prefer:'return=representation'},body:{id,data}}),
+ updateScenario:(id,data,version)=>call('/rest/v1/scenarios?select=id,version&id=eq.'+encodeURIComponent(id)+'&version=eq.'+Number(version),{method:'PATCH',headers:{Prefer:'return=representation'},body:{data}}),
+ async mediaPaths(id){const rows=await call('/rest/v1/scenario_media?select=storage_path&storage_path=not.is.null&scenario_id=eq.'+encodeURIComponent(id));return (rows||[]).map(r=>r.storage_path);},
+ async folderFiles(folder){const out=[];for(let offset=0;;offset+=1000){const page=await call('/storage/v1/object/list/'+BUCKET,{method:'POST',body:{prefix:folder,limit:1000,offset,sortBy:{column:'name',order:'asc'}}})||[];for(const f of page)if(f.id)out.push(folder+'/'+f.name);if(page.length<1000)break;}return out;},
+ async removeFiles(paths){for(let i=0;i<paths.length;i+=100)await call('/storage/v1/object/'+BUCKET,{method:'DELETE',body:{prefixes:paths.slice(i,i+100)}});},
+ // Supprime d'abord les fichiers (API Storage), puis le scénario (ses lignes de médias partent en cascade). Les droits sont contrôlés par la base.
+ async deleteScenario(id,folder){const paths=[...new Set([...await globalThis.Cloud.mediaPaths(id),...await globalThis.Cloud.folderFiles(folder)])];await globalThis.Cloud.removeFiles(paths);const rows=await call('/rest/v1/scenarios?select=id&id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!rows?.length){const still=await call('/rest/v1/scenarios?select=id&id=eq.'+encodeURIComponent(id));if(still?.length)throw Error('Suppression refusée : seuls le Super admin et l’administrateur du site du scénario peuvent le supprimer.');}return paths.length;},
+ uploadMedia:(path,blob,type)=>call('/storage/v1/object/'+BUCKET+'/'+objectPath(path),{method:'POST',headers:{'Content-Type':type||blob.type||'application/octet-stream','x-upsert':'true','cache-control':'3600'},body:blob}),
+ async signedUrl(path,download){const j=await call('/storage/v1/object/sign/'+BUCKET+'/'+objectPath(path),{method:'POST',body:{expiresIn:600}});const url=BASE+'/storage/v1'+(j.signedURL||j.signedUrl);return download?url+'&download='+encodeURIComponent(download):url;},
+ downloadMedia:path=>call('/storage/v1/object/authenticated/'+BUCKET+'/'+objectPath(path),{as:'blob'})
+};
+})();

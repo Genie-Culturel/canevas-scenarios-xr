@@ -12,7 +12,7 @@ assert(enter.indexOf('root.GCAccess=')<enter.indexOf("classList.remove('access-l
   'GCAccess doit être posé avant d’afficher le canevas');
 assert(enter.indexOf('interfaceRules();')<enter.indexOf("classList.remove('access-locked')"),
   'interfaceRules doit remplir la barre (carte, bouton admin, libellé demandes) avant d’afficher le canevas');
-assert(/app\.src='app\.js\?v=fix-init-1'/.test(enter),'app.js chargé avec le cache-buster à jour');
+assert(/app\.src='app\.js\?v=no-preconfigured-1'/.test(enter),'app.js chargé avec le cache-buster à jour');
 
 assert(/function renderAccountCard\(\)\{[^}]*card\.hidden=false/.test(access),
   'la carte Connecté est affichée dès qu’un profil existe, sans filtre de rôle');
@@ -37,7 +37,7 @@ assert(/style\.display=admin\?'flex':'none'/.test(app)&&/style\.display=superAdm
   'les filtres passent en flex seulement pour le Super admin, une fois remplis');
 
 assert(/id="selected-scenario-card"[^>]*\bhidden/.test(html),'la carte sélectionnée est hidden dans le HTML initial');
-assert(html.includes('style.css?v=fix-init-1')&&html.includes('access.js?v=fix-init-1'),
+assert(html.includes('style.css?v=fix-init-1')&&html.includes('access.js?v=no-preconfigured-1'),
   'index.html pointe vers les ressources à jour');
 
 const emptyIdx=app.indexOf('if(access&&!activeScenarioId&&view!==\'requests\')');

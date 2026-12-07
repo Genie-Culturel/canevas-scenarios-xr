@@ -1,0 +1,1564 @@
+[
+  {
+    "format": "gc-ltt-scenario",
+    "version": 1,
+    "updatedAt": "2026-01-15T10:00:00.000Z",
+    "blocksChronological": false,
+    "requireAllActiveBlocks": true,
+    "situation": {
+      "title": "Atelier VR fictif — accueil d’une personne essoufflée",
+      "patient": "Personne fictive A · 40 ans · cas d’exercice, sans lien avec un patient réel",
+      "audience": "Étudiants en formation (exercice)",
+      "room": "Salle de simulation fictive n°1",
+      "initial": "État de départ fictif",
+      "time": "",
+      "equipment": "Matériel de simulation fictif",
+      "briefing": "",
+      "prescriptions": "",
+      "media": [],
+      "startPosition": ""
+    },
+    "blocks": [
+      {
+        "id": "fx-ltt-b1",
+        "enabled": true,
+        "title": "Accueil et écoute fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-ltt-q1",
+            "kind": "action",
+            "enabled": true,
+            "title": "Questionner la personne fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Réponse verbale à choisir",
+            "choicePrompt": "Situation fictive : quelle question posez-vous ?",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "fx-ltt-q1-1",
+                "text": "Proposition attendue fictive",
+                "assessment": "Attendu",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "fx-ltt-q1-2",
+                "text": "Proposition partiellement adaptée fictive",
+                "assessment": "Partiellement adapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "fx-ltt-q1-3",
+                "text": "Proposition inadaptée fictive",
+                "assessment": "Inadapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "ltt-rassurer",
+            "kind": "action",
+            "enabled": true,
+            "title": "Répondre à l’inquiétude (exemple fictif)",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Réponse verbale à choisir",
+            "choicePrompt": "Bulle fictive : « Je suis inquiet. »",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "ltt-rassurer-1",
+                "text": "Proposition attendue fictive",
+                "assessment": "Attendu",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-rassurer-2",
+                "text": "Proposition partiellement adaptée fictive",
+                "assessment": "Partiellement adapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-rassurer-3",
+                "text": "Proposition inadaptée fictive",
+                "assessment": "Inadapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "fx-ltt-obs",
+            "kind": "action",
+            "enabled": true,
+            "title": "Observer la situation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Geste / observation"
+          }
+        ]
+      },
+      {
+        "id": "fx-ltt-b2",
+        "enabled": true,
+        "title": "Organisation fictive de l’aide",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-ltt-tx",
+            "kind": "action",
+            "enabled": true,
+            "title": "Transmettre les observations fictives",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Réponse verbale à choisir",
+            "choicePrompt": "Quelle transmission fictive choisissez-vous ?",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "fx-ltt-tx-1",
+                "text": "Proposition attendue fictive",
+                "assessment": "Attendu",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "fx-ltt-tx-2",
+                "text": "Proposition partiellement adaptée fictive",
+                "assessment": "Partiellement adapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "fx-ltt-tx-3",
+                "text": "Proposition inadaptée fictive",
+                "assessment": "Inadapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fx-ltt-b3",
+        "enabled": true,
+        "title": "Clôture de l’atelier fictif",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "ltt-attitude",
+            "kind": "action",
+            "enabled": true,
+            "title": "Choisir une attitude d’accompagnement fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "interactionMode": "Attitude à choisir",
+            "choicePrompt": "Quelle attitude fictive adoptez-vous ?",
+            "proposalStatus": "À valider par les référents",
+            "responseOptions": [
+              {
+                "id": "ltt-attitude-1",
+                "text": "Proposition attendue fictive",
+                "assessment": "Attendu",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-attitude-2",
+                "text": "Proposition partiellement adaptée fictive",
+                "assessment": "Partiellement adapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              },
+              {
+                "id": "ltt-attitude-3",
+                "text": "Proposition inadaptée fictive",
+                "assessment": "Inadapté",
+                "criteria": "Critère fictif à valider par un référent.",
+                "reaction": "Réaction fictive, sans effet clinique automatique.",
+                "behaviorId": "",
+                "audioUrl": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "betweenDialogues": [],
+    "states": [
+      {
+        "id": "FXS_001",
+        "title": "État initial fictif",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Signes fictifs de départ, à compléter.",
+        "media": []
+      },
+      {
+        "id": "FXS_002",
+        "title": "État secondaire fictif",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Signes fictifs de suivi, à compléter.",
+        "media": []
+      }
+    ],
+    "transitions": [],
+    "review": {
+      "clinical": "En attente",
+      "pedagogical": "En attente",
+      "notes": ""
+    },
+    "scenarioInfo": {
+      "objectives": "Écouter une personne fictive et transmettre une observation d’exercice.",
+      "clinicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "pedagogicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "reference": "LTT-SCN-001",
+      "objectiveItems": [
+        {
+          "id": "fx-ltt-obj-1",
+          "title": "Écouter et transmettre (exercice)"
+        }
+      ],
+      "summary": "Exemple fictif d’atelier VR, sans protocole institutionnel.",
+      "competencies": [],
+      "modality": "VR",
+      "institution": "LTT / Hôpital du Valais",
+      "scenarioId": "LTT-SCN-001",
+      "variantNumber": 0,
+      "variantLabel": "",
+      "trainingLevel": "",
+      "scenarioTitle": "Atelier VR fictif — accueil d’une personne essoufflée"
+    },
+    "characters": [
+      {
+        "id": "fx-ltt-person",
+        "title": "Personne fictive A",
+        "role": "Patient",
+        "appearance": "Adulte fictif pour un exercice de simulation.",
+        "voice": "Bulles de texte ; pas de dialogue spontané.",
+        "initialBehaviorId": "fx-ltt-calme",
+        "behaviors": [
+          {
+            "id": "fx-ltt-calme",
+            "title": "Coopérative et attentive (fictif)",
+            "description": "Comportement de départ inventé pour les tests.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ],
+    "lttChoicePrefillVersion": 1
+  },
+  {
+    "format": "gc-ltt-scenario",
+    "version": 1,
+    "updatedAt": "2026-01-15T12:00:00.000Z",
+    "blocksChronological": true,
+    "requireAllActiveBlocks": true,
+    "situation": {
+      "title": "Atelier pédagogique fictif — malaise digestif chez un enfant",
+      "patient": "Enfant fictif B · 7 ans · cas d’exercice, sans lien avec un patient réel",
+      "audience": "Étudiants en formation (exercice)",
+      "room": "Chambre de simulation fictive",
+      "initial": "État de départ fictif",
+      "time": "",
+      "equipment": "Lit et matériel d’exercice",
+      "briefing": "",
+      "prescriptions": "Prescription fictive à compléter",
+      "media": [],
+      "startPosition": ""
+    },
+    "blocks": [
+      {
+        "id": "fx-he-b1",
+        "enabled": true,
+        "title": "Accueil et communication fictifs",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-eval",
+            "kind": "action",
+            "enabled": true,
+            "title": "Accueillir et évaluer la situation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-com",
+            "kind": "action",
+            "enabled": true,
+            "title": "Communiquer avec l’enfant fictif et le parent",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-beh",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Adapter le comportement du personnage fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "characterId": "fx-he-child",
+            "behaviorId": "fx-he-calme",
+            "when": "Après l’accueil fictif"
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b2",
+        "enabled": true,
+        "title": "Tour de lit fictif",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-tour",
+            "kind": "action",
+            "enabled": true,
+            "title": "Faire le tour de lit fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b3",
+        "enabled": false,
+        "title": "Préparation fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-med",
+            "kind": "action",
+            "enabled": false,
+            "title": "Préparer le médicament fictif d’exercice",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Physique",
+            "materials": [
+              {
+                "id": "fx-mat-med",
+                "name": "Plateau de préparation fictif",
+                "mode": "Physique"
+              }
+            ],
+            "physicalWork": "Préparer un volume fictif à partir d’une consigne d’exercice."
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b4",
+        "enabled": false,
+        "title": "Réévaluation fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": []
+      }
+    ],
+    "betweenDialogues": [],
+    "states": [
+      {
+        "id": "FXH_001",
+        "title": "État initial fictif",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Signes fictifs de départ.",
+        "media": []
+      }
+    ],
+    "transitions": [],
+    "review": {
+      "clinical": "En attente",
+      "pedagogical": "En attente",
+      "notes": "Exemple fictif destiné uniquement aux tests automatisés. Aucun protocole institutionnel n’est inventé."
+    },
+    "scenarioInfo": {
+      "objectives": "Mener un atelier pédagogique fictif.",
+      "clinicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "pedagogicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "objectiveItems": [
+        {
+          "id": "fx-he-obj-1",
+          "title": "Accueillir et observer (exercice)"
+        }
+      ],
+      "competencies": [],
+      "modality": "Mixte",
+      "institution": "HE-Arc Santé Soins Infirmiers",
+      "summary": "Exemple fictif de déclinaison par année, pour les tests uniquement.",
+      "reference": "HEARC-SIMIA-SCN-001",
+      "scenarioId": "HEARC-SIMIA-SCN-001",
+      "variantNumber": 0,
+      "variantLabel": "",
+      "trainingLevel": "1re année",
+      "scenarioTitle": "Atelier pédagogique fictif — malaise digestif chez un enfant",
+      "siteId": "hearc-sante",
+      "siteName": "HE-Arc Santé Soins Infirmiers",
+      "institutionId": "hearc-sante",
+      "institutionName": "HE-Arc Santé",
+      "careService": "Pédiatrie",
+      "adaptationSummary": "Adaptations de cette version : deux blocs d’accueil actifs dans cet exercice fictif.",
+      "physicalMaterials": [
+        {
+          "id": "fx-mat-med",
+          "name": "Plateau de préparation fictif",
+          "use": "Matériel d’exercice uniquement.",
+          "mode": "Physique"
+        }
+      ]
+    },
+    "characters": [
+      {
+        "id": "fx-he-child",
+        "title": "Enfant fictif B",
+        "role": "Patient",
+        "appearance": "Personnage fictif d’exercice.",
+        "voice": "",
+        "initialBehaviorId": "fx-he-calme",
+        "behaviors": [
+          {
+            "id": "fx-he-calme",
+            "title": "Reste assis et répond (fictif)",
+            "description": "Comportement fictif pour les tests.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      },
+      {
+        "id": "fx-he-parent",
+        "title": "Parent fictif",
+        "role": "Parent",
+        "appearance": "Personnage fictif d’exercice.",
+        "voice": "",
+        "initialBehaviorId": "fx-he-parent-beh",
+        "behaviors": [
+          {
+            "id": "fx-he-parent-beh",
+            "title": "Reste à côté et observe (fictif)",
+            "description": "Comportement fictif pour les tests.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ]
+  },
+  {
+    "format": "gc-ltt-scenario",
+    "version": 1,
+    "updatedAt": "2026-01-15T12:00:00.000Z",
+    "blocksChronological": true,
+    "requireAllActiveBlocks": true,
+    "situation": {
+      "title": "Atelier pédagogique fictif — malaise digestif chez un enfant",
+      "patient": "Enfant fictif B · 7 ans · cas d’exercice, sans lien avec un patient réel",
+      "audience": "Étudiants en formation (exercice)",
+      "room": "Chambre de simulation fictive",
+      "initial": "État de départ fictif",
+      "time": "",
+      "equipment": "Lit et matériel d’exercice",
+      "briefing": "",
+      "prescriptions": "Prescription fictive à compléter",
+      "media": [],
+      "startPosition": ""
+    },
+    "blocks": [
+      {
+        "id": "fx-he-b1",
+        "enabled": true,
+        "title": "Accueil et communication fictifs",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-eval",
+            "kind": "action",
+            "enabled": true,
+            "title": "Accueillir et évaluer la situation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-com",
+            "kind": "action",
+            "enabled": true,
+            "title": "Communiquer avec l’enfant fictif et le parent",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-beh",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Adapter le comportement du personnage fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "characterId": "fx-he-child",
+            "behaviorId": "fx-he-calme",
+            "when": "Après l’accueil fictif"
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b2",
+        "enabled": true,
+        "title": "Tour de lit fictif",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-tour",
+            "kind": "action",
+            "enabled": true,
+            "title": "Faire le tour de lit fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b3",
+        "enabled": true,
+        "title": "Préparation fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-med",
+            "kind": "action",
+            "enabled": true,
+            "title": "Préparer le médicament fictif d’exercice",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Physique",
+            "materials": [
+              {
+                "id": "fx-mat-med",
+                "name": "Plateau de préparation fictif",
+                "mode": "Physique"
+              }
+            ],
+            "physicalWork": "Préparer un volume fictif à partir d’une consigne d’exercice."
+          },
+          {
+            "id": "fx-he-tri",
+            "kind": "action",
+            "enabled": true,
+            "title": "Évaluer avec le triangle pédagogique fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-poids",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier le poids fictif et les unités d’exercice",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-vol",
+            "kind": "action",
+            "enabled": true,
+            "title": "Calculer le volume de la préparation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-ctrl",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler le calcul fictif avant la suite",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-int",
+            "kind": "action",
+            "enabled": true,
+            "title": "Gérer une interruption pendant la préparation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b4",
+        "enabled": false,
+        "title": "Réévaluation fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": []
+      }
+    ],
+    "betweenDialogues": [],
+    "states": [
+      {
+        "id": "FXH_001",
+        "title": "État initial fictif",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Signes fictifs de départ.",
+        "media": []
+      }
+    ],
+    "transitions": [],
+    "review": {
+      "clinical": "En attente",
+      "pedagogical": "En attente",
+      "notes": "Exemple fictif destiné uniquement aux tests automatisés. Aucun protocole institutionnel n’est inventé."
+    },
+    "scenarioInfo": {
+      "objectives": "Mener un atelier pédagogique fictif.",
+      "clinicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "pedagogicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "objectiveItems": [
+        {
+          "id": "fx-he-obj-1",
+          "title": "Accueillir et observer (exercice)"
+        }
+      ],
+      "competencies": [],
+      "modality": "Mixte",
+      "institution": "HE-Arc Santé Soins Infirmiers",
+      "summary": "Exemple fictif de déclinaison par année, pour les tests uniquement.",
+      "reference": "HEARC-SIMIA-SCN-001-0001",
+      "scenarioId": "HEARC-SIMIA-SCN-001",
+      "variantNumber": 1,
+      "variantLabel": "Variante d’exercice 2e année",
+      "trainingLevel": "2e année",
+      "scenarioTitle": "Atelier pédagogique fictif — malaise digestif chez un enfant",
+      "siteId": "hearc-sante",
+      "siteName": "HE-Arc Santé Soins Infirmiers",
+      "institutionId": "hearc-sante",
+      "institutionName": "HE-Arc Santé",
+      "careService": "Pédiatrie",
+      "adaptationSummary": "Adaptations de cette version : préparation fictive et évaluations ajoutées pour l’exercice.",
+      "physicalMaterials": [
+        {
+          "id": "fx-mat-med",
+          "name": "Plateau de préparation fictif",
+          "use": "Matériel d’exercice uniquement.",
+          "mode": "Physique"
+        }
+      ]
+    },
+    "characters": [
+      {
+        "id": "fx-he-child",
+        "title": "Enfant fictif B",
+        "role": "Patient",
+        "appearance": "Personnage fictif d’exercice.",
+        "voice": "",
+        "initialBehaviorId": "fx-he-agite",
+        "behaviors": [
+          {
+            "id": "fx-he-calme",
+            "title": "Reste assis et répond (fictif)",
+            "description": "Comportement fictif pour les tests.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "fx-he-agite",
+            "title": "S’agite et refuse le geste (fictif)",
+            "description": "Comportement ajouté dans une variante d’exercice.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      },
+      {
+        "id": "fx-he-parent",
+        "title": "Parent fictif",
+        "role": "Parent",
+        "appearance": "Personnage fictif d’exercice.",
+        "voice": "",
+        "initialBehaviorId": "fx-he-parent-beh",
+        "behaviors": [
+          {
+            "id": "fx-he-parent-beh",
+            "title": "Reste à côté et observe (fictif)",
+            "description": "Comportement fictif pour les tests.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ]
+  },
+  {
+    "format": "gc-ltt-scenario",
+    "version": 1,
+    "updatedAt": "2026-01-15T12:00:00.000Z",
+    "blocksChronological": false,
+    "requireAllActiveBlocks": true,
+    "situation": {
+      "title": "Atelier pédagogique fictif — malaise digestif chez un enfant",
+      "patient": "Enfant fictif B · 7 ans · cas d’exercice, sans lien avec un patient réel",
+      "audience": "Étudiants en formation (exercice)",
+      "room": "Chambre de simulation fictive",
+      "initial": "État de départ fictif",
+      "time": "",
+      "equipment": "Lit et matériel d’exercice",
+      "briefing": "",
+      "prescriptions": "Prescription fictive à compléter",
+      "media": [],
+      "startPosition": ""
+    },
+    "blocks": [
+      {
+        "id": "fx-he-b1",
+        "enabled": true,
+        "title": "Accueil et communication fictifs",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-eval",
+            "kind": "action",
+            "enabled": true,
+            "title": "Accueillir et évaluer la situation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-com",
+            "kind": "action",
+            "enabled": true,
+            "title": "Communiquer avec l’enfant fictif et le parent",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-beh",
+            "kind": "behavior-change",
+            "enabled": true,
+            "title": "Adapter le comportement du personnage fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "characterId": "fx-he-child",
+            "behaviorId": "fx-he-calme",
+            "when": "Après l’accueil fictif"
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b2",
+        "enabled": true,
+        "title": "Tour de lit fictif",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-tour",
+            "kind": "action",
+            "enabled": true,
+            "title": "Faire le tour de lit fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b3",
+        "enabled": true,
+        "title": "Préparation fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-med",
+            "kind": "action",
+            "enabled": true,
+            "title": "Préparer le médicament fictif d’exercice",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Physique",
+            "materials": [
+              {
+                "id": "fx-mat-med",
+                "name": "Plateau de préparation fictif",
+                "mode": "Physique"
+              }
+            ],
+            "physicalWork": "Préparer un volume fictif à partir d’une consigne d’exercice."
+          },
+          {
+            "id": "fx-he-tri",
+            "kind": "action",
+            "enabled": true,
+            "title": "Évaluer avec le triangle pédagogique fictif",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-poids",
+            "kind": "action",
+            "enabled": true,
+            "title": "Vérifier le poids fictif et les unités d’exercice",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-vol",
+            "kind": "action",
+            "enabled": true,
+            "title": "Calculer le volume de la préparation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-ctrl",
+            "kind": "action",
+            "enabled": true,
+            "title": "Contrôler le calcul fictif avant la suite",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          },
+          {
+            "id": "fx-he-int",
+            "kind": "action",
+            "enabled": true,
+            "title": "Gérer une interruption pendant la préparation fictive",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          }
+        ]
+      },
+      {
+        "id": "fx-he-b4",
+        "enabled": true,
+        "title": "Réévaluation fictive",
+        "source": "",
+        "prerequisites": "",
+        "order": "Ordre variable",
+        "requireAllActiveActions": true,
+        "parallel": "",
+        "status": "À compléter",
+        "actions": [
+          {
+            "id": "fx-he-clin",
+            "kind": "clinical-change",
+            "enabled": true,
+            "title": "Constater une baisse fictive de vigilance",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": "",
+            "stateId": "FXH_002",
+            "when": "Après une réévaluation fictive",
+            "activationMode": "Actions ou omissions de l’apprenant"
+          },
+          {
+            "id": "fx-he-prio",
+            "kind": "action",
+            "enabled": true,
+            "title": "Redéfinir les priorités et décider de la suite",
+            "gesture": "",
+            "choices": "",
+            "expected": "",
+            "info": "",
+            "feedback": "",
+            "dialogue": "",
+            "trigger": "",
+            "delay": "",
+            "reaction": "",
+            "criteria": "",
+            "references": "",
+            "media": [],
+            "deliveryMode": "Virtuel",
+            "materials": [],
+            "physicalWork": ""
+          }
+        ]
+      }
+    ],
+    "betweenDialogues": [],
+    "states": [
+      {
+        "id": "FXH_001",
+        "title": "État initial fictif",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Signes fictifs de départ.",
+        "media": []
+      },
+      {
+        "id": "FXH_002",
+        "title": "Proposition de baisse fictive de vigilance",
+        "fr": "",
+        "spo2": "",
+        "pulse": "",
+        "bp": "",
+        "temp": "",
+        "signs": "Signes fictifs à valider, sans valeur clinique réelle.",
+        "media": [
+          {
+            "id": "fx-he-link",
+            "name": "Repère public fictif",
+            "type": "link",
+            "url": "https://www.nice.org.uk/guidance/ng254",
+            "caption": "Lien public cité à titre d’exemple dans le jeu de test.",
+            "section": ""
+          }
+        ]
+      }
+    ],
+    "transitions": [],
+    "review": {
+      "clinical": "En attente",
+      "pedagogical": "En attente",
+      "notes": "Exemple fictif destiné uniquement aux tests automatisés. Aucun protocole institutionnel n’est inventé."
+    },
+    "scenarioInfo": {
+      "objectives": "Mener un atelier pédagogique fictif.",
+      "clinicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "pedagogicalContacts": [
+        {
+          "lastName": "",
+          "firstName": "",
+          "email": "",
+          "function": "",
+          "institution": ""
+        }
+      ],
+      "objectiveItems": [
+        {
+          "id": "fx-he-obj-1",
+          "title": "Accueillir et observer (exercice)"
+        }
+      ],
+      "competencies": [],
+      "modality": "Mixte",
+      "institution": "HE-Arc Santé Soins Infirmiers",
+      "summary": "Exemple fictif de déclinaison par année, pour les tests uniquement.",
+      "reference": "HEARC-SIMIA-SCN-001-0002",
+      "scenarioId": "HEARC-SIMIA-SCN-001",
+      "variantNumber": 2,
+      "variantLabel": "Variante d’exercice 3e année",
+      "trainingLevel": "3e année",
+      "scenarioTitle": "Atelier pédagogique fictif — malaise digestif chez un enfant",
+      "siteId": "hearc-sante",
+      "siteName": "HE-Arc Santé Soins Infirmiers",
+      "institutionId": "hearc-sante",
+      "institutionName": "HE-Arc Santé",
+      "careService": "Pédiatrie",
+      "adaptationSummary": "Adaptations de cette version : réévaluation fictive et proposition de vigilance pour l’exercice.",
+      "physicalMaterials": [
+        {
+          "id": "fx-mat-med",
+          "name": "Plateau de préparation fictif",
+          "use": "Matériel d’exercice uniquement.",
+          "mode": "Physique"
+        }
+      ]
+    },
+    "characters": [
+      {
+        "id": "fx-he-child",
+        "title": "Enfant fictif B",
+        "role": "Patient",
+        "appearance": "Personnage fictif d’exercice.",
+        "voice": "",
+        "initialBehaviorId": "fx-he-agite",
+        "behaviors": [
+          {
+            "id": "fx-he-calme",
+            "title": "Reste assis et répond (fictif)",
+            "description": "Comportement fictif pour les tests.",
+            "dialogue": "",
+            "media": []
+          },
+          {
+            "id": "fx-he-agite",
+            "title": "S’agite et refuse le geste (fictif)",
+            "description": "Comportement ajouté dans une variante d’exercice.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      },
+      {
+        "id": "fx-he-parent",
+        "title": "Parent fictif",
+        "role": "Parent",
+        "appearance": "Personnage fictif d’exercice.",
+        "voice": "",
+        "initialBehaviorId": "fx-he-parent-beh",
+        "behaviors": [
+          {
+            "id": "fx-he-parent-beh",
+            "title": "Reste à côté et observe (fictif)",
+            "description": "Comportement fictif pour les tests.",
+            "dialogue": "",
+            "media": []
+          }
+        ],
+        "media": []
+      }
+    ]
+  }
+]

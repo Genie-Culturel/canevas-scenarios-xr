@@ -2,7 +2,7 @@
 
 Mockup Génie Culturel pour concevoir des scénarios de soin en VR ou en réalité mixte.
 
-Deux thématiques, quatre dossiers : LTT-SCN-001 (dyspnée, VR) et HEARC-SIMIA-SCN-001 (douleurs abdominales en pédiatrie, Mixte), avec référence 1re année et variantes -0001 (2e année) et -0002 (3e année). Les contenus cliniques sont des propositions de travail à valider par les référents.
+Après connexion, les scénarios d’exemple de votre site (s’il y en a) viennent de la base de l’équipe (Supabase), selon votre rôle et les règles d’accès. Ils ne sont plus publiés dans le dépôt. Les contenus cliniques restent des propositions de travail à valider par les référents.
 
 ## Ouvrir
 
@@ -12,7 +12,7 @@ Servir ce dossier avec un serveur HTTP statique, par exemple `python3 -m http.se
 
 Fiche scénario, patient et lieu, objectifs et compétences, blocs, actions de l’apprenant, dialogues, critères et protocoles visibles, états cliniques, personnages et comportements (deux au maximum), médias et liens par action, chronologie, activation/désactivation, annuler/rétablir et export/import ZIP. Constantes personnalisées : nom, valeur/résultat et unité/échelle. Le bilan de conversion VR/Mixte recense les matériels et travaux de préparation technique.
 
-Créer une variante conserve l’ID thématique et ajoute un suffixe unique. Dupliquer comme nouveau scénario crée un nouvel ID indépendant. Les exemples sont installés sans écraser les brouillons déjà présents.
+Créer une variante conserve l’ID thématique et ajoute un suffixe unique. Dupliquer comme nouveau scénario crée un nouvel ID indépendant. Un nouveau scénario part d’une fiche vide. Les exemples déjà présents dans la base de l’équipe sont récupérés à la connexion, sans écraser un brouillon local déjà modifié.
 
 ## Résumer et comparer
 
@@ -20,17 +20,13 @@ Le bouton « Résumer le scénario » donne une synthèse des contenus actifs, d
 
 Ce calcul utilise les champs saisis, sans générer de donnée clinique et sans modifier les dossiers. Une référence absente ou ambiguë est signalée. Les anciennes notes de conception manuelles sont conservées et distinguées du calcul automatique. Il s’agit d’une comparaison avec la référence actuelle, pas d’un historique de versions.
 
-## Exemples pédiatriques
+## Exemples de site
 
-1re année : blocs 1 et 2 actifs, communication, douleur et tour de lit. 2e année : bloc de préparation du médicament ajouté, triangle d’évaluation pédiatrique, poids et unités, calcul et volume, contrôle et gestion des interruptions. Les données numériques de prescription restent à fournir ; l’administration est désactivée dans la préparation.
-
-3e année : quatre blocs actifs ; proposition de baisse nouvelle de vigilance, pause de l’activité non urgente, réévaluation, aide et repriorisation. Les actes techniques peuvent être différés ; administration conditionnée à la prescription validée, à une voie fonctionnelle et à un état compatible. Signes, moments d’apparition et comportements restent à valider par les référents.
-
-Sources : [Horeczko et al., 2013](https://pubmed.ncbi.nlm.nih.gov/22831826/), [Fernández et al., 2017](https://pubmed.ncbi.nlm.nih.gov/27176906/), [NICE NG254](https://www.nice.org.uk/guidance/ng254/chapter/Evaluating-risk-level), [RCH — Abdominal pain, acute](https://www.rch.org.au/clinicalguide/guideline_index/Abdominal_pain_-_acute/). Aucun diagnostic de sepsis n’est présumé dans l’exemple.
+Les dossiers d’exemple (LTT et déclinaisons HE-Arc, notamment) sont conservés dans la base de l’équipe, pas dans le dépôt public. Après connexion, une personne voit ceux de son site auxquels son rôle donne accès. Sans scénario attribué, le canevas affiche un état vide (« Aucun scénario attribué ») et non une erreur. Un scénario de référence (identifiant `builtin-…`, hors variantes) ne peut pas être supprimé.
 
 ## Sauvegarde : cet appareil et base partagée de l’équipe
 
-Sans connexion, rien ne change : les modifications restent dans le navigateur de l’appareil (IndexedDB) et l’export ZIP permet de transmettre un dossier avec ses médias. Les deux scénarios de référence restent consultables sans compte.
+Sans connexion, rien ne change : les modifications restent dans le navigateur de l’appareil (IndexedDB) et l’export ZIP permet de transmettre un dossier avec ses médias. Les exemples de site ne sont plus lisibles dans le dépôt ni sans compte : ils s’affichent après connexion, selon le rôle.
 
 ## Connexion par e-mail et rôles
 
@@ -41,7 +37,7 @@ L’entrée du canevas se fait par **e-mail et mot de passe** (Supabase Auth, pr
 - Un rôle ne s’applique qu’à une adresse **confirmée**. **Mot de passe oublié** envoie un code à 6 chiffres pour en choisir un nouveau.
 - Rôles inchangés : Super admin (tout), administrateur de site (scénarios et référents éditeurs/lecteurs de son site, comptes en attente), éditeur (scénarios cochés et ceux qu’il crée dans son site), lecteur (scénarios cochés, lecture seule). Désactiver un accès le coupe immédiatement ; au moins un Super admin actif est toujours conservé.
 - **Suppressions** (confirmation en français avant chaque suppression, droits appliqués par la base) :
-  - *Scénario* (bouton « Supprimer ce scénario ») : Super admin pour tous les scénarios ; administrateur de site pour les scénarios **de son site** ; éditeurs et lecteurs jamais. La base supprime le scénario et ses lignes `scenario_media` ; l’interface supprime d’abord ses fichiers dans le stockage (API Storage, jamais par SQL, pour ne laisser aucun fichier orphelin) puis la copie locale (IndexedDB). Les autres appareils retirent le scénario à leur prochaine synchronisation (s’il y avait des modifications non envoyées, elles sont conservées et partagées à nouveau). Les deux scénarios de référence fournis avec l’application ne se suppriment pas (ils seraient réinstallés) ; les variantes d’un scénario ne sont pas supprimées avec lui.
+  - *Scénario* (bouton « Supprimer ce scénario ») : Super admin pour tous les scénarios ; administrateur de site pour les scénarios **de son site** ; éditeurs et lecteurs jamais. La base supprime le scénario et ses lignes `scenario_media` ; l’interface supprime d’abord ses fichiers dans le stockage (API Storage, jamais par SQL, pour ne laisser aucun fichier orphelin) puis la copie locale (IndexedDB). Les autres appareils retirent le scénario à leur prochaine synchronisation (s’il y avait des modifications non envoyées, elles sont conservées et partagées à nouveau). Les scénarios de référence fournis avec l’application (identifiant `builtin-…`, hors variantes) ne se suppriment pas ; les variantes d’un scénario ne sont pas supprimées avec lui.
   - *Accès d’un membre* (bouton « Supprimer cet accès » dans Utilisateurs et accès) : Super admin pour tout le monde (y compris les comptes en attente) sauf lui-même et le dernier Super admin actif ; administrateur de site pour les éditeurs et lecteurs **de son site** uniquement. La suppression retire le rôle **et** supprime le compte de connexion de la personne (elle ne peut plus se connecter et pourra se réinscrire). Les scénarios qu’elle a créés restent dans la base.
 - **Interface** : la barre latérale affiche « Connecté en tant que » (nom ou e-mail, rôle, site). « Utilisateurs et accès » présente d'abord les comptes en attente de rôle, puis les institutions et sites (repliables, avec état, chef de site et nombre de membres), puis les utilisateurs avec recherche et filtres par rôle et par site. Les lignes de médias (« Documents, médias et liens ») montrent une miniature : image, première image d'une vidéo, ou icône pour liens, sons et documents ; un clic ouvre l'aperçu habituel.
 - Tables : `member_access` (une ligne par e-mail en minuscules, rôle vide = en attente) et `access_directory` (institutions et sites). Schéma et règles dans `supabase/migrations/`.
@@ -63,7 +59,7 @@ La validation des modifications par un administrateur, les notifications, les ra
 
 ## Vérification
 
-Avec Node.js récent : `node verify.cjs`, `node verify-email-login.cjs` (connexion e-mail) et `node verify-deletions.cjs` (suppressions, limite de 200 Mo) et `node verify-ui-acces.cjs` (miniatures, panneau des accès). Les jeux de test fictifs sont dans `tests-fixtures/`. Les dossiers préremplis sont dans scenarios/preconfigured.json et les exemples visuels dans assets/.
+Avec Node.js récent : `node verify.cjs`, `node verify-email-login.cjs` (connexion e-mail), `node verify-deletions.cjs` (suppressions, limite de 200 Mo), `node verify-ui-acces.cjs` (miniatures, panneau des accès) et `node verify-first-launch.cjs` (premier lancement sans fichier public, exemples simulés depuis la base). Les jeux de test fictifs, y compris une famille d’exemples anonymisés, sont dans `tests-fixtures/`. Les exemples visuels restent dans `assets/`.
 
 
 ## Anciens accès par code (retirés)

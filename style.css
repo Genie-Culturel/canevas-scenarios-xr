@@ -88,3 +88,5 @@ button.fiche-convert-button{background:#fff0ee;border:1px solid #dba39d;color:#9
 
 .ltt-responses{border:1px solid #e5cce9;background:#fdf8ff;border-radius:12px;padding:18px;margin:18px 0}.choice-preview{padding:14px;background:white;border-radius:10px;margin:15px 0}.choice-bubble{border:1px solid #c8a4d3;border-radius:16px;padding:12px 16px;margin:10px 0;background:#faf3fc}.response-option{border:1px solid #dfcce3;border-radius:8px;margin:12px 0;padding:12px}.response-option>summary{cursor:pointer;font-weight:600}
 .cloud-tools{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.cloud-status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}#login-dialog{max-width:520px;width:calc(100% - 32px)}#login-dialog .toolbar{justify-content:flex-end}#login-error{min-height:1.5em;margin:0;color:var(--accent)}@media print{.cloud-tools{display:none}}
+
+.access-login-card form,.access-login-card [data-access-panel]{display:grid;gap:14px}.access-login-card form[hidden],.access-login-card [data-access-panel][hidden]{display:none}.access-login-card .toolbar{display:flex;flex-wrap:wrap;gap:8px}#access-login-error{color:#aa3634;min-height:1.2em}

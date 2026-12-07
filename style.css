@@ -166,3 +166,9 @@ button.fiche-convert-button{background:#fff0ee;border:1px solid #dba39d;color:#9
 .access-user>.toolbar{margin-top:4px}
 @media(max-width:700px){.access-user{grid-template-columns:1fr}}
 .access-user-meta{font-size:14px;color:#444}
+
+/* La carte sélectionnée utilise display:grid, qui masquerait sinon l’attribut hidden. */
+.selected-scenario-card[hidden]{display:none!important}
+
+/* Filtres Institution / Sites : masqués tant que JS n’a pas décidé (évite un sélecteur vide au chargement). */
+.institution-filter{display:none}

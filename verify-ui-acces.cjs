@@ -22,9 +22,16 @@ assert(/\.media-thumb\{display:none\}/.test(css)&&css.includes('.media-row.has-t
 
 // 2. Panneau Utilisateurs et accès : mêmes éléments, mieux organisé
 for(const s of ['id="directory-add-institution"','data-edit-institution','data-add-site','data-edit-site','data-new-chief','Créer une institution','Modifier l’institution','Créer un site','Configurer le site et son chef','Créer l’accès du chef de site','data-access-edit','data-access-waiting','data-access-delete','Supprimer cet accès','id="access-add"','id="directory-institution-form"','id="directory-site-form"','id="access-user-form"'])assert(access.includes(s),'élément conservé : '+s);
-for(const s of ['access-section-pending','access-section-directory','access-section-users','<details class="access-institution" open>','state-badge ${x.active?\'on\':\'off\'}','Chef de site : à attribuer','id="access-filter-text"','id="access-filter-role"','id="access-filter-site"','data-user-row','Que peut faire chaque rôle ?','Attribuer un rôle'])assert(access.includes(s),'nouvelle structure : '+s);
+for(const s of ['access-section-pending','access-section-directory','access-section-users','<details class="access-institution" open>','state-badge ${x.active?\'on\':\'off\'}','Chef de site : à attribuer','id="access-filter-text"','id="access-filter-role"','id="access-filter-institution"','data-user-row','Que peut faire chaque rôle ?','Attribuer un rôle'])assert(access.includes(s),'nouvelle structure : '+s);
 assert(access.indexOf('${waitingUI()}${admin?directoryUI():\'\'}${usersUI()}')>0,'comptes en attente en premier, puis institutions et sites, puis utilisateurs');
 assert(/canDeleteMember\(profile,p,Cloud\.user\(\)\?\.email\)/.test(access),'droits de suppression inchangés');
+assert(access.includes('id="access-filter-institution"')&&access.includes('<option value="">Toutes</option>')&&access.includes('id="access-filter-sites"')&&access.includes('name="access-filter-site"'),'filtre institution et cases des sites');
+assert(access.indexOf('id="access-filter-institution"')<access.indexOf('id="access-filter-sites"'),'Institution avant Sites');
+assert(!/<select id="access-filter-site">/.test(access),'l’ancien menu Site unique est remplacé par les cases');
+assert(access.includes('(inactif)')&&access.includes('s.active?')&&/checked/.test(access),'sites inactifs listés, cases cochées par défaut');
+assert(access.includes("profile.role==='admin'||s.id===profileSite(profile)")&&access.includes('institutions.filter(i=>i.id===siteMeta(profileSite(profile))?.institutionId)'),'chef de site limité à son institution et à son site');
+assert(access.includes('peut donner ou retirer l’accès aux personnes de son site'),'texte du rôle administrateur de site');
+assert(/function canAssignRole\(actor,role,siteId\)\{return !!manager\(actor\)&&\(actor.role==='admin'\|\|\(\['editor','reader'\]/.test(access)&&/function canManageProfile\(actor,target\)\{return !!manager\(actor\)&&\(actor.role==='admin'\|\|\(\['editor','reader'\]/.test(access),'le chef de site attribue et gère éditeurs et lecteurs de son site');
 
 // 3. Carte « Connecté en tant que »
 for(const id of ['access-me','access-profile-name','access-profile-email','access-profile-role','access-profile-site'])assert(html.includes('id="'+id+'"'),'élément manquant : '+id);

@@ -8,6 +8,14 @@ for(const id of ['access-login-form','access-email','access-password','access-si
 assert(!html.includes('id="access-code"')&&!access.includes('access-config.json')&&!access.includes('crypto.subtle.digest'),'le code d’accès ne doit plus être utilisé');
 assert(html.includes('autocomplete="one-time-code"')&&html.includes('autocomplete="new-password"'),'champs code et nouveau mot de passe');
 assert(access.includes('En attente d’attribution de rôle par un administrateur'),'message d’attente');
+// 1b. Prénom et nom obligatoires à l'inscription, repris comme nom du membre
+assert(html.includes('id="access-signup-name"')&&html.includes('Prénom et nom')&&html.includes('Sert uniquement à vous identifier auprès des administrateurs.'),'champ Prénom et nom sur le formulaire d’inscription');
+assert(/maxlength="80"/.test(html.match(/id="access-signup-name"[^>]*/)?.[0]||''),'longueur max. 80');
+assert(access.includes("gate('#access-signup-name')")&&access.includes('Indiquez votre prénom et votre nom.')&&access.includes('au plus 80 caractères')&&access.includes('.trim()'),'validation : non vide, trim, 80 caractères');
+assert(/signUp\(email,password,name\)/.test(cloudSrc)&&cloudSrc.includes('data:{full_name:fullName}'),'signUp envoie full_name dans user_metadata');
+assert(access.includes('Cloud.signUp(gateEmail,pw.value,name)'),'le nom saisi est transmis à signUp');
+assert(sql.includes("raw_user_meta_data->>'full_name'")&&sql.includes('insert into public.member_access (email, name, self_signup)'),'le déclencheur copie full_name vers member_access.name');
+assert(access.includes('p.name&&p.name!==p.email')&&access.includes('${esc(p.name)}')&&access.includes('class="access-user-email">${esc(p.email)}'),'comptes en attente : nom au-dessus de l’e-mail');
 // 2. Règles du mot de passe côté client (le serveur reste la référence)
 const store={};const ctx={globalThis:{},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v;},removeItem:k=>{delete store[k];}}};
 vm.runInNewContext(cloudSrc,ctx);const Cloud=ctx.globalThis.Cloud;

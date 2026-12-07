@@ -30,5 +30,6 @@ assert(/canDeleteMember\(profile,p,Cloud\.user\(\)\?\.email\)/.test(access),'dro
 for(const id of ['access-me','access-profile-name','access-profile-email','access-profile-role','access-profile-site'])assert(html.includes('id="'+id+'"'),'élément manquant : '+id);
 assert(html.includes('Connecté en tant que')&&html.includes('id="access-logout">Se déconnecter')&&html.includes('id="access-admin"'),'déconnexion et gestion conservées');
 assert(html.indexOf('id="access-me"')<html.indexOf('id="access-admin"'),'carte au-dessus des boutons');
+assert(html.indexOf('class="brand"')<html.indexOf('class="access-account"')&&html.indexOf('class="access-account"')<html.indexOf('class="presentation-entry"'),'carte sous le logo, présentation en dessous');
 assert(/function renderAccountCard\(\)/.test(access)&&/Super admin/.test(access)&&/Admin de site/.test(access)&&/'Éditeur'/.test(access)&&/'Lecteur'/.test(access)&&/En attente/.test(access),'badges de rôle');
 console.log('PASS : miniatures (image, première image de vidéo, icônes), panneau Utilisateurs et accès restructuré avec les mêmes éléments, carte « Connecté en tant que ».');

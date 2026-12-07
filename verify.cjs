@@ -9,7 +9,7 @@ const source=fs.readFileSync(appRoot+'/app.js','utf8').replace(/openDB\(\);\s*$/
 vm.runInContext(source+'\nglobalThis.check={scenarioOverview,scenarioDifferences,summaryText,summaryHTML,initial,validate,zipFiles,unzipStored,readable,mediaBlob,allMedia,safeUrl,dialogue,moveInArray,supportedMediaType,isEnabled,effectiveEnabled,completion,executionPlan,normalizeOrderRules,createHistory,historyClone,blankScenario,copyScenario,libraryWithScenario,renderProfile,renderSituation,renderBlocks,renderPresentation,normalizeScenarioInfo,assignObjectiveToBlock,removeObjective,exampleObjectiveAssociations,syncObjectiveText,objectiveText,linkCompetency,removeCompetency,stateDisplayName,displayStateNames,renderStates,clinicalChange,isClinicalChange,isLearnerAction,mergeScenarioLibrary,bundledScenarioPresent,conversionPlan,applyConversion,nextVariantNumber,makeVariant,groupedScenarioOptions,mediaStoragePath,canonical,conflictCopy,cloudOn};',context);
 (async()=>{
  const accessCore=require(appRoot+'/access.js');
- const config=JSON.parse(fs.readFileSync(appRoot+'/access-config.json','utf8'));
+ const config=JSON.parse(fs.readFileSync(__dirname+'/tests-fixtures/access-config.fixture.json','utf8'));
  accessCore.validateAccessConfig(config);
  assert.ok(config.profiles.length>=1);
  const admin=config.profiles.find(p=>p.role==='admin');

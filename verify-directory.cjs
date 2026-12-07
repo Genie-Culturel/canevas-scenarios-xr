@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const root=fs.existsSync(__dirname+'/dist/access.js')?__dirname+'/dist':__dirname;
-const core=require(root+'/access.js'),config=JSON.parse(fs.readFileSync(root+'/access-config.json','utf8'));
+const core=require(root+'/access.js'),config=JSON.parse(fs.readFileSync(__dirname+'/tests-fixtures/access-config.fixture.json','utf8'));
 const actor=config.profiles.find(p=>p.role==='admin');
 const before=JSON.stringify(config);
 let next=core.putInstitution(config,actor,{id:'qa-institution',name:'Institution QA'});

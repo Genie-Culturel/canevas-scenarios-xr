@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path');
 const base=fs.existsSync(path.join(__dirname,'dist'))?path.join(__dirname,'dist'):__dirname,F=require(base+'/features.js'),P=require(base+'/ltt-content.js'),W=require(base+'/workflow.js');
-const list=JSON.parse(fs.readFileSync(base+'/scenarios/preconfigured.json')),ltt=list[0],he=list[1],copy=x=>JSON.parse(JSON.stringify(x));
+const list=JSON.parse(fs.readFileSync(path.join(__dirname,'tests-fixtures/example-scenarios.fixture.json'))),ltt=list[0],he=list[1],copy=x=>JSON.parse(JSON.stringify(x));
 const heBefore=JSON.stringify(he);P.prefill(he);assert.equal(JSON.stringify(he),heBefore);
 const before=JSON.stringify(ltt);P.prefill(ltt);assert.equal(JSON.stringify(ltt),before,'prefill idempotent');
 const acts=ltt.blocks.flatMap(b=>b.actions).filter(a=>a.responseOptions);assert.equal(acts.length,4);assert.equal(acts.flatMap(a=>a.responseOptions).length,12);assert.ok(F.choiceIssues(ltt).some(x=>/validez/.test(x)));

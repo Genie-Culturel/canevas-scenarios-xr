@@ -29,7 +29,7 @@ globalThis.Cloud={
  onChange(f){listeners.add(f);},
  passwordProblem,
  async signIn(email,password){fromAuth(await auth('token?grant_type=password',{email:mail(email),password}));return session.user;},
- async signUp(email,password){const problem=passwordProblem(password);if(problem)throw Error(problem);const j=await auth('signup',{email:mail(email),password});if(j.access_token)fromAuth(j);return j;},
+ async signUp(email,password,name){const problem=passwordProblem(password);if(problem)throw Error(problem);const fullName=String(name||'').trim().slice(0,80);const j=await auth('signup',{email:mail(email),password,data:{full_name:fullName}});if(j.access_token)fromAuth(j);return j;},
  async verifyCode(email,code,type='signup'){const token=String(code||'').replace(/\s/g,'');if(!/^\d{6,10}$/.test(token))throw Error('Saisissez le code à chiffres reçu par e-mail.');fromAuth(await auth('verify',{type,email:mail(email),token}));return session.user;},
  resendCode:email=>auth('resend',{type:'signup',email:mail(email)}),
  sendResetCode:email=>auth('recover',{email:mail(email)}),

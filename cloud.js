@@ -16,7 +16,9 @@ const mail=email=>String(email||'').trim().toLowerCase();
 function passwordProblem(password){if(typeof password!=='string'||password.length<10)return 'Le mot de passe doit contenir au moins 10 caractères.';if(password.length>72)return 'Le mot de passe ne peut pas dépasser 72 caractères.';if(!/[A-Za-zÀ-ÿ]/.test(password)||!/\d/.test(password))return 'Le mot de passe doit contenir des lettres et au moins un chiffre.';return '';}
 function fromAuth(j){keepSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user?.id||session?.user?.id,email:j.user?.email||session?.user?.email}});}
 async function token(){if(!session)throw Error('Connexion à la base de l’équipe requise.');if(session.expires_at-60>Date.now()/1000)return session.access_token;refreshing||=auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(fromAuth).catch(e=>{if(e.offline)throw e;keepSession(null);throw Error('Session expirée : reconnectez-vous.');}).finally(()=>{refreshing=null;});await refreshing;return session.access_token;}
+function isMutatingRequest(path,method){const m=String(method||'GET').toUpperCase();if(m==='GET'||m==='HEAD')return false;if(/\/storage\/v1\/object\/(list|sign|authenticated)\//.test(path))return false;if(m==='DELETE')return true;if(/\/rpc\/(publish_scenario|restore_scenario_version)/.test(path))return true;if(/\/rest\/v1\//.test(path))return ['POST','PATCH','PUT','DELETE'].includes(m);if(/\/storage\/v1\/object\//.test(path))return ['POST','PUT','PATCH','DELETE'].includes(m);return false;}
 async function call(path,{method='GET',body,headers={},as='json'}={}){
+ if(globalThis.GCAccess?.writesBlocked?.()&&isMutatingRequest(path,method)){const e=Error('Aperçu : aucune modification n’est envoyée à la base.');e.code='PREVIEW_READONLY';throw e;}
  const file=typeof Blob!=='undefined'&&body instanceof Blob;
  let r;try{r=await fetch(BASE+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+await token(),...(body!==undefined&&!file?{'Content-Type':'application/json'}:{}),...headers},body:body===undefined?undefined:file?body:JSON.stringify(body)});}catch{const e=Error('Connexion au serveur impossible : vérifiez le réseau.');e.offline=true;throw e;}
  if(!r.ok){const j=await r.json().catch(()=>({}));const e=Error(j.message||j.msg||j.error||('Erreur '+r.status));e.status=Number(j.statusCode)||r.status;e.code=j.code||j.error;if(r.status===401&&/jwt|expired/i.test(e.message))keepSession(null);throw e;}
@@ -25,6 +27,7 @@ const objectPath=path=>path.split('/').map(encodeURIComponent).join('/');
 const inList=ids=>'('+ids.map(id=>'"'+String(id).replace(/["\\]/g,'')+'"').join(',')+')';
 globalThis.Cloud={
  MAX_FILE,
+ isMutatingRequest,
  user:()=>session?.user||null,
  onChange(f){listeners.add(f);},
  passwordProblem,

@@ -18,7 +18,7 @@ assert(/function renderAccountCard\(\)\{[^}]*card\.hidden=false/.test(access),
   'la carte Connecté est affichée dès qu’un profil existe, sans filtre de rôle');
 assert(/role-badge role-'\+profile\.role/.test(access),'le badge de rôle reflète le profil (éditeur, lecteur, admin de site, super admin)');
 assert(/badgeNames\[profile\.role\]\|\|'En attente'/.test(access),'un rôle inconnu affiche En attente, sans masquer la carte');
-assert(/#access-admin'\)\.hidden=!manager\(profile\)/.test(access),'Utilisateurs et accès seulement pour Super admin et administrateur de site');
+assert(/#access-admin'\)\.hidden=!manager\(actor\)/.test(access),'Utilisateurs et accès seulement pour Super admin et administrateur de site');
 assert(/if\(requestNav\)requestNav\.textContent=admin\?'Demandes reçues':'Mes demandes'/.test(access),
   'interfaceRules met à jour le libellé des demandes selon le rôle');
 

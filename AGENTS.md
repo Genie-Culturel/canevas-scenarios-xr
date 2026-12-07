@@ -39,13 +39,20 @@ Si des changements locaux non commités existent, ou si la branche est en retard
 
 Le circuit de publication est : branche → pull request vers `main` → fusion avec un *merge commit* (pas de squash ni de rebase de la PR sur `main`), **seulement quand la personne qui pilote l’agent demande explicitement de publier**.
 
-Juste avant de fusionner :
+Les personnes qui demandent une publication ne connaissent pas forcément git. Tout passe par l’agent (Codex ou un autre). Quand la personne dit « publie » (ou un équivalent), l’agent fait lui-même tout le circuit :
 
 1. `git fetch origin`
 2. Si `main` a bougé, fusionner `origin/main` dans la branche de travail (merge commit), puis pousser la branche.
-3. Relancer les tests `node verify*.cjs` (tous les scripts `verify*.cjs` à la racine). Corriger les échecs avant de fusionner.
+3. Relancer les tests `node verify*.cjs` (tous les scripts `verify*.cjs` à la racine). Corriger les échecs avant de continuer.
+4. Pousser la branche et ouvrir une pull request si ce n’est pas déjà fait.
+5. Fusionner avec `gh pr merge <n> --merge`.
+6. Vérifier le site en ligne : https://genie-culturel.github.io/canevas-scenarios-xr/
 
-La fusion sur `main` déclenche la mise en ligne via GitHub Pages. Après la fusion, vérifier le site en ligne : https://genie-culturel.github.io/canevas-scenarios-xr/
+La fusion sur `main` déclenche la mise en ligne via GitHub Pages.
+
+L’agent répond ensuite à la personne en langage simple, sans jargon technique.
+
+Si l’agent n’a pas les droits pour fusionner, il ne lui demande pas d’utiliser git. Il lui donne le lien de la pull request et une instruction en une phrase : ouvrir ce lien, cliquer sur le bouton vert « Merge pull request », puis sur « Confirm merge », en gardant l’option « Create a merge commit » (ne pas choisir Squash ni Rebase).
 
 Avant d’ouvrir une pull request : si un fichier JS ou CSS chargé par l’app a été modifié, mettre à jour le paramètre de cache `?v=` correspondant (dans `index.html`, et aussi dans `access.js` pour `app.js` et `workflow.js`, qui sont chargés dynamiquement). Lancer aussi les tests `node verify*.cjs` et corriger les échecs.
 

@@ -190,14 +190,15 @@ if(failed){
 }
 console.log('PASS : i18n-check — '+frKeys.length+' keys, locales=['+['fr',...langs].join(', ')+'], no stale DE, no hardcoded banned phrases.');
 
-// Headless DE section render (same job, keep CI fast)
-const runtime=path.join(root,'verify-i18n-runtime.cjs');
-if(fs.existsSync(runtime)){
-  const r=spawnSync(process.execPath,[runtime],{cwd:root,encoding:'utf8',timeout:60000});
+// Headless DE section render + exhaustive DE sweep (same job, keep CI fast)
+for(const script of ['verify-i18n-runtime.cjs','verify-i18n-de-sweep.cjs']){
+  const abs=path.join(root,script);
+  if(!fs.existsSync(abs))continue;
+  const r=spawnSync(process.execPath,[abs],{cwd:root,encoding:'utf8',timeout:90000});
   if(r.stdout)process.stdout.write(r.stdout);
   if(r.stderr)process.stderr.write(r.stderr);
   if(r.status!==0){
-    console.error('i18n-check failed: headless DE runtime scan');
+    console.error('i18n-check failed: '+script);
     process.exit(r.status||1);
   }
 }

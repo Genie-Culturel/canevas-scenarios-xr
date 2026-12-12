@@ -151,6 +151,22 @@ vm.runInContext('data=normalizeOrderRules('+JSON.stringify(hearc)+');view="profi
 
 const views=['profile','situation','blocks','states','delivery','presentation'];
 const failures=[];
+const RAW_KEY_RE=/\bhelp\.\.|help\.[a-zA-Z0-9_]*\.(?:title|text)\b|\b(?:access|app|nav|field|common|workflow|dialog|toolbar|history|scenario|physical|care|enum|order|block|media|preview|publish|role|login|users|catalog|fiches)\.[a-zA-Z0-9_.]+\b|\{[a-zA-Z_][a-zA-Z0-9_]*\}|\bundefined\b|\bnull\b/g;
+function scanRawKeys(label,html){
+  const attrs=[...(String(html||'').matchAll(/\b(?:aria-label|title|placeholder|alt)="([^"]*)"/gi))].map(m=>m[1]);
+  const blob=[visibleText(html||''),...attrs].join('\n');
+  const hits=blob.match(RAW_KEY_RE)||[];
+  for(const h of [...new Set(hits)]){
+    if(isAllowlisted(h))continue;
+    if(/⟦AUTHOR⟧/.test(h))continue;
+    // Brand / technical tokens that look like keys
+    if(/^(VR|SpO₂|HEARC|LTT|DOC_|ZST_|PAT_)/.test(h))continue;
+    failures.push(`[${label}] unresolved/raw UI token: ${JSON.stringify(h)}`);
+  }
+  if(/Informationen:\s*help\.|Informations\s*:\s*help\./i.test(blob)){
+    failures.push(`[${label}] broken help aria/title (help.. pattern)`);
+  }
+}
 for(const view of views){
   let html='';
   try{
@@ -166,32 +182,44 @@ for(const view of views){
     const idx=text.search(re);
     const snippet=text.slice(Math.max(0,idx-40),idx+60);
     if(isAllowlisted(snippet))continue;
-    // Ignore if match is only inside ⟦AUTHOR⟧ neighbourhood after strip failed
     if(/⟦AUTHOR⟧/.test(snippet))continue;
     failures.push(`[${view}] French UI chrome: ${m[0]} … « ${snippet.trim()} »`);
   }
+  scanRawKeys(view,html);
 }
 
+// Empty/unknown help keys must NOT render an info button
+const emptyHelp=vm.runInContext('infoButton("")+infoButton(null)+infoButton(undefined)+infoButton("noSuchHelpTopicXYZ")',ctx);
+if(/info-button|help\.\./.test(emptyHelp))failures.push('infoButton must return empty for missing/empty help keys, got: '+JSON.stringify(emptyHelp.slice(0,120)));
+const stateFields=vm.runInContext(`(function(){const s=data.states[0];return field(t('field.state_name'),"states.0.title",s.title,'','text')+field(t('history.label.signs'),"states.0.signs",s.signs||'')+field(t('history.label.fr'),"states.0.fr",s.fr||'','','text')+field(t('history.label.spo2'),"states.0.spo2",s.spo2||'','','text')+field(t('history.label.pulse'),"states.0.pulse",s.pulse||'','','text')+field(t('history.label.bp'),"states.0.bp",s.bp||'','','text');})()`,ctx);
+if(/help\.\.|Informationen:\s*help|Informations\s*:\s*help/i.test(stateFields))failures.push('state vital/title fields still emit broken help aria/title');
+// Title/vitals have no field-level help; only media accordion may add a valid media (i) on signs
+if(/data-help=""/i.test(stateFields)||/data-help="null"/i.test(stateFields))failures.push('empty data-help info buttons on state fields');
+const titleOnly=vm.runInContext(`field(t('field.state_name'),"states.0.title",data.states[0].title,'','text')`,ctx);
+if(/info-button/.test(titleOnly))failures.push('state title field must not render an info button');
+
 // Help / info popovers (all known topics)
-const helpKeys=['variant','physicalSetup','behavior','history','activation','block','action','dialogue','order','betweenOrder','objective','protocol','prerequisites','assessment','profile','structure','situation','states','delivery','presentation','reactionTrigger','trigger','repeat','choices','expected','infoText','feedback','clinicalChanges','move'];
+const helpKeys=['variant','physicalSetup','behavior','history','activation','block','action','dialogue','order','betweenOrder','objective','protocol','prerequisites','assessment','profile','structure','situation','states','delivery','presentation','reactionTrigger','trigger','repeat','choices','expected','infoText','feedback','clinicalChanges','move','media'];
 for(const key of helpKeys){
   let topic;
-  try{topic=vm.runInContext('helpTopic('+JSON.stringify(key)+')',ctx);}catch{continue;}
-  if(!topic||!topic.title)continue;
+  try{topic=vm.runInContext('helpTopic('+JSON.stringify(key)+')',ctx);}catch(e){failures.push(`[help:${key}] error ${e.message}`);continue;}
+  if(!topic||!topic.title){failures.push(`[help:${key}] missing topic`);continue;}
   const blob=(topic.title+' '+topic.text);
+  scanRawKeys('help:'+key,`<span title="${topic.title}">${blob}</span>`);
   for(const re of FR_STOP){
     if(re.test(blob)&&!/Génie Culturel|HE-Arc|VR/.test(blob)){
-      // Allow pedagogical examples inside help that cite FR scenario content only if title is DE
       if(/à|é|è|ê|ù|ç/.test(topic.title)&&!/ä|ö|ü|ß|ss|und|der|die|das|Sie|Bitte/.test(topic.title)){
         failures.push(`[help:${key}] French help title: « ${topic.title} »`);
         break;
       }
     }
   }
-  // Titles must not be missing-key echoes
   if(topic.title===key||/^help\./.test(topic.title)||/^app\.help\./.test(topic.title)){
     failures.push(`[help:${key}] missing translation (got key echo): ${topic.title}`);
   }
+  const btn=vm.runInContext('infoButton('+JSON.stringify(key)+')',ctx);
+  if(!/info-button/.test(btn))failures.push(`[help:${key}] infoButton missing`);
+  if(/help\.\./.test(btn))failures.push(`[help:${key}] infoButton contains help..`);
 }
 
 // Account badge chrome (string builder check)

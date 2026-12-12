@@ -31,7 +31,7 @@ function formatDate(iso){
  return d.toLocaleString('fr-CH',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
 // Kind identifiers stay FR (structural API / tests). Display uses t().
-const KIND_CHANGED='modifié',KIND_ADDED='ajouté',KIND_REMOVED='retiré';
+const KIND_CHANGED=t('history.diff_changed'),KIND_ADDED='ajouté',KIND_REMOVED='retiré';
 function sectionName(key){
  const map={
   scenarioInfo:()=>t('nav.profile'),
@@ -86,7 +86,7 @@ const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 function itemName(o,i){if(!isObj(o))return null;const n=o.title||o.name||o.label||((o.firstName||o.lastName)&&[o.firstName,o.lastName].filter(Boolean).join(' '))||o.reference||'';return n?String(n):t('history.item_n',{n:i+1});}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function show(v){if(v===undefined||v===null||v==='')return t('common.empty');if(typeof v==='boolean')return v?t('common.yes'):t('common.no');if(typeof v==='object')return JSON.stringify(v);const s=String(v).replace(/\s+/g,' ').trim();return s.length>160?s.slice(0,157)+'…':s;}
-// Différences lisibles entre deux documents de scénario : [{section,path:[...],kind:'modifié'|'ajouté'|'retiré',before,after,name}]
+// Différences lisibles entre deux documents de scénario : [{section,path:[...],kind:t('history.diff_changed')|'ajouté'|'retiré',before,after,name}]
 const isEmpty=v=>v===undefined||v===null||v===''||(Array.isArray(v)&&!v.length)||(isObj(v)&&!Object.keys(v).length);
 function diffScenarios(before,after){
  const out=[];

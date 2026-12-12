@@ -30,6 +30,7 @@ const store={'gc-canevas-equipe-session':JSON.stringify({access_token:'jeton',re
 let calls=[],answers=[];
 const fetchStub=async(url,opts={})=>{calls.push({url,method:opts.method||'GET',body:opts.body});const a=answers.shift()??[];return {ok:true,status:200,json:async()=>a,text:async()=>JSON.stringify(a),blob:async()=>a};};
 const ctx={globalThis:{},fetch:fetchStub,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v;},removeItem:k=>{delete store[k];}},Blob,setTimeout};
+vm.runInNewContext(read('i18n/fr.js'),ctx);
 vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
 assert.strictEqual(Cloud.MAX_FILE,200*MB,'limite côté site : 200 Mo');
 (async()=>{

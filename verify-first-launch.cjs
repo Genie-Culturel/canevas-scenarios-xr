@@ -157,7 +157,9 @@ async function runLaunch({remote,label}){
 
   // Protection des références, sans fichier public.
   assert.match(app,/if\(isReferenceScenario\(item\)\)/);
-  assert.match(app,/il ne peut pas être supprimé/);
+  assert.match(app,/app\.delete_ref_toast|il ne peut pas être supprimé/);
+  const fr=require('./i18n/fr.js');
+  assert.match(String(fr['app.delete_ref_toast']||''),/il ne peut pas être supprimé/);
 
   console.log('PASS : premier lancement sans fichier public, exemples fournis par la base simulée, état vide neutre, références protégées.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

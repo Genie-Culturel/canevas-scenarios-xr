@@ -93,7 +93,7 @@ vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
  assert(/p_base_version|publishScenario/.test(read('cloud.js')));
  // annulation / restauration
  assert(/confirm\(/.test(discard)&&/(irréversible|discard\.confirm)/.test(discard)&&/access\?\.isReader\?\.\(\)/.test(discard),'annulation : confirmation, interdite aux lecteurs');
- assert(/Cloud\.restoreVersion\(id,no,current\.version/.test(restore)&&/confirm\(/.test(restore)&&/NOUVELLE version/.test(restore)&&/access\?\.isReader\?\.\(\)/.test(restore),'restauration : nouvelle version, confirmée, interdite aux lecteurs');
+ assert(/Cloud\.restoreVersion\(id,no,current\.version/.test(restore)&&/confirm\(/.test(restore)&&/(NOUVELLE version|history\.restore_confirm)/.test(restore)&&/access\?\.isReader\?\.\(\)/.test(restore),'restauration : nouvelle version, confirmée, interdite aux lecteurs');
  assert(!/Cloud\.delete|DELETE|deleteScenario|deleteVersion/.test(restore+publish+discard),'aucune suppression côté client');
  assert(/isReader\?\.\(\)\|\|!draft|reader/.test(bar)&&/pub\.hidden=!\(draft&&!reader\)/.test(bar)&&/dis\.hidden=!\(draft&&!reader\)/.test(bar),'lecteurs : ni Publier ni Annuler');
  assert(/access\?\.isReader\?\.\(\)\)return;/.test(openPub),'ouverture de la publication refusée aux lecteurs');

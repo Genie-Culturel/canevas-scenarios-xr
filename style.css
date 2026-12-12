@@ -261,3 +261,5 @@ html[lang="de"] .sidebar nav button{font-size:14px;line-height:1.25;white-space:
 html[lang="de"] .scenario-toolbar{align-items:flex-start}
 html[lang="de"] .publish-actions,.header-tools,.access-account{flex-wrap:wrap}
 html[lang="de"] .lang-switcher{flex-wrap:wrap}
+html[lang="de"] .field.missing>span::after{content:' · zu ergänzen'}
+html[lang="de"] .field.missing>.field-heading>label::after{content:' · zu ergänzen'}

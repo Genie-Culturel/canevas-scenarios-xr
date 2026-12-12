@@ -109,6 +109,7 @@
  async function init(){if(/access_token|refresh_token|error_description|type=/.test(location.hash)||/[?&](code|token)=/.test(location.search)){const expired=/otp_expired|expired/.test(location.hash);history.replaceState(null,'',location.pathname);if(expired)gateEmail='';}
  bindGate();bindPreview();document.querySelector('#access-logout').onclick=logout;document.querySelector('#access-close-users').onclick=closeUsers;
  if(root.GCI18n){root.GCI18n.init();root.GCI18n.mountLangSwitcher('#lang-switcher-host');root.GCI18n.mountLangSwitcher('#lang-switcher-gate');}
+ document.addEventListener('gc-locale-changed',()=>{try{const open=document.querySelector('[data-access-panel]:not([hidden])');const name=open?.dataset?.accessPanel;if(name&&!document.querySelector('#access-gate')?.hidden){const title=gate('#access-title');if(title)title.textContent={login:t('login.title'),signup:t('login.create_account'),verify:t('verify.title'),forgot:t('login.forgot'),reset:t('reset.title'),waiting:t('waiting.title')}[name]||t('login.title');}}catch{}});
  if(!root.Cloud){loginUI(t('login.cloud_missing'));return;}
  if(!Cloud.user()){loginUI();return;}
  try{await afterAuth();}catch(e){let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null');}catch{}if(e.offline&&cached?.profile&&cached.userId===Cloud.user()?.id){useDirectory(cached.directory||{});config={version:1,...directory(cached.directory||{}),profiles:[cached.profile]};enter(cached.profile);return;}loginUI(Cloud.user()?e.message:t('access.session_expired'));}}

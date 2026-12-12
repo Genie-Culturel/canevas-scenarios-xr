@@ -1,4 +1,4 @@
-// Vérifie brouillons serveur, présence, avis forts et panneau « Travail en cours » (client).
+// Vérifie brouillons serveur, présence, avis simplifiés et panneau « Travail en cours » (client).
 const fs=require('fs'),assert=require('assert'),vm=require('vm');
 const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
 const D=require('./drafts.js');
@@ -9,11 +9,12 @@ assert.strictEqual(D.WARNING_TITLE,'⚠️ Ne modifiez pas ce bloc pour l’inst
 assert.strictEqual(D.relativeAgo('2026-12-12T10:00:00Z',Date.parse('2026-12-12T10:00:30Z')),'il y a moins d’1 min');
 assert.strictEqual(D.relativeAgo('2026-12-12T10:00:00Z',Date.parse('2026-12-12T10:03:00Z')),'il y a 3 min');
 
-// Nom personne : jamais institution / org
+// Nom = member_access.name (trim) ; e-mail seulement si nom vide
 assert.strictEqual(D.personDisplayName({name:'Julien Quinodoz',email:'j@ex.test',institution:'Génie Culturel'}),'Julien Quinodoz');
-assert.strictEqual(D.personDisplayName({name:'Génie Culturel',email:'info@genieculturel.ch',institution:'Génie Culturel'}),'info@genieculturel.ch');
-assert.strictEqual(D.personDisplayName({name:'Administration',email:'admin@ex.test'}),'admin@ex.test');
+assert.strictEqual(D.personDisplayName({name:'Génie Culturel',email:'info@genieculturel.ch',institution:'Génie Culturel'}),'Génie Culturel');
+assert.strictEqual(D.personDisplayName({name:'  ',email:'admin@ex.test'}),'admin@ex.test');
 assert.strictEqual(D.personDisplayName({author_name:'Paul Martin',author_email:'paul@ex.test'}),'Paul Martin');
+assert.strictEqual(D.personDisplayName({name:'',email:'info@genieculturel.ch'}),'info@genieculturel.ch');
 
 assert.match(D.presenceLiveBody('Marie'),/Marie est en train de le modifier/);
 assert.match(D.presenceLiveBody('Marie'),/l’une des deux versions sera écrasée/);
@@ -26,26 +27,32 @@ assert.match(D.offlineDraftBody('Paul',[{title:'Accueil'}],'2026-12-12T10:00:00Z
 assert.match(D.offlineDraftBody('Paul',[{title:'Accueil'}],'2026-12-12T10:00:00Z',{now:Date.parse('2026-12-12T10:03:00Z'),focusBlock:true}),/dernière modification il y a 3 min/);
 assert.match(D.offlineDraftBody('Paul',[{title:'Accueil'}],'2026-12-12T10:00:00Z',{now:Date.parse('2026-12-12T10:03:00Z'),focusBlock:true}),/risquez d’écraser/);
 assert.match(D.offlineDraftBody('Paul',[{title:'Accueil'}],'2026-12-12T10:00:00Z',{now:Date.parse('2026-12-12T10:03:00Z'),focusBlock:true}),/Contactez Paul avant/);
-assert.match(D.offlineDraftBody('Moi',[{title:'Accueil'}],'2026-12-12T10:00:00Z',{now:Date.parse('2026-12-12T10:03:00Z'),self:true}),/Vous avez un brouillon non publié/);
-assert.match(D.offlineDraftBody('Moi',[{title:'Accueil'}],'2026-12-12T10:00:00Z',{now:Date.parse('2026-12-12T10:03:00Z'),self:true}),/Pensez à publier/);
 assert.match(D.conflictConfirmText('Marie'),/Marie travaille sur ce bloc/);
-assert.match(D.conflictConfirmText('Marie'),/Voulez-vous vraiment le modifier/);
+assert.match(D.conflictConfirmText('Marie'),/Voulez-vous vraiment le modifier maintenant/);
 
 const pub={blocks:[{id:'b1',title:'Accueil',actions:[]},{id:'b2',title:'Examen',actions:[]}]};
+const draft={blocks:[{id:'b1',title:'Accueil modifié',actions:[]},{id:'b2',title:'Examen',actions:[]}]};
+assert.deepStrictEqual(D.changedBlockIds(pub,draft),['b1']);
+
 const live=D.presenceBannerHtml({user_id:'u1',name:'Marie <b>',email:'marie@exemple.test',last_active:new Date().toISOString()});
-assert(live.includes('is-strong')&&live.includes('presence-title')&&live.includes(D.WARNING_TITLE.replace('⚠️ ','⚠️ '))&&live.includes('Écrire à Marie')&&live.includes('mailto:')&&!live.includes('<b>'),'bannière live forte + bouton mailto');
-assert(live.includes('Ne modifiez pas ce bloc')&&live.includes('sera écrasée'),'message insistant live');
+assert(live.includes('is-strong')&&live.includes('presence-title')&&live.includes('Ne modifiez pas ce bloc')&&live.includes('mailto:')&&live.includes('presence-contact')&&!live.includes('Écrire à')&&!live.includes('presence-write')&&!live.includes('<b>'),'bannière live : mailto sur contactez, pas de bouton');
+assert(live.includes('sera écrasée')&&/contactez[\s\S]*Marie/.test(live),'message + lien contactez');
 const grey=D.presenceBannerHtml({user_id:'u1',name:'Marie',email:'marie@exemple.test',last_active:'2026-12-12T10:00:00Z'},{now:Date.parse('2026-12-12T10:25:00Z')});
-assert(grey.includes('is-inactive')&&grey.includes('aucune activité depuis 25 min')&&grey.includes('Écrire à Marie'),'inactive + contact');
+assert(grey.includes('is-inactive')&&grey.includes('aucune activité depuis 25 min')&&grey.includes('mailto:')&&!grey.includes('Écrire à'),'inactive + contactez mailto');
 const off=D.offlineBannerHtml({user_id:'u2',author_name:'Paul',author_email:'paul@exemple.test',changed_block_ids:['b1'],updated_at:'2026-12-12T10:00:00Z'},pub,{now:Date.parse('2026-12-12T10:03:00Z'),meId:'u1',focusBlockId:'b1'});
-assert(off.includes('is-strong')&&off.includes('sur ce bloc')&&off.includes('Écrire à Paul')&&off.includes('n’est pas encore visible'),'avis brouillon fort');
-const selfOff=D.offlineBannerHtml({user_id:'u1',author_name:'Julien',author_email:'j@ex.test',changed_block_ids:['b1'],updated_at:'2026-12-12T10:00:00Z'},pub,{meId:'u1',focusBlockId:'b1'});
-assert(selfOff.includes('is-self')&&selfOff.includes('Pensez à publier')&&!selfOff.includes('Écrire à'),'rappel doux pour soi');
-const offOrg=D.offlineBannerHtml({user_id:'u2',author_name:'Génie Culturel',author_email:'info@genieculturel.ch',changed_block_ids:['b1'],updated_at:'2026-12-12T10:00:00Z'},pub,{meId:'u1',focusBlockId:'b1'});
-assert(offOrg.includes('info@genieculturel.ch')&&!/Écrire à Génie Culturel/.test(offOrg),'org → e-mail');
-const wip=D.workInProgressHtml([{user_id:'u2',author_name:'Paul',author_email:'paul@exemple.test',changed_block_ids:['b1','b2'],updated_at:'2026-12-12T10:00:00Z'}],pub,{meId:'u1',now:Date.parse('2026-12-12T10:03:00Z')});
-assert(wip.includes('brouillon non publié')&&wip.includes('dernière modification il y a 3 min')&&wip.includes('Écrire à Paul'),'WIP clarifié');
-assert.ok(D.writeButton('a@b.c','Marie').includes('Écrire à Marie'));
+assert(off.includes('is-strong')&&off.includes('sur ce bloc')&&off.includes('mailto:')&&off.includes('n’est pas encore visible')&&!off.includes('Écrire à'),'avis brouillon fort sans bouton');
+assert.strictEqual(D.offlineBannerHtml({user_id:'u1',author_name:'Julien',author_email:'j@ex.test',changed_block_ids:['b1'],updated_at:'2026-12-12T10:00:00Z'},pub,{meId:'u1',focusBlockId:'b1'}),'','pas de bannière pour soi');
+const offName=D.offlineBannerHtml({user_id:'u2',author_name:'Génie Culturel',author_email:'info@genieculturel.ch',changed_block_ids:['b1'],updated_at:'2026-12-12T10:00:00Z'},pub,{meId:'u1',focusBlockId:'b1'});
+assert(offName.includes('Génie Culturel')&&!offName.includes('info@genieculturel.ch est')&&offName.includes('mailto:'),'affiche le nom membre');
+
+const wip=D.workInProgressHtml([
+ {user_id:'u2',author_name:'Paul',author_email:'paul@exemple.test',changed_block_ids:['b1','b2'],updated_at:'2026-12-12T10:00:00Z'},
+ {user_id:'u1',author_name:'Moi',author_email:'moi@ex.test',changed_block_ids:[],updated_at:'2026-12-12T10:00:00Z'}
+],pub,{meId:'u1',now:Date.parse('2026-12-12T10:03:00Z'),ownChangedBlockIds:['b1']});
+assert(wip.includes('brouillon non publié')&&wip.includes('dernière modification il y a 3 min')&&wip.includes('Écrire à Paul')&&wip.includes('mailto:'),'WIP : lien texte Écrire à');
+assert(wip.includes('Vous')&&wip.includes('le bloc Accueil')&&wip.includes('pensez à publier')&&!/Écrire à Vous/.test(wip),'WIP Vous : blocs locaux + pensez à publier');
+assert.ok(D.writeLink('a@b.c','Marie').includes('Écrire à Marie')&&D.writeLink('a@b.c','Marie').includes('mailto:'));
+assert(!wip.includes('presence-write')&&!live.includes('presence-actions'),'aucun gros bouton');
 
 const store={'gc-canevas-equipe-session':JSON.stringify({access_token:'jeton',refresh_token:'r',expires_at:Math.floor(Date.now()/1000)+3000,user:{id:'u',email:'ed@exemple.test'}})};
 let calls=[],answer=()=>[],status=200;
@@ -60,13 +67,18 @@ vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
  const app=read('app.js'),fn=name=>{const i=app.indexOf(name);assert(i>=0,'introuvable : '+name);let depth=0,j=app.indexOf('{',i),k=j;for(;k<app.length;k++){if(app[k]==='{')depth++;else if(app[k]==='}'&&--depth===0)break;}return app.slice(i,k+1);};
  assert(/personDisplayName/.test(fn('function presenceSelf(')),'présence : personDisplayName');
  assert(/access\?\.profile\|\|null/.test(fn('function presenceSelf(')),'profil réel');
+ assert(/computeOwnChangedBlockIds|publishedBaseline|rememberPublished/.test(app),'baseline publiée + blocs locaux');
+ assert(/function scenarioPresenceHtml\(\)\{return '';\}/.test(app.replace(/\s+/g,''))||/function scenarioPresenceHtml\(\)\{\s*return '';\s*\}/.test(app),'pas d’avis scénario en tête');
+ assert(/m\.user_id===me/.test(fn('function blockPresenceHtml('))&&/seen\.add/.test(fn('function blockPresenceHtml(')),'un avis par personne et par bloc, hors soi');
+ assert(/ownChangedBlockIds/.test(app)&&/pensez à publier/.test(read('drafts.js')),'WIP soi avec blocs + hint');
  assert(/confirmBlockConflict|blockConflictPerson/.test(app),'garde conflit à l’édition');
  assert(/block-conflict-dialog|Modifier quand même|Attendre/.test(app+read('index.html')),'dialogue Attendre / Modifier quand même');
  assert(/async function mutateEditor/.test(app)&&/confirmBlockConflict/.test(fn('async function mutateEditor(')),'mutateEditor attend la confirmation');
  assert(/is-strong|WARNING_TITLE|Ne modifiez pas ce bloc/.test(read('drafts.js')+read('style.css')),'style d’alerte fort');
- assert(read('style.css').includes('presence-write')&&read('style.css').includes('is-strong'),'CSS bouton et alerte');
+ assert(read('style.css').includes('presence-contact')&&read('style.css').includes('is-strong')&&!read('style.css').includes('presence-write'),'CSS lien mailto, plus de bouton');
  const idx=read('index.html');
  for(const id of ['block-conflict-dialog','block-conflict-wait','block-conflict-force','block-conflict-text','draft-remind-dialog'])assert(idx.includes('id="'+id+'"'),'#'+id);
- assert(idx.includes('brouillons-3'),'cache-buster brouillons-3');
- console.log('PASS : avis brouillon/présence renforcés — nom personne, alerte, bouton mailto, confirmation avant édition.');
+ assert(idx.includes('brouillons-4'),'cache-buster brouillons-4');
+ assert(read('access.js').includes('brouillons-4'),'access.js cache brouillons-4');
+ console.log('PASS : nom membre, mailto contactez, WIP seul en tête, blocs soi, sans bouton.');
 })().catch(e=>{console.error(e);process.exit(1);});

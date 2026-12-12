@@ -145,7 +145,7 @@ async function runLaunch({remote,label}){
   assert.equal(withExamples.activeId,remoteDocs[0].id);
   assert.equal(withExamples.dataTitle,remoteDocs[0].data.situation.title);
   assert.equal(withExamples.toasts.some(t=>/préremplis|indisponibles|Ouverture impossible/i.test(t)),false,'pas de toast d’erreur : '+withExamples.toasts.join(' | '));
-  assert.doesNotMatch(withExamples.view,/Aucun scénario attribué/,'un utilisateur qui a des exemples ne voit pas l’état vide');
+  assert.doesNotMatch(withExamples.view,/Aucun scénario attribué|app\.no_scenario_title/,'un utilisateur qui a des exemples ne voit pas l’état vide');
 
   const empty=await runLaunch({remote:[],label:'empty'});
   assert.equal(empty.fetches.length,0);
@@ -153,11 +153,13 @@ async function runLaunch({remote,label}){
   assert.equal(empty.library.length,0);
   assert.equal(empty.activeId,'');
   assert.equal(empty.toasts.some(t=>/préremplis|indisponibles|Ouverture impossible/i.test(t)),false,'état vide sans toast d’erreur : '+empty.toasts.join(' | '));
-  assert.match(empty.view,/Aucun scénario attribué/,'sans exemple autorisé, message neutre plutôt qu’une erreur');
+  assert.match(empty.view,/Aucun scénario attribué|app\.no_scenario_title/,'sans exemple autorisé, message neutre plutôt qu’une erreur');
 
   // Protection des références, sans fichier public.
   assert.match(app,/if\(isReferenceScenario\(item\)\)/);
-  assert.match(app,/il ne peut pas être supprimé/);
+  assert.match(app,/app\.delete_ref_toast|il ne peut pas être supprimé/);
+  const fr=require('./i18n/fr.js');
+  assert.match(String(fr['app.delete_ref_toast']||''),/il ne peut pas être supprimé/);
 
   console.log('PASS : premier lancement sans fichier public, exemples fournis par la base simulée, état vide neutre, références protégées.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

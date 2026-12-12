@@ -6,8 +6,8 @@ const html=read('index.html'),css=read('style.css'),access=read('access.js'),app
 
 // 1. Marquage HTML / CSS
 assert(html.includes('id="access-preview"')&&html.includes('Aperçu en tant que…'),'bouton Aperçu en tant que…');
-assert(html.includes('hidden>Aperçu en tant que…')||/id="access-preview"[^>]*\bhidden/.test(html),'bouton masqué par défaut');
-assert(html.includes('id="preview-banner"')&&html.includes('id="preview-banner-text"')&&html.includes('id="preview-exit">Quitter l’aperçu'),'bandeau et bouton Quitter l’aperçu');
+assert(/id="access-preview"[^>]*\bhidden\b/.test(html)||html.includes('hidden>Aperçu en tant que…'),'bouton masqué par défaut');
+assert(html.includes('id="preview-banner"')&&html.includes('id="preview-banner-text"')&&/id="preview-exit"[^>]*>Quitter l’aperçu/.test(html),'bandeau et bouton Quitter l’aperçu');
 assert(html.includes('id="preview-dialog"')&&html.includes('id="preview-role"')&&html.includes('id="preview-site"'),'dialogue de choix rôle et site');
 assert(html.includes('value="site-admin"')&&html.includes('value="editor"')&&html.includes('value="reader"'),'rôles simulés : admin de site, éditeur, lecteur');
 assert(html.indexOf('id="access-me"')<html.indexOf('id="access-preview"')&&html.indexOf('id="access-preview"')<html.indexOf('id="access-logout"'),'bouton d’aperçu dans le bloc compte, avant la déconnexion');
@@ -17,7 +17,7 @@ assert(css.includes('.preview-banner')&&css.includes('.preview-banner[hidden]')&
 assert(access.includes("function canUsePreview(){return !!profile?.active&&profile.role==='admin';}"),'canUsePreview uniquement si le compte réel est Super admin actif');
 assert(access.includes('function isPreview(){return !!(preview&&canUsePreview());}'),'isPreview refuse un aperçu si le compte n’est plus Super admin');
 assert(access.includes("if(previewBtn)previewBtn.hidden=!canUsePreview()||isPreview()"),'le bouton n’est visible que pour le Super admin, hors aperçu');
-assert(access.includes('function writesBlocked(){return isPreview();}')&&access.includes('Aperçu : aucune modification n’est envoyée à la base.'),'écritures bloquées en aperçu');
+assert(access.includes('function writesBlocked(){return isPreview();}')&&/(Aperçu : aucune modification n’est envoyée à la base\.|publish\.preview_blocked)/.test(access),'écritures bloquées en aperçu');
 assert(access.includes("sessionStorage.setItem(PREVIEW_KEY")&&access.includes('sessionStorage.removeItem(PREVIEW_KEY)')&&access.includes('function restorePreview()'),'aperçu mémorisé en sessionStorage');
 assert(access.includes('if(!canUsePreview()){try{sessionStorage.removeItem(PREVIEW_KEY);}')||access.includes("if(!canUsePreview()){try{sessionStorage.removeItem(PREVIEW_KEY);}catch{}return;}"),'une session d’aperçu n’est pas restaurée pour un non-Super-admin');
 assert(access.includes('getProfile:()=>effectiveProfile()')&&access.includes("isReader:()=>effectiveProfile()?.role==='reader'"),'getProfile et isReader suivent le rôle simulé');
@@ -26,13 +26,13 @@ assert(access.includes("dbName:p.role==='admin'?'gc-ltt-canevas'"),'la base loca
 assert(access.includes('function renderAccountCard()')&&/role-badge role-'\+profile\.role/.test(access),'la carte Connecté garde l’identité réelle');
 
 // 3. Gardes d’écriture côté app, cloud, accès, demandes
-assert(app.includes('access?.writesBlocked?.()')&&app.includes("Aperçu : les modifications ne sont pas enregistrées")&&app.includes("Aperçu : aucune modification n’est envoyée à la base."),'app.js bloque sauvegarde, publication et suppressions');
+assert(app.includes('access?.writesBlocked?.()')&&/(Aperçu : les modifications ne sont pas enregistrées|save\.preview_blocked)/.test(app)&&/(Aperçu : aucune modification n’est envoyée à la base\.|publish\.preview_blocked)/.test(app),'app.js bloque sauvegarde, publication et suppressions');
 for(const fn of ['function writeScenario','async function save','function createVariantRecord','async function upload','async function cloudPush','async function deleteActiveScenario','async function publishActive','async function discardDraft','async function restoreHistoryVersion','async function flushServerDraft','async function clearServerDraft'])
   assert(app.includes(fn)&&app.slice(app.indexOf(fn),app.indexOf(fn)+500).includes('writesBlocked'),'garde writesBlocked autour de '+fn);
 assert(cloud.includes('function isMutatingRequest')&&cloud.includes("GCAccess?.writesBlocked?.()")&&cloud.includes("e.code='PREVIEW_READONLY'"),'Cloud refuse les requêtes mutantes en aperçu');
 assert(access.includes('if(writesBlocked())throw Error(previewWriteMessage())')||access.includes('if(writesBlocked())throw Error'),'saveConfig bloqué');
 assert(access.includes("if(writesBlocked())return;")&&access.includes('function grant('),'grant bloqué');
-assert(workflow.includes("GCAccess?.writesBlocked?.()")&&workflow.includes("Aperçu : aucune modification n’est envoyée à la base."),'demandes (workflow) bloquées en aperçu');
+assert(workflow.includes("GCAccess?.writesBlocked?.()")&&/(Aperçu : aucune modification n’est envoyée à la base\.|publish\.preview_blocked)/.test(workflow),'demandes (workflow) bloquées en aperçu');
 
 // 4. Comportement exécuté : Cloud.isMutatingRequest
 const mutating=(()=>{const m=cloud.match(/function isMutatingRequest\(path,method\)\{[^]*?return false;\}/);assert(m,'isMutatingRequest introuvable');const ctx={};vm.createContext(ctx);vm.runInContext(m[0]+';globalThis.isMutatingRequest=isMutatingRequest;',ctx);return ctx.isMutatingRequest;})();
@@ -84,6 +84,11 @@ function runAccess(role,sessionPreview){
   };
   if(sessionPreview)ctx.sessionStorage.setItem('gc-xr-preview',JSON.stringify(sessionPreview));
   vm.createContext(ctx);
+  // Dictionnaires i18n (bannières / libellés) avant access.js
+  vm.runInContext(read('i18n/fr.js'),ctx);
+  vm.runInContext(read('i18n/de.js'),ctx);
+  vm.runInContext(read('i18n.js'),ctx);
+  vm.runInContext('GCI18n.init();GCI18n.setLocale("fr",{persist:false});',ctx);
   // Load only the IIFE; stub missing deps by not calling init... access.js calls init() at the end.
   // Prevent init side effects: mock Cloud.user as requested role's user, but init would try afterAuth.
   // Instead, extract and eval without the trailing init(); 

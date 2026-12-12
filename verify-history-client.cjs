@@ -86,14 +86,14 @@ vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
  // publication
  assert(/publishRpc\(id,doc,overwriteBase\?\?known\.version,comment\)/.test(publish),'publication avec la version de base du brouillon');
  assert(/out==='conflict'\)\{[^}]*showConflict/.test(publish),'conflit détecté : dialogue, rien n’est écrasé');
- assert(/Votre brouillon est conservé/.test(publish)&&!/delete cloudState\[id\]/.test(publish),'échec de publication : brouillon conservé');
+ assert(/(Votre brouillon est conservé|publish\.fail_toast)/.test(publish)&&!/delete cloudState\[id\]/.test(publish),'échec de publication : brouillon conservé');
  assert(/res\.missing/.test(publish)&&/cloudPush\(id,doc\)/.test(publish),'table/RPC absente : repli sur l’ancien enregistrement');
  assert(/validate\(doc\)/.test(publish)&&/uploadPendingMedia\(id,doc\)/.test(publish),'validation puis envoi des fichiers avant la publication');
  assert(/status===404\|\|e\.code==='PGRST202'/.test(app)&&/historyOn=false/.test(fn('async function publishRpc(')),'RPC introuvable : historique désactivé sans erreur');
  assert(/p_base_version|publishScenario/.test(read('cloud.js')));
  // annulation / restauration
- assert(/confirm\(/.test(discard)&&/irréversible/.test(discard)&&/access\?\.isReader\?\.\(\)/.test(discard),'annulation : confirmation, interdite aux lecteurs');
- assert(/Cloud\.restoreVersion\(id,no,current\.version/.test(restore)&&/confirm\(/.test(restore)&&/NOUVELLE version/.test(restore)&&/access\?\.isReader\?\.\(\)/.test(restore),'restauration : nouvelle version, confirmée, interdite aux lecteurs');
+ assert(/confirm\(/.test(discard)&&/(irréversible|discard\.confirm)/.test(discard)&&/access\?\.isReader\?\.\(\)/.test(discard),'annulation : confirmation, interdite aux lecteurs');
+ assert(/Cloud\.restoreVersion\(id,no,current\.version/.test(restore)&&/confirm\(/.test(restore)&&/(NOUVELLE version|history\.restore_confirm)/.test(restore)&&/access\?\.isReader\?\.\(\)/.test(restore),'restauration : nouvelle version, confirmée, interdite aux lecteurs');
  assert(!/Cloud\.delete|DELETE|deleteScenario|deleteVersion/.test(restore+publish+discard),'aucune suppression côté client');
  assert(/isReader\?\.\(\)\|\|!draft|reader/.test(bar)&&/pub\.hidden=!\(draft&&!reader\)/.test(bar)&&/dis\.hidden=!\(draft&&!reader\)/.test(bar),'lecteurs : ni Publier ni Annuler');
  assert(/access\?\.isReader\?\.\(\)\)return;/.test(openPub),'ouverture de la publication refusée aux lecteurs');

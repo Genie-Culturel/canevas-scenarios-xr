@@ -1,6 +1,9 @@
 // Vérifie brouillons serveur, présence, avis simplifiés et panneau « Travail en cours » (client).
 const fs=require('fs'),assert=require('assert'),vm=require('vm');
 const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
+globalThis.GCI18N_DICTS={};
+require('./i18n/fr.js');require('./i18n/de.js');
+const I18n=require('./i18n.js');I18n.init();I18n.setLocale('fr',{persist:false});
 const D=require('./drafts.js');
 
 assert.strictEqual(D.INACTIVITY_MS,20*60*1000);
@@ -70,15 +73,15 @@ vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
  assert(/computeOwnChangedBlockIds|publishedBaseline|rememberPublished/.test(app),'baseline publiée + blocs locaux');
  assert(/function scenarioPresenceHtml\(\)\{return '';\}/.test(app.replace(/\s+/g,''))||/function scenarioPresenceHtml\(\)\{\s*return '';\s*\}/.test(app),'pas d’avis scénario en tête');
  assert(/m\.user_id===me/.test(fn('function blockPresenceHtml('))&&/seen\.add/.test(fn('function blockPresenceHtml(')),'un avis par personne et par bloc, hors soi');
- assert(/ownChangedBlockIds/.test(app)&&/pensez à publier/.test(read('drafts.js')),'WIP soi avec blocs + hint');
+ assert(/ownChangedBlockIds/.test(app)&&/draft\.wip_publish_hint|pensez à publier/.test(read('drafts.js')+read('i18n/fr.js')),'WIP soi avec blocs + hint');
  assert(/confirmBlockConflict|blockConflictPerson/.test(app),'garde conflit à l’édition');
- assert(/block-conflict-dialog|Modifier quand même|Attendre/.test(app+read('index.html')),'dialogue Attendre / Modifier quand même');
+ assert(/block-conflict-dialog/.test(app+read('index.html'))&&(/Modifier quand même|dialog\.block_conflict_force|draft\.conflict_force/.test(app+read('index.html')+read('i18n/fr.js'))),'dialogue Attendre / Modifier quand même');
  assert(/async function mutateEditor/.test(app)&&/confirmBlockConflict/.test(fn('async function mutateEditor(')),'mutateEditor attend la confirmation');
- assert(/is-strong|WARNING_TITLE|Ne modifiez pas ce bloc/.test(read('drafts.js')+read('style.css')),'style d’alerte fort');
+ assert(/is-strong|WARNING_TITLE|draft\.warning_title|Ne modifiez pas ce bloc/.test(read('drafts.js')+read('style.css')+read('i18n/fr.js')),'style d’alerte fort');
  assert(read('style.css').includes('presence-contact')&&read('style.css').includes('is-strong')&&!read('style.css').includes('presence-write'),'CSS lien mailto, plus de bouton');
  const idx=read('index.html');
  for(const id of ['block-conflict-dialog','block-conflict-wait','block-conflict-force','block-conflict-text','draft-remind-dialog'])assert(idx.includes('id="'+id+'"'),'#'+id);
- assert(idx.includes('brouillons-4'),'cache-buster brouillons-4');
- assert(read('access.js').includes('brouillons-4'),'access.js cache brouillons-4');
+ assert(/i18n-de-\d+/.test(idx),'cache-buster i18n-de-N');
+ assert(/i18n-de-\d+/.test(read('access.js')),'access.js cache i18n-de-N');
  console.log('PASS : nom membre, mailto contactez, WIP seul en tête, blocs soi, sans bouton.');
 })().catch(e=>{console.error(e);process.exit(1);});

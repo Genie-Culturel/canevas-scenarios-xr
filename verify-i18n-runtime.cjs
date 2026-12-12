@@ -172,11 +172,42 @@ for(const view of views){
   }
 }
 
+// Help / info popovers (all known topics)
+const helpKeys=['variant','physicalSetup','behavior','history','activation','block','action','dialogue','order','betweenOrder','objective','protocol','prerequisites','assessment','profile','structure','situation','states','delivery','presentation','reactionTrigger','trigger','repeat','choices','expected','infoText','feedback','clinicalChanges','move'];
+for(const key of helpKeys){
+  let topic;
+  try{topic=vm.runInContext('helpTopic('+JSON.stringify(key)+')',ctx);}catch{continue;}
+  if(!topic||!topic.title)continue;
+  const blob=(topic.title+' '+topic.text);
+  for(const re of FR_STOP){
+    if(re.test(blob)&&!/Génie Culturel|HE-Arc|VR/.test(blob)){
+      // Allow pedagogical examples inside help that cite FR scenario content only if title is DE
+      if(/à|é|è|ê|ù|ç/.test(topic.title)&&!/ä|ö|ü|ß|ss|und|der|die|das|Sie|Bitte/.test(topic.title)){
+        failures.push(`[help:${key}] French help title: « ${topic.title} »`);
+        break;
+      }
+    }
+  }
+  // Titles must not be missing-key echoes
+  if(topic.title===key||/^help\./.test(topic.title)||/^app\.help\./.test(topic.title)){
+    failures.push(`[help:${key}] missing translation (got key echo): ${topic.title}`);
+  }
+}
+
 // Account badge chrome (string builder check)
 const accessSrc=fs.readFileSync(path.join(root,'access.js'),'utf8');
 if(/role==='admin'\?'Tous les sites'/.test(accessSrc)){
   failures.push('access.js still hardcodes Tous les sites for admin badge');
 }
+if(!/t\('common\.all_sites'\)/.test(accessSrc)&&!/t\("common\.all_sites"\)/.test(accessSrc)){
+  failures.push('access.js should use t(\'common.all_sites\') for admin badge');
+}
+
+// Enum display smoke
+const ped=vm.runInContext('enumLabel("Pédiatrie")',ctx);
+const mix=vm.runInContext('enumLabel("Mixte")',ctx);
+if(ped==='Pédiatrie')failures.push('enumLabel(Pédiatrie) still French');
+if(mix==='Mixte')failures.push('enumLabel(Mixte) still French');
 
 if(failures.length){
   console.error('FAIL i18n-runtime DE scan ('+failures.length+'):');
@@ -184,4 +215,4 @@ if(failures.length){
   if(failures.length>40)console.error(' … +'+(failures.length-40)+' more');
   process.exit(1);
 }
-console.log('PASS : i18n-runtime — DE render of '+views.join(',')+' has no French UI chrome (fixture author text excluded).');
+console.log('PASS : i18n-runtime — DE render of '+views.join(',')+' + help topics; enumLabel DE; fixture author text excluded.');

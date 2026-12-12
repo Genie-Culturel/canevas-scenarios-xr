@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * CI check: i18n dictionaries (job name: i18n-check)
+ * CI check: i18n dictionaries + French UI chrome scan (job name: i18n-check)
  * - FR and every other locale share the same key set
  * - Non-FR entries store `source` matching the current FR string (stale detection)
- * - Reasonable scan for hardcoded UI French outside dictionaries / allowlist
+ * - Static scan of JS/HTML for French UI literals in template strings / labels
+ * - Headless DE render of every editor section (verify-i18n-runtime.cjs)
  */
 'use strict';
 const fs=require('fs');
 const path=require('path');
 const assert=require('assert');
+const {spawnSync}=require('child_process');
 const root=__dirname;
 const i18nDir=path.join(root,'i18n');
 
@@ -65,25 +67,15 @@ for(const lang of langs){
     if(!entry.text||!String(entry.text).trim())fail('['+lang+'] empty text for '+k);
     if(entry.source==null)fail('['+lang+'] missing source for '+k+' (required for stale detection)');
     else if(entry.source!==fr[k])fail('['+lang+'] STALE translation for '+k+'\n  FR now: '+JSON.stringify(fr[k])+'\n  source: '+JSON.stringify(entry.source));
-    // Swiss DE: no ß
     if(lang==='de'&&/ß/.test(entry.text))fail('[de] uses ß in '+k+' → use ss');
   }
 }
 
-// Hardcoded UI French scan (heuristic)
+// —— Static French UI chrome scan ——
+// Catches field('Référence…'), labels in template literals, HTML text nodes, etc.
 const UI_FILES=['index.html','app.js','access.js','drafts.js','history.js','workflow.js','features.js','fiches.js','nda.js','cloud.js'];
-const ALLOW_FILES=new Set([
-  'i18n/fr.js','i18n/de.js','i18n.js','i18n/GLOSSARY.md','AGENTS.md',
-  'ltt-content.js', // pedagogical content — out of scope
-  'verify-i18n.cjs','verify.cjs','verify-drafts-client.cjs','verify-drafts-sql.cjs',
-  'verify-history-client.cjs','verify-history-sql.cjs','verify-preview.cjs',
-  'verify-access-init.cjs','verify-deletions.cjs','verify-directory.cjs',
-  'verify-email-login.cjs','verify-features.cjs','verify-fiches.cjs',
-  'verify-first-launch.cjs','verify-ltt-choices.cjs','verify-nda.cjs',
-  'verify-sidebar-nav.cjs','verify-ui-acces.cjs'
-]);
-const ALLOW_LINE=/data-i18n|GCI18n\.t\(|\.t\(|GLOSSARY|source:|\/\* i18n-allow \*\/|ltt-content/;
-// Phrases that must go through t() when appearing as UI literals in product code
+const ALLOW_LINE=/data-i18n|GCI18n\.t\(|\/\* i18n-allow \*\/|GLOSSARY|source:|i18n-allow FR/;
+// Exact banned UI phrases that must go through t() when appearing as string literals
 const BANNED=[
   'Ne modifiez pas ce bloc pour l’instant',
   'Publier les modifications',
@@ -91,21 +83,90 @@ const BANNED=[
   'Se connecter',
   'Utilisateurs et accès',
   'Attendre',
-  'Modifier quand même'
+  'Modifier quand même',
+  'Référence de la variante',
+  'Nom de la variante',
+  'Niveau visé',
+  'Nom du scénario',
+  'Site du scénario',
+  'Service de soins',
+  'Modalité de simulation',
+  'Tous les sites',
+  'Matériel physique de la simulation',
+  'Renseignez ici le matériel physique',
+  'Public visé',
+  'Se déconnecter',
+  'Objectifs pédagogiques',
+  'Résumé du scénario',
+  'Choisir un service',
+  'Choisir un site',
+  'Créer une variante',
+  'Nouveau scénario',
+  'Fiche scénario',
+  'Scène et personnages',
+  'États cliniques',
+  'Relecture et validation',
+  'Demandes reçues',
+  'Matériel de préparation du médicament — à détailler',
+  'Matériel de prélèvement — à détailler',
+  'Bras de simulation ou mannequin — choix à confirmer'
+];
+// High-signal French editor labels (Julien class) — must not appear as raw UI chrome
+const FR_LABEL_CHROME=[
+  /\bRéférence de la variante\b/,
+  /\bNiveau visé\b/,
+  /\bNom de la variante\b/,
+  /\bNom du scénario\b/,
+  /\bSite du scénario\b/,
+  /\bService de soins\b/,
+  /\bModalité de simulation\b/,
+  /\bTous les sites\b/,
+  /\bMatériel physique de la simulation\b/,
+  /\bRenseignez ici le matériel\b/,
+  /\bPublic visé\b/,
+  /\bInstitution\s*:/,
+  /\bChoisir un service\b/,
+  /\bChoisir un site\b/,
+  /\bSe déconnecter\b/,
+  /\bUtilisateurs et accès\b/,
+  /\bObjectifs pédagogiques généraux\b/,
+  /\bRésumé du scénario\b/
 ];
 function escapeRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function lineAllowed(line){
+  if(ALLOW_LINE.test(line))return true;
+  if(/\bt\(\s*['"]/.test(line)||/data-i18n=/.test(line))return true;
+  if(/^\s*\/\//.test(line)||/^\s*\*/.test(line))return true;
+  if(/CARE_SERVICE_KEYS|enumLabel|selectOpts|DOMAIN|MATERIAL_KEYS|pediatricSummary|helpTopic\(/.test(line))return true;
+  if(/(===|!==|==|!=|includes\(|indexOf\(|startsWith\(|endsWith\(|case\s+)/.test(line)&&BANNED.some(p=>line.includes(p)))return true;
+  return false;
+}
 for(const file of UI_FILES){
   const abs=path.join(root,file);
   if(!fs.existsSync(abs))continue;
-  const lines=fs.readFileSync(abs,'utf8').split(/\n/);
+  const src=fs.readFileSync(abs,'utf8');
+  const lines=src.split(/\n/);
   lines.forEach((line,i)=>{
-    if(ALLOW_LINE.test(line))return;
-    if(/\bt\(\s*['"]/.test(line)||/data-i18n=/.test(line))return;
-    if(/^\s*\/\//.test(line)||/^\s*\*/.test(line))return; // comments
+    if(lineAllowed(line))return;
     for(const phrase of BANNED){
-      // Uniquement un littéral exact 'Phrase' / "Phrase" / `Phrase` (pas une mention dans un long texte d’aide)
-      const lit=new RegExp(`(['"\`])${escapeRe(phrase)}\\1`);
-      if(lit.test(line))fail('Hardcoded UI in '+file+':'+(i+1)+' → '+JSON.stringify(phrase));
+      const lit=new RegExp(`(['"\`])${escapeRe(phrase)}[^'"\`]{0,80}\\1`);
+      if(lit.test(line)||(line.includes('`')&&line.includes(phrase)&&!/\bt\(/.test(line))){
+        if(/^\s*['"]/.test(line.trim())&&line.includes(':'))continue;
+        // Seed / export / allowlisted regions
+        if(/Export\(|readable\(|\/\* i18n-allow/.test(line))continue;
+        fail('Hardcoded UI in '+file+':'+(i+1)+' → '+JSON.stringify(phrase));
+      }
+    }
+    // Label chrome in product UI files (not export HTML, not seed)
+    if(['app.js','access.js','workflow.js','index.html'].includes(file)){
+      if(/Export\(|readable\(|\/\* i18n-allow|const initial=|pediatricSummary|references\(\)|summaryHTML\(/.test(line))return;
+      for(const re of FR_LABEL_CHROME){
+        if(!re.test(line))continue;
+        if(/\bt\(/.test(line)||/enumLabel\(/.test(line)||/data-i18n=/.test(line))continue;
+        if(/(===|!==|includes\(|case\s+)/.test(line))continue;
+        fail('French UI label chrome in '+file+':'+(i+1)+' → '+re.toString());
+        break;
+      }
     }
   });
 }
@@ -121,9 +182,22 @@ assert.ok(['FR','Français'].includes(I18n.t('lang.fr_label')),'lang.fr_label');
 I18n.setLocale('de',{persist:false});
 assert.ok(I18n.has('draft.warning_title'),'draft.warning_title in DE');
 assert.ok(!/ß/.test(I18n.t('draft.warning_title')),'DE without ß');
+assert.ok(!/Référence de la variante|Tous les sites|Service de soins/.test(I18n.t('scenario.variant_ref')+I18n.t('common.all_sites')+I18n.t('history.label.careService')),'DE labels not French');
 
 if(failed){
   console.error('\ni18n-check failed with '+errors.length+' issue(s).');
   process.exit(1);
 }
 console.log('PASS : i18n-check — '+frKeys.length+' keys, locales=['+['fr',...langs].join(', ')+'], no stale DE, no hardcoded banned phrases.');
+
+// Headless DE section render (same job, keep CI fast)
+const runtime=path.join(root,'verify-i18n-runtime.cjs');
+if(fs.existsSync(runtime)){
+  const r=spawnSync(process.execPath,[runtime],{cwd:root,encoding:'utf8',timeout:60000});
+  if(r.stdout)process.stdout.write(r.stdout);
+  if(r.stderr)process.stderr.write(r.stderr);
+  if(r.status!==0){
+    console.error('i18n-check failed: headless DE runtime scan');
+    process.exit(r.status||1);
+  }
+}

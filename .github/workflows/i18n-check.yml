@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run i18n dictionary & hardcoded-UI check
+      - name: Run i18n dictionary, static French-UI scan & headless DE render
         run: node verify-i18n.cjs

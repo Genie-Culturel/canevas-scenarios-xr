@@ -16,7 +16,7 @@ const mail=email=>String(email||'').trim().toLowerCase();
 function passwordProblem(password){if(typeof password!=='string'||password.length<10)return 'Le mot de passe doit contenir au moins 10 caractères.';if(password.length>72)return 'Le mot de passe ne peut pas dépasser 72 caractères.';if(!/[A-Za-zÀ-ÿ]/.test(password)||!/\d/.test(password))return 'Le mot de passe doit contenir des lettres et au moins un chiffre.';return '';}
 function fromAuth(j){keepSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user?.id||session?.user?.id,email:j.user?.email||session?.user?.email}});}
 async function token(){if(!session)throw Error('Connexion à la base de l’équipe requise.');if(session.expires_at-60>Date.now()/1000)return session.access_token;refreshing||=auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(fromAuth).catch(e=>{if(e.offline)throw e;keepSession(null);throw Error('Session expirée : reconnectez-vous.');}).finally(()=>{refreshing=null;});await refreshing;return session.access_token;}
-function isMutatingRequest(path,method){const m=String(method||'GET').toUpperCase();if(m==='GET'||m==='HEAD')return false;if(/\/storage\/v1\/object\/(list|sign|authenticated)\//.test(path))return false;if(m==='DELETE')return true;if(/\/rpc\/(publish_scenario|restore_scenario_version)/.test(path))return true;if(/\/rest\/v1\//.test(path))return ['POST','PATCH','PUT','DELETE'].includes(m);if(/\/storage\/v1\/object\//.test(path))return ['POST','PUT','PATCH','DELETE'].includes(m);return false;}
+function isMutatingRequest(path,method){const m=String(method||'GET').toUpperCase();if(m==='GET'||m==='HEAD')return false;if(/\/storage\/v1\/object\/(list|sign|authenticated)\//.test(path))return false;if(/\/rpc\/list_scenario_draft_meta/.test(path))return false;if(m==='DELETE')return true;if(/\/rpc\/(publish_scenario|restore_scenario_version|upsert_scenario_draft|delete_scenario_draft)/.test(path))return true;if(/\/rest\/v1\//.test(path))return ['POST','PATCH','PUT','DELETE'].includes(m);if(/\/storage\/v1\/object\//.test(path))return ['POST','PUT','PATCH','DELETE'].includes(m);return false;}
 async function call(path,{method='GET',body,headers={},as='json'}={}){
  if(globalThis.GCAccess?.writesBlocked?.()&&isMutatingRequest(path,method)){const e=Error('Aperçu : aucune modification n’est envoyée à la base.');e.code='PREVIEW_READONLY';throw e;}
  const file=typeof Blob!=='undefined'&&body instanceof Blob;
@@ -25,6 +25,46 @@ async function call(path,{method='GET',body,headers={},as='json'}={}){
  if(as==='blob')return r.blob();const text=await r.text();return text?JSON.parse(text):null;}
 const objectPath=path=>path.split('/').map(encodeURIComponent).join('/');
 const inList=ids=>'('+ids.map(id=>'"'+String(id).replace(/["\\]/g,'')+'"').join(',')+')';
+// Client Realtime Presence minimal (protocole Phoenix), sans bibliothèque externe.
+function createPresence(scenarioId,{onSync,token:getToken,KEY:apiKey,BASE:base}={}){
+ const topic='realtime:gc-edit:'+String(scenarioId||'').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,120);
+ let ws=null,ref=0,joinRef=null,heartbeat=null,closed=false,payload=null,state={};
+ const nextRef=()=>String(++ref);
+ const send=(event,body,r=nextRef())=>{if(ws?.readyState===1)ws.send(JSON.stringify({topic,event,payload:body,ref:r,join_ref:joinRef}));return r;};
+ const flatten=()=>{const out=[];for(const [key,metas] of Object.entries(state)){const list=Array.isArray(metas)?metas:metas?.metas||[];for(const m of list)out.push({key,...(m?.payload||m||{})});}return out;};
+ const emit=()=>{try{onSync?.(flatten());}catch{}};
+ const applyState=msg=>{state=msg||{};emit();};
+ const applyDiff=diff=>{
+  for(const [k,v] of Object.entries(diff?.leaves||{}))delete state[k];
+  for(const [k,v] of Object.entries(diff?.joins||{}))state[k]=v;
+  emit();
+ };
+ async function connect(){
+  if(closed||typeof WebSocket==='undefined')return;
+  let access;try{access=await getToken();}catch{return;}
+  const url=base.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(apiKey)+'&vsn=1.0.0';
+  try{ws=new WebSocket(url);}catch{return;}
+  ws.onopen=()=>{
+   joinRef=nextRef();
+   send('phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:'',enabled:true},postgres_changes:[],private:false},access_token:access},joinRef);
+   clearInterval(heartbeat);heartbeat=setInterval(()=>{if(ws?.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:nextRef()}));},25000);
+  };
+  ws.onmessage=ev=>{
+   let msg;try{msg=JSON.parse(ev.data);}catch{return;}
+   if(msg.event==='phx_reply'&&msg.ref===joinRef&&msg.payload?.status==='ok'&&payload)track(payload);
+   if(msg.topic!==topic)return;
+   if(msg.event==='presence_state')applyState(msg.payload);
+   else if(msg.event==='presence_diff')applyDiff(msg.payload);
+  };
+  ws.onclose=()=>{clearInterval(heartbeat);heartbeat=null;if(!closed)setTimeout(connect,4000);};
+  ws.onerror=()=>{};
+ }
+ function track(next){payload=next||payload;if(!payload||ws?.readyState!==1)return;send('presence',{type:'track',event:'track',payload});}
+ function untrack(){if(ws?.readyState===1)send('presence',{type:'untrack',event:'untrack'});payload=null;}
+ function leave(){closed=true;untrack();try{if(ws?.readyState===1)send('phx_leave',{});}catch{}clearInterval(heartbeat);try{ws?.close();}catch{}ws=null;state={};}
+ connect();
+ return {track,untrack,leave,list:flatten};
+}
 globalThis.Cloud={
  MAX_FILE,
  isMutatingRequest,
@@ -55,6 +95,14 @@ globalThis.Cloud={
  restoreVersion:(id,versionNo,baseVersion,comment)=>call('/rest/v1/rpc/restore_scenario_version',{method:'POST',body:{p_id:id,p_version_no:Number(versionNo),p_base_version:baseVersion,p_comment:comment||''}}),
  listVersions:id=>call('/rest/v1/scenario_versions?select=id,version_no,scenario_version,comment,author_id,author_name,is_restore,restored_from,created_at&order=version_no.desc&scenario_id=eq.'+encodeURIComponent(id)),
  async fetchVersion(id,versionNo){const rows=await call('/rest/v1/scenario_versions?select=*&scenario_id=eq.'+encodeURIComponent(id)+'&version_no=eq.'+Number(versionNo));return rows?.[0]||null;},
+ // Brouillons serveur (migration scenario_drafts) : sondés au démarrage ; absents = pas d’autosauvegarde distante.
+ async draftsAvailable(){try{await call('/rest/v1/scenario_drafts?select=scenario_id&limit=1');return true;}catch(e){if(e.offline)throw e;return false;}},
+ upsertDraft:(id,data,baseVersion,changedBlockIds)=>call('/rest/v1/rpc/upsert_scenario_draft',{method:'POST',body:{p_scenario_id:id,p_data:data,p_base_version:baseVersion,p_changed_block_ids:changedBlockIds||[]}}),
+ removeDraft:id=>call('/rest/v1/rpc/delete_scenario_draft',{method:'POST',body:{p_scenario_id:id}}),
+ async fetchMyDraft(id){const uid=session?.user?.id;if(!uid||!id)return null;const rows=await call('/rest/v1/scenario_drafts?select=scenario_id,user_id,author_name,author_email,data,base_version,changed_block_ids,updated_at&scenario_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid));return rows?.[0]||null;},
+ listDraftMeta:id=>call('/rest/v1/rpc/list_scenario_draft_meta',{method:'POST',body:{p_scenario_id:id||null}}),
+ // Présence Realtime (WebSocket Phoenix) : qui édite quel bloc, sans table.
+ presenceChannel(scenarioId,{onSync}={}){return createPresence(scenarioId,{onSync,token,KEY,BASE});},
  async mediaPaths(id){const rows=await call('/rest/v1/scenario_media?select=storage_path&storage_path=not.is.null&scenario_id=eq.'+encodeURIComponent(id));return (rows||[]).map(r=>r.storage_path);},
  async folderFiles(folder){const out=[];for(let offset=0;;offset+=1000){const page=await call('/storage/v1/object/list/'+BUCKET,{method:'POST',body:{prefix:folder,limit:1000,offset,sortBy:{column:'name',order:'asc'}}})||[];for(const f of page)if(f.id)out.push(folder+'/'+f.name);if(page.length<1000)break;}return out;},
  async removeFiles(paths){for(let i=0;i<paths.length;i+=100)await call('/storage/v1/object/'+BUCKET,{method:'DELETE',body:{prefixes:paths.slice(i,i+100)}});},

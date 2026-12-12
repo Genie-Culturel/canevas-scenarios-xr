@@ -27,7 +27,7 @@ assert(access.includes('function renderAccountCard()')&&/role-badge role-'\+prof
 
 // 3. Gardes d’écriture côté app, cloud, accès, demandes
 assert(app.includes('access?.writesBlocked?.()')&&app.includes("Aperçu : les modifications ne sont pas enregistrées")&&app.includes("Aperçu : aucune modification n’est envoyée à la base."),'app.js bloque sauvegarde, publication et suppressions');
-for(const fn of ['function writeScenario','async function save','function createVariantRecord','async function upload','async function cloudPush','async function deleteActiveScenario','async function publishActive','async function discardDraft','async function restoreHistoryVersion'])
+for(const fn of ['function writeScenario','async function save','function createVariantRecord','async function upload','async function cloudPush','async function deleteActiveScenario','async function publishActive','async function discardDraft','async function restoreHistoryVersion','async function flushServerDraft','async function clearServerDraft'])
   assert(app.includes(fn)&&app.slice(app.indexOf(fn),app.indexOf(fn)+500).includes('writesBlocked'),'garde writesBlocked autour de '+fn);
 assert(cloud.includes('function isMutatingRequest')&&cloud.includes("GCAccess?.writesBlocked?.()")&&cloud.includes("e.code='PREVIEW_READONLY'"),'Cloud refuse les requêtes mutantes en aperçu');
 assert(access.includes('if(writesBlocked())throw Error(previewWriteMessage())')||access.includes('if(writesBlocked())throw Error'),'saveConfig bloqué');
@@ -43,6 +43,9 @@ assert.equal(mutating('/storage/v1/object/list/scenario-media','POST'),false);
 assert.equal(mutating('/storage/v1/object/authenticated/scenario-media/x','GET'),false);
 assert.equal(mutating('/rest/v1/rpc/publish_scenario','POST'),true);
 assert.equal(mutating('/rest/v1/rpc/restore_scenario_version','POST'),true);
+assert.equal(mutating('/rest/v1/rpc/upsert_scenario_draft','POST'),true);
+assert.equal(mutating('/rest/v1/rpc/delete_scenario_draft','POST'),true);
+assert.equal(mutating('/rest/v1/rpc/list_scenario_draft_meta','POST'),false);
 assert.equal(mutating('/rest/v1/scenarios','POST'),true);
 assert.equal(mutating('/rest/v1/scenarios?id=eq.1','PATCH'),true);
 assert.equal(mutating('/rest/v1/scenarios?id=eq.1','DELETE'),true);

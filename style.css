@@ -230,3 +230,17 @@ button.fiche-convert-button{background:#fff0ee;border:1px solid #dba39d;color:#9
 
 button[hidden],.button[hidden],label.button[hidden]{display:none!important}
 button:disabled,.button:disabled{opacity:.45;cursor:not-allowed}
+
+
+.presence-banner{margin:0 0 10px;padding:12px 14px;border-radius:10px;border:1px solid #f0c999;border-left:5px solid var(--orange);background:#fff8ef;color:#7a3e05}
+.presence-banner p{margin:0;font-size:14px;line-height:1.45}
+.presence-banner.is-live{background:#fff8ef;border-color:#f0c999;border-left-color:var(--orange);color:#7a3e05}
+.presence-banner.is-inactive{background:#f3f3f3;border-color:#d0d0d0;border-left-color:#8a8a8a;color:#555}
+.presence-banner.is-offline{background:#fffaf3;border-color:#e8d2b0;border-left-color:#c47d2a;color:#6a450f}
+.presence-banner a.presence-contact,.work-in-progress a{color:inherit;font-weight:700;text-decoration:underline}
+.block-presence-slot:empty,.scenario-presence:empty,#work-in-progress:empty{display:none}
+.work-in-progress{margin:0 0 18px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:5px solid #c47d2a;border-radius:12px}
+.work-in-progress h3{margin:0 0 8px;font-size:16px}
+.work-in-progress ul{margin:0;padding-left:1.2em}
+.work-in-progress li{margin:4px 0}
+@media print{.presence-banner,.work-in-progress{display:none!important}}

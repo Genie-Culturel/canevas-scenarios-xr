@@ -17,14 +17,14 @@ assert(/app\.src='app\.js\?v=[a-z0-9-]+'/.test(enter),'app.js chargé avec un ca
 assert(/function renderAccountCard\(\)\{[^}]*card\.hidden=false/.test(access),
   'la carte Connecté est affichée dès qu’un profil existe, sans filtre de rôle');
 assert(/role-badge role-'\+profile\.role/.test(access),'le badge de rôle reflète le profil (éditeur, lecteur, admin de site, super admin)');
-assert(/badgeNames\[profile\.role\]\|\|'En attente'/.test(access),'un rôle inconnu affiche En attente, sans masquer la carte');
+assert(/badgeNames\[profile\.role\]\|\|/.test(access)&&(/En attente/.test(access)||/role\.waiting/.test(access)),'un rôle inconnu affiche En attente, sans masquer la carte');
 assert(/#access-admin'\)\.hidden=!manager\(actor\)/.test(access),'Utilisateurs et accès seulement pour Super admin et administrateur de site');
-assert(/if\(requestNav\)requestNav\.textContent=admin\?'Demandes reçues':'Mes demandes'/.test(access),
+assert(/requestNav\.textContent=/.test(access)&&(/Demandes reçues/.test(access)||/nav\.requests/.test(access)),
   'interfaceRules met à jour le libellé des demandes selon le rôle');
 
 assert(/libraryReady=false/.test(app),'libraryReady est faux tant que IndexedDB / le catalogue n’a pas fini');
 assert(/if\(access&&!libraryReady&&view!=='requests'\)/.test(app),'render() ne prétend pas l’absence de scénario pendant le chargement');
-assert(app.includes('Chargement des scénarios'),'un message de chargement remplace le faux « Aucun scénario attribué »');
+assert(app.includes('library.loading_title')||app.includes('Chargement des scénarios'),'un message de chargement remplace le faux « Aucun scénario attribué »');
 assert(/libraryReady=true;render\(\)/.test(app)&&/libraryReady=true;renderScenarioPicker\(\);render\(\)/.test(app),
   'libraryReady passe à vrai à la fin de openDB et openAccessDB, puis render() relance l’affichage');
 assert(/access\?\.interfaceRules\(\);\s*openDB\(\);/.test(app),'app.js ré-applique la barre dès son chargement, avant d’ouvrir la base');

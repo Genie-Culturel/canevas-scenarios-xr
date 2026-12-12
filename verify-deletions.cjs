@@ -54,7 +54,7 @@ assert.strictEqual(Cloud.MAX_FILE,200*MB,'limite côté site : 200 Mo');
  assert(html.includes('id="delete-scenario"')&&html.includes('Supprimer ce scénario'),'bouton scénario');
  assert(/confirm\('Supprimer définitivement « '[\s\S]*?irréversible/.test(app)&&app.includes('Cloud.deleteScenario(id,fileName(String(id)))'),'confirmation scénario puis suppression base + fichiers');
  assert(/putCachedScenarios\(\[\],\[id\]\)/.test(app),'copie locale IndexedDB supprimée');
- assert(/confirm\('Supprimer définitivement l’accès de/.test(access)&&access.includes('Cloud.deleteMember(id)')&&access.includes('Supprimer cet accès'),'bouton et confirmation accès');
+ assert((/confirm\('Supprimer définitivement l’accès de/.test(access)||access.includes("t('access.delete_confirm'")||access.includes('t("access.delete_confirm"'))&&access.includes('Cloud.deleteMember(id)')&&(access.includes('Supprimer cet accès')||access.includes("t('access.delete_access')")||access.includes('t("access.delete_access")')),'bouton et confirmation accès');
  assert(app.includes('gone.push(item.id)')&&app.includes('delete cloudState[item.id]'),'scénario supprimé ailleurs retiré à la synchronisation, sans ressusciter');
  assert(!app.includes('50 Mo par fichier')&&app.includes('Cloud.MAX_FILE/1048576'),'message de limite basé sur 200 Mo');
 

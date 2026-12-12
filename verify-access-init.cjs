@@ -24,7 +24,7 @@ assert(/requestNav\.textContent=/.test(access)&&(/Demandes reçues/.test(access)
 
 assert(/libraryReady=false/.test(app),'libraryReady est faux tant que IndexedDB / le catalogue n’a pas fini');
 assert(/if\(access&&!libraryReady&&view!=='requests'\)/.test(app),'render() ne prétend pas l’absence de scénario pendant le chargement');
-assert(app.includes('library.loading_title')||app.includes('Chargement des scénarios'),'un message de chargement remplace le faux « Aucun scénario attribué »');
+assert(app.includes('library.loading_title')||app.includes('app.loading_scenarios')||app.includes('Chargement des scénarios'),'un message de chargement remplace le faux « Aucun scénario attribué »');
 assert(/libraryReady=true;render\(\)/.test(app)&&/libraryReady=true;renderScenarioPicker\(\);render\(\)/.test(app),
   'libraryReady passe à vrai à la fin de openDB et openAccessDB, puis render() relance l’affichage');
 assert(/access\?\.interfaceRules\(\);\s*openDB\(\);/.test(app),'app.js ré-applique la barre dès son chargement, avant d’ouvrir la base');

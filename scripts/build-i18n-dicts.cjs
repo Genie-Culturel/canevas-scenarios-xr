@@ -933,6 +933,16 @@ const EXTRA = [
   ["enum.activation.delay", "Délai défini dans le scénario", "Im Szenario festgelegte Frist"],
   ["enum.activation.block", "Entrée ou fin d’un bloc", "Beginn oder Ende eines Blocks"],
   ["enum.activation.other", "Autre condition du scénario", "Andere Szenariobedingung"],
+  ["character.remove", "Retirer ce personnage", "Diese Figur entfernen"],
+  ["character.remove_behavior", "Retirer ce comportement", "Dieses Verhalten entfernen"],
+  ["choice.remove", "Retirer ce choix", "Diese Wahl entfernen"],
+  ["media.remove_photo", "Retirer la photo", "Dieses Foto entfernen"],
+  ["state.remove_measure", "Retirer cette mesure", "Diese Messung entfernen"],
+  ["character.add_behavior", "Créer un comportement", "Verhalten erstellen"],
+  ["character.example_behavior_summary", "Partir d'un exemple de comportement", "Von einem Verhaltensbeispiel ausgehen"],
+  ["character.example_behavior_hint", "Ces intitulés sont des pistes à compléter ; ils ne sont pas ajoutés au scénario tant que vous ne les choisissez pas.", "Diese Bezeichnungen sind Anregungen zum Ergänzen; sie werden dem Szenario erst hinzugefügt, wenn Sie sie auswählen."],
+  ["character.linked_hint", "Ce personnage est associé à des changements de comportement dans les blocs.", "Diese Figur ist mit Verhaltensänderungen in den Blöcken verknüpft."],
+  ["character.behavior_count", "comportement(s)", "Verhalten"],
 ];
 
 function frText(v) {

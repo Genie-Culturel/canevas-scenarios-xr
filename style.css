@@ -250,6 +250,7 @@ button:disabled,.button:disabled{opacity:.45;cursor:not-allowed}
 
 /* Sélecteur de langue FR / DE (toujours visible dans la barre latérale) */
 .lang-switcher-host{margin:0 0 18px}
+.lang-switcher-gate{margin:0 0 16px;display:flex;justify-content:flex-end}
 .lang-switcher{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#2c2c2c;border:1px solid #4a4a4a}
 .lang-switcher .lang-btn{padding:6px 12px;border-radius:999px;border:0;background:transparent;color:#ddd;font-size:13px;font-weight:700;min-width:44px}
 .lang-switcher .lang-btn.is-active{background:#fff;color:#181818}

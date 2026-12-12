@@ -113,13 +113,15 @@ function applyNode(el){
   }else if(el.children.length&&el.getAttribute('data-i18n-html')==='true'){
    el.innerHTML=val;
   }else{
-   // Preserve child elements (e.g. <strong data-access-email-text>) by only replacing direct text if marked
-   if(el.getAttribute('data-i18n-keep-children')==='true'){
-    const span=el.querySelector('[data-i18n-text]')||el;
-    if(span.hasAttribute('data-i18n-text')||span===el){
-     const target=el.querySelector('[data-i18n-text]');
-     if(target)target.textContent=val;
-     else el.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent='';});
+   const keepChildren=el.getAttribute('data-i18n-keep-children')==='true'||el.querySelector('input,select,textarea,button,strong,[data-access-email-text]');
+   if(keepChildren){
+    const marked=el.querySelector('[data-i18n-text]');
+    if(marked){marked.textContent=val;}
+    else{
+     let textNode=null;
+     for(const n of el.childNodes){if(n.nodeType===3&&n.textContent.trim()){textNode=n;break;}}
+     if(textNode)textNode.textContent=val;
+     else el.insertBefore(document.createTextNode(val),el.firstChild);
     }
    }else el.textContent=val;
   }
@@ -145,16 +147,34 @@ function renderLangSwitcher(){
   +available().map(l=>'<button type="button" class="lang-btn'+(l===locale?' is-active':'')+'" data-set-lang="'+l+'" aria-pressed="'+(l===locale?'true':'false')+'">'+LOCALES[l].label+'</button>').join('')
   +'</div>';
 }
+const LANG_HOSTS=['#lang-switcher-host','#lang-switcher-gate'];
+function remountAllLangSwitchers(){
+ for(const sel of LANG_HOSTS){
+  const host=document.querySelector(sel);
+  if(!host)continue;
+  host.innerHTML=renderLangSwitcher();
+  host.querySelectorAll('[data-set-lang]').forEach(btn=>{
+   btn.onclick=()=>{
+    setLocale(btn.getAttribute('data-set-lang'),{persist:true});
+    remountAllLangSwitchers();
+   };
+  });
+ }
+}
 function mountLangSwitcher(selector){
- const host=typeof selector==='string'?document.querySelector(selector):selector;
- if(!host)return;
- host.innerHTML=renderLangSwitcher();
- host.querySelectorAll('[data-set-lang]').forEach(btn=>{
-  btn.onclick=()=>{
-   setLocale(btn.getAttribute('data-set-lang'),{persist:true});
-   mountLangSwitcher(host);
-  };
- });
+ if(selector){
+  const host=typeof selector==='string'?document.querySelector(selector):selector;
+  if(!host)return;
+  host.innerHTML=renderLangSwitcher();
+  host.querySelectorAll('[data-set-lang]').forEach(btn=>{
+   btn.onclick=()=>{
+    setLocale(btn.getAttribute('data-set-lang'),{persist:true});
+    remountAllLangSwitchers();
+   };
+  });
+  return;
+ }
+ remountAllLangSwitchers();
 }
 function init(profile){
  // Register dicts already loaded on globalThis

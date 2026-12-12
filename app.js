@@ -1,5 +1,5 @@
 'use strict';
-const t=(k,p)=>globalThis.GCI18n?.t?.(k,p)??k;
+const t=(k,p)=>{if(globalThis.GCI18n&&typeof globalThis.GCI18n.t==='function')return globalThis.GCI18n.t(k,p);if(!globalThis.GCI18N_DICTS||!globalThis.GCI18N_DICTS.fr){try{if(typeof require==='function')require('./i18n/fr.js');}catch(e){}}const fr=globalThis.GCI18N_DICTS&&globalThis.GCI18N_DICTS.fr&&globalThis.GCI18N_DICTS.fr[k];let text=typeof fr==='string'?fr:(fr&&fr.text);if(text==null)return k;if(p)text=String(text).replace(/\{(\w+)\}/g,(_,x)=>p[x]==null?'':String(p[x]));return text;};
 const localeTag=()=>globalThis.GCI18n?.bcp47?.()||'fr-CH';
 const access=globalThis.GCAccess||null,workflow=globalThis.GCWorkflow||null,fiches=globalThis.GCFiches||null;
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

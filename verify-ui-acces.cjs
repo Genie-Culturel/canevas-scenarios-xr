@@ -35,7 +35,7 @@ assert(/function canAssignRole\(actor,role,siteId\)\{return !!manager\(actor\)&&
 
 // 3. Carte « Connecté en tant que »
 for(const id of ['access-me','access-profile-name','access-profile-email','access-profile-role','access-profile-site'])assert(html.includes('id="'+id+'"'),'élément manquant : '+id);
-assert(html.includes('Connecté en tant que')&&html.includes('id="access-logout">Se déconnecter')&&html.includes('id="access-admin"'),'déconnexion et gestion conservées');
+assert(html.includes('Connecté en tant que')&&/id="access-logout"[^>]*>Se déconnecter/.test(html)&&html.includes('id="access-admin"'),'déconnexion et gestion conservées');
 assert(html.indexOf('id="access-me"')<html.indexOf('id="access-admin"'),'carte au-dessus des boutons');
 assert(html.indexOf('class="brand"')<html.indexOf('class="access-account"')&&html.indexOf('class="access-account"')<html.indexOf('class="presentation-entry"'),'carte sous le logo, présentation en dessous');
 

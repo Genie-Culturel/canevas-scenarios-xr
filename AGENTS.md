@@ -31,9 +31,19 @@ Si des changements locaux non commités existent, ou si la branche est en retard
 ## Règles Git
 
 - Ne jamais pousser directement sur `main`.
-- Une branche par travail (noms du type `feature/…`, `fix/…`, `docs/…`, `chore/…`).
+- Une branche par travail (noms du type `feature/…`, `fix/…`, `docs/…`, `chore/…`, ou `cursor/…` pour les agents).
 - Pas de force-push, pas de réécriture d’historique.
 - Rester sur sa branche jusqu’à ce que la PR soit fusionnée.
+- Ouvrir une PR, attendre que le contrôle **i18n-check** soit vert, puis fusionner avec un *merge commit* (pas de squash ni de rebase).
+
+## Interface multilingue (i18n)
+
+- Toute chaîne d’**interface** (boutons, libellés, toasts, dialogues, `confirm`/`alert`, aria-labels, bannières brouillon/présence, etc.) passe par `GCI18n.t('clé', params)` ou `data-i18n` — jamais de texte UI en dur hors dictionnaires.
+- Le contenu des **scénarios** (saisi par les auteurs) n’est pas traduit.
+- Dictionnaires : `i18n/fr.js` (source de vérité) et `i18n/de.js` (chaque entrée `{ text, source }` avec `source` = texte FR exact). Une nouvelle langue = un fichier de plus.
+- Toute clé ajoutée ou modifiée doit l’être **dans toutes les langues dans le même changement**, en suivant `i18n/GLOSSARY.md` (allemand suisse, Sie, ss jamais ß).
+- Contrôle CI obligatoire : job GitHub Actions **`i18n-check`** (`node verify-i18n.cjs`) — clés manquantes, traductions périmées (`source` ≠ FR), phrases UI en dur.
+- Après modification d’un JS/CSS chargé par l’app : incrémenter le cache-buster `?v=` (`index.html`, et `access.js` pour `app.js` / `workflow.js`).
 
 ## Publication
 

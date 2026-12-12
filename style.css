@@ -247,3 +247,16 @@ button:disabled,.button:disabled{opacity:.45;cursor:not-allowed}
 .work-in-progress li{margin:4px 0}
 #block-conflict-dialog .conflict-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 @media print{.presence-banner,.work-in-progress{display:none!important}}
+
+/* Sélecteur de langue FR / DE (toujours visible dans la barre latérale) */
+.lang-switcher-host{margin:0 0 18px}
+.lang-switcher{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#2c2c2c;border:1px solid #4a4a4a}
+.lang-switcher .lang-btn{padding:6px 12px;border-radius:999px;border:0;background:transparent;color:#ddd;font-size:13px;font-weight:700;min-width:44px}
+.lang-switcher .lang-btn.is-active{background:#fff;color:#181818}
+.lang-switcher .lang-btn:hover:not(.is-active){background:#3a3a3a;color:#fff}
+.presence-banner .presence-body,.presence-banner .presence-title,.work-in-progress li,.work-in-progress h3{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+.preview-banner{overflow-wrap:anywhere}
+html[lang="de"] .sidebar nav button{font-size:14px;line-height:1.25;white-space:normal}
+html[lang="de"] .scenario-toolbar{align-items:flex-start}
+html[lang="de"] .publish-actions,.header-tools,.access-account{flex-wrap:wrap}
+html[lang="de"] .lang-switcher{flex-wrap:wrap}

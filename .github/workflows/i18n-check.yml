@@ -1,0 +1,18 @@
+# Required status check name: i18n-check
+name: i18n-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  i18n-check:
+    name: i18n-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run i18n dictionary & hardcoded-UI check
+        run: node verify-i18n.cjs

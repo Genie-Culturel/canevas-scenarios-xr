@@ -299,6 +299,7 @@ vm.runInContext(source+'\nglobalThis.check={scenarioOverview,scenarioDifferences
  const [copyId,copy]=conflictCopy(shared);assert.notEqual(copyId,'');validate(copy);assert.match(copy.situation.title,/ma version du/);assert.notEqual(copy.scenarioInfo.reference,shared.scenarioInfo?.reference);
  const variant=makeVariant(shared,'Évaluation','1re année',2),[,variantCopy]=conflictCopy(variant);validate(variantCopy);assert.equal(variantCopy.scenarioInfo.reference,variant.scenarioInfo.reference);assert.match(variantCopy.scenarioInfo.variantLabel,/ma version du/);
  console.log('PASS : base de l’équipe : chemins de fichiers sûrs, médias stockés validés, comparaison de versions et copie en cas de conflit.');}
- fs.writeFileSync('/private/tmp/ltt-qa-roundtrip.zip',Buffer.from(buffer));
+ const zipOut=require('path').join(require('os').tmpdir(),'ltt-qa-roundtrip.zip');
+ fs.writeFileSync(zipOut,Buffer.from(buffer));
  console.log('PASS : scénario, constantes, texte échappé, URL refusée, média identique, ZIP réimportable et fichier altéré refusé.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

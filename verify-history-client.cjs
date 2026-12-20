@@ -92,7 +92,8 @@ vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
  assert(/status===404\|\|e\.code==='PGRST202'/.test(app)&&/historyOn=false/.test(fn('async function publishRpc(')),'RPC introuvable : historique désactivé sans erreur');
  assert(/p_base_version|publishScenario/.test(read('cloud.js')));
  // annulation / restauration
- assert(/confirm\(/.test(discard)&&/(irréversible|discard\.confirm)/.test(discard)&&/access\?\.isReader\?\.\(\)/.test(discard),'annulation : confirmation, interdite aux lecteurs');
+ assert(/confirm\(/.test(discard)&&/(discard\.confirm)/.test(discard)&&/access\?\.isReader\?\.\(\)/.test(discard),'annulation : confirmation, interdite aux lecteurs');
+ assert(/invalidateServerDraftFlush|serverDraftGen/.test(app),'abandon invalide un flush concurrent');
  assert(/Cloud\.restoreVersion\(id,no,current\.version/.test(restore)&&/confirm\(/.test(restore)&&/(NOUVELLE version|history\.restore_confirm)/.test(restore)&&/access\?\.isReader\?\.\(\)/.test(restore),'restauration : nouvelle version, confirmée, interdite aux lecteurs');
  assert(!/Cloud\.delete|DELETE|deleteScenario|deleteVersion/.test(restore+publish+discard),'aucune suppression côté client');
  assert(/isReader\?\.\(\)\|\|!draft|reader/.test(bar)&&/pub\.hidden=!\(draft&&!reader\)/.test(bar)&&/dis\.hidden=!\(draft&&!reader\)/.test(bar),'lecteurs : ni Publier ni Annuler');

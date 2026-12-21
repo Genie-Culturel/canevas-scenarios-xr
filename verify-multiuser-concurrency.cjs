@@ -29,9 +29,6 @@ function assertSourceGuards(){
  assert.match(app,/clearServerDraft\(id,\s*['"]published['"]\)/,'publication nettoie avec raison published');
  assert.match(cloud,/draftArchiveOn|p_reason|draftArchivesAvailable/,'repli client si migration archives absente');
  assert.match(cloud,/async removeDraft\(/,'removeDraft async avec repli');
- assert.match(idx,/translate="no"/,'anti auto-traduction html');
- assert.match(idx,/class="[^"]*notranslate|notranslate/,'classe notranslate');
- assert.match(idx,/google" content="notranslate"/,'meta google notranslate');
  assert.match(idx,/>v\.1\.3</,'badge version v.1.3');
  assert.match(app,/APP_VERSION=['"]v\.1\.3['"]/,'constante APP_VERSION');
  assert.match(drafts,/INACTIVITY_MS|AUTOSAVE_MS/,'constantes présence / autosave');

@@ -47,8 +47,6 @@ function setLocale(lang,{persist=true,profile=null}={}){
  if(persist)writeStored(next);
  try{
   document.documentElement.lang=next==='de'?'de':'fr';
-  document.documentElement.setAttribute('translate','no');
-  document.documentElement.classList.add('notranslate');
   const meta=document.querySelector('meta[http-equiv="Content-Language"]');
   if(meta)meta.setAttribute('content',next==='de'?'de':'fr');
  }catch{}
@@ -188,11 +186,7 @@ function init(profile){
   for(const [lang,map] of Object.entries(root.GCI18N_DICTS))register(lang,map);
  }
  locale=resolveLocale(profile);
- try{
-  document.documentElement.lang=locale==='de'?'de':'fr';
-  document.documentElement.setAttribute('translate','no');
-  document.documentElement.classList.add('notranslate');
- }catch{}
+ try{document.documentElement.lang=locale==='de'?'de':'fr';}catch{}
  applyDom();
  return locale;
 }

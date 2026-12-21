@@ -264,7 +264,6 @@ html[lang="de"] .lang-switcher{flex-wrap:wrap}
 html[lang="de"] .field.missing>span::after{content:' · zu ergänzen'}
 html[lang="de"] .field.missing>.field-heading>label::after{content:' · zu ergänzen'}
 
-/* Version outil (v.1.3) — discret, anti auto-traduction */
+/* Version outil (v.1.3) — discret */
 .app-version{margin:10px 0 0;font-size:12px;color:#8a8a8a;letter-spacing:.02em}
 .app-version #app-version{font-variant-numeric:tabular-nums}
-.notranslate{/* hint for browser MT */}

@@ -83,11 +83,10 @@ vm.runInNewContext(read('cloud.js'),ctx);const Cloud=ctx.globalThis.Cloud;
  for(const id of ['block-conflict-dialog','block-conflict-wait','block-conflict-force','block-conflict-text','draft-remind-dialog'])assert(idx.includes('id="'+id+'"'),'#'+id);
  assert(/i18n-de-\d+/.test(idx),'cache-buster i18n-de-N');
  assert(/i18n-de-\d+/.test(read('access.js')),'access.js cache i18n-de-N');
- assert(/translate="no"/.test(idx)&&/notranslate/.test(idx),'anti auto-traduction');
  assert(/>v\.1\.3</.test(idx),'version discrète v.1.3');
  assert(typeof Cloud.removeDraft==='function');
  // Repli archives : removeDraft tente p_reason
  const removeSrc=read('cloud.js');
  assert(/p_reason/.test(removeSrc)&&/draftArchiveOn/.test(removeSrc),'removeDraft avec repli p_reason');
- console.log('PASS : nom membre, mailto contactez, WIP seul en tête, blocs soi, sans bouton, v.1.3, anti-traduction.');
+ console.log('PASS : nom membre, mailto contactez, WIP seul en tête, blocs soi, sans bouton, v.1.3.');
 })().catch(e=>{console.error(e);process.exit(1);});

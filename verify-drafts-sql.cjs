@@ -65,16 +65,26 @@ const count=async(db,sql,args=[])=>Number((await db.query(sql,args)).rows[0].n);
  r=await rpc(db,'sa','upsert_scenario_draft',['sc-1',JSON.stringify(doc('Brouillon Marie')),1,['b2']]);
  assert(r.ok,'deuxième brouillon');
  assert.equal(await count(db,"select count(*) n from public.scenario_drafts where scenario_id='sc-1'"),2);
- // 6. delete_scenario_draft n’efface que le sien
+ // 6. delete_scenario_draft n’efface que le sien et archive le snapshot
+ const ARCHIVE=files.find(f=>/scenario_draft_archives|draft_archive/.test(f));
+ assert(ARCHIVE,'migration scenario_draft_archives présente');
  r=await rpc(db,'ed','delete_scenario_draft',['sc-1']);assert(r.ok&&r.deleted===1,'Paul abandonne');
+ assert.equal(r.archived,true,'abandon marque archived');
+ assert.ok(r.archive_id,'archive_id renvoyé');
  assert.equal(await count(db,"select count(*) n from public.scenario_drafts where scenario_id='sc-1'"),1,'Marie reste');
- // 7. Publication efface le brouillon de l’auteur
+ assert.equal(await count(db,"select count(*) n from public.scenario_draft_archives where scenario_id='sc-1' and user_id=$1 and reason='discard'",[U.ed]),1,'archive discard Paul');
+ const arch=await as(db,'ed',async()=>(await db.query("select data,reason,author_name from public.scenario_draft_archives where id=$1",[r.archive_id])).rows);
+ assert.equal(arch.length,1);assert.equal(arch[0].reason,'discard');assert.equal(arch[0].data.situation.title,'Brouillon Paul');
+ const archOther=await as(db,'sa',async()=>(await db.query("select id from public.scenario_draft_archives where user_id=$1",[U.ed])).rows);
+ assert.equal(archOther.length,0,'Marie ne lit pas l’archive de Paul (RLS)');
+ // 7. Publication archive puis efface le brouillon de l’auteur
  await rpc(db,'sa','upsert_scenario_draft',['sc-1',JSON.stringify(doc('Encore Marie')),1,['b2']]);
  r=await rpc(db,'sa','publish_scenario',['sc-1',JSON.stringify(doc('Publié Marie')),1,'ok']);
  assert(r.ok&&r.version===2,'publication');
  assert.equal(await count(db,"select count(*) n from public.scenario_drafts where scenario_id='sc-1' and user_id=$1",[U.sa]),0,'brouillon auteur effacé à la publication');
+ assert.equal(await count(db,"select count(*) n from public.scenario_draft_archives where scenario_id='sc-1' and user_id=$1 and reason='published'",[U.sa]),1,'archive published Marie');
  // 8. Sans connexion
  await assert.rejects(db.query("select public.upsert_scenario_draft('sc-1','{}'::jsonb,1,'{}')"),/Connexion requise/);
- console.log('PASS : brouillons serveur (SQL) — upsert, RLS contenu, métadonnées par accès, refus hors périmètre, delete, effacement à la publication.');
+ console.log('PASS : brouillons serveur (SQL) — upsert, RLS, métadonnées, delete+archive, publication+archive.');
  await db.close();
 })().catch(e=>{console.error(e);process.exit(1);});

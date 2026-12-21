@@ -19,6 +19,8 @@ function passwordProblem(password){if(typeof password!=='string'||password.lengt
 function fromAuth(j){keepSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user?.id||session?.user?.id,email:j.user?.email||session?.user?.email}});}
 async function token(){if(!session)throw Error(t('cloud.err.session_required'));if(session.expires_at-60>Date.now()/1000)return session.access_token;refreshing||=auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(fromAuth).catch(e=>{if(e.offline)throw e;keepSession(null);throw Error(t('cloud.err.session_expired'));}).finally(()=>{refreshing=null;});await refreshing;return session.access_token;}
 function isMutatingRequest(path,method){const m=String(method||'GET').toUpperCase();if(m==='GET'||m==='HEAD')return false;if(/\/storage\/v1\/object\/(list|sign|authenticated)\//.test(path))return false;if(/\/rpc\/list_scenario_draft_meta/.test(path))return false;if(m==='DELETE')return true;if(/\/rpc\/(publish_scenario|restore_scenario_version|upsert_scenario_draft|delete_scenario_draft)/.test(path))return true;if(/\/rest\/v1\//.test(path))return ['POST','PATCH','PUT','DELETE'].includes(m);if(/\/storage\/v1\/object\//.test(path))return ['POST','PUT','PATCH','DELETE'].includes(m);return false;}
+ // true = migration archives appliquée ; false = repli sans p_reason ; null = pas encore sondé
+ let draftArchiveOn=null;
 async function call(path,{method='GET',body,headers={},as='json'}={}){
  if(globalThis.GCAccess?.writesBlocked?.()&&isMutatingRequest(path,method)){const e=Error(t('cloud.err.preview_readonly'));e.code='PREVIEW_READONLY';throw e;}
  const file=typeof Blob!=='undefined'&&body instanceof Blob;
@@ -99,8 +101,26 @@ globalThis.Cloud={
  async fetchVersion(id,versionNo){const rows=await call('/rest/v1/scenario_versions?select=*&scenario_id=eq.'+encodeURIComponent(id)+'&version_no=eq.'+Number(versionNo));return rows?.[0]||null;},
  // Brouillons serveur (migration scenario_drafts) : sondés au démarrage ; absents = pas d’autosauvegarde distante.
  async draftsAvailable(){try{await call('/rest/v1/scenario_drafts?select=scenario_id&limit=1');return true;}catch(e){if(e.offline)throw e;return false;}},
+ async draftArchivesAvailable(){if(draftArchiveOn!=null)return draftArchiveOn;try{await call('/rest/v1/scenario_draft_archives?select=id&limit=1');draftArchiveOn=true;return true;}catch(e){if(e.offline)throw e;draftArchiveOn=false;return false;}},
  upsertDraft:(id,data,baseVersion,changedBlockIds)=>call('/rest/v1/rpc/upsert_scenario_draft',{method:'POST',body:{p_scenario_id:id,p_data:data,p_base_version:baseVersion,p_changed_block_ids:changedBlockIds||[]}}),
- removeDraft:id=>call('/rest/v1/rpc/delete_scenario_draft',{method:'POST',body:{p_scenario_id:id}}),
+ // removeDraft : envoie p_reason si la table d’archives existe ; sinon repli sur l’ancienne RPC (1 arg).
+ async removeDraft(id,reason='discard'){
+  const body={p_scenario_id:id};
+  const useReason=draftArchiveOn!==false;
+  if(useReason)body.p_reason=reason||'discard';
+  try{
+   const res=await call('/rest/v1/rpc/delete_scenario_draft',{method:'POST',body});
+   if(useReason&&body.p_reason)draftArchiveOn=true;
+   return res;
+  }catch(e){
+   // Migration archives pas encore appliquée : PostgREST refuse p_reason ou la table manque.
+   if(body.p_reason&&(e.status===404||e.status===400||e.code==='PGRST202'||/p_reason|Could not find the function|no function matches/i.test(e.message||''))){
+    draftArchiveOn=false;
+    return call('/rest/v1/rpc/delete_scenario_draft',{method:'POST',body:{p_scenario_id:id}});
+   }
+   throw e;
+  }
+ },
  async fetchMyDraft(id){const uid=session?.user?.id;if(!uid||!id)return null;const rows=await call('/rest/v1/scenario_drafts?select=scenario_id,user_id,author_name,author_email,data,base_version,changed_block_ids,updated_at&scenario_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid));return rows?.[0]||null;},
  listDraftMeta:id=>call('/rest/v1/rpc/list_scenario_draft_meta',{method:'POST',body:{p_scenario_id:id||null}}),
  // Présence Realtime (WebSocket Phoenix) : qui édite quel bloc, sans table.
